@@ -146,7 +146,7 @@ export const CITY_PAGES_CONFIG: CityPageConfig[] = [
       programmes: '7',
     },
     whatsappMessage:
-      "Hi%2C%20I'm%20from%20Coimbatore%20and%20interested%20in%20Engineering%20programmes%20at%20JKKNCET.%20Please%20share%20admission%20details%20for%202026-27.",
+      "Hi%2C%20I'm%20from%20Coimbatore%20and%20interested%20in%20Engineering%20programmes%20at%20JKKNCET.%20Please%20share%20admission%20details%20for%202027-28.",
     whyChooseHeadline: 'Why Coimbatore Students Choose JKKNCET',
     whyChooseSubtitle:
       'JKKNCET is 112 km from Coimbatore on NH-544, in Komarapalayam, Namakkal district. Most learners from Coimbatore stay in the campus hostel; college transport is available.',
@@ -254,7 +254,7 @@ export const CITY_PAGES_CONFIG: CityPageConfig[] = [
       { num: 'Autonomous', label: 'status conferred by UGC' },
     ],
     whatsappMessage:
-      "Hi%2C%20I'm%20from%20Erode%20and%20interested%20in%20Engineering%20programmes%20at%20JKKNCET.%20Please%20share%20admission%20details%20for%202026-27.",
+      "Hi%2C%20I'm%20from%20Erode%20and%20interested%20in%20Engineering%20programmes%20at%20JKKNCET.%20Please%20share%20admission%20details%20for%202027-28.",
     whyChooseHeadline: 'Why Erode Students Choose JKKNCET',
     whyChooseSubtitle:
       'JKKNCET is 18 km from Erode on NH-544, in Komarapalayam, Namakkal district. Learners from Erode can travel daily or stay in the campus hostel.',
@@ -411,7 +411,7 @@ export const CITY_PAGES_CONFIG: CityPageConfig[] = [
       programmes: '7',
     },
     whatsappMessage:
-      "Hi%2C%20I'm%20from%20Namakkal%20and%20interested%20in%20Engineering%20programmes%20at%20JKKNCET.%20Please%20share%20admission%20details%20for%202026-27.",
+      "Hi%2C%20I'm%20from%20Namakkal%20and%20interested%20in%20Engineering%20programmes%20at%20JKKNCET.%20Please%20share%20admission%20details%20for%202027-28.",
     whyChooseHeadline: 'Why Namakkal Students Choose JKKNCET',
     whyChooseSubtitle:
       'JKKNCET is in Namakkal district, in Komarapalayam on NH-544, about 1 hour 20 minutes from Namakkal town. Learners can travel daily or stay in the campus hostel.',
@@ -563,7 +563,7 @@ export const CITY_PAGES_CONFIG: CityPageConfig[] = [
       programmes: '7',
     },
     whatsappMessage:
-      "Hi%2C%20I'm%20from%20Salem%20and%20interested%20in%20Engineering%20programmes%20at%20JKKNCET.%20Please%20share%20admission%20details%20for%202026-27.",
+      "Hi%2C%20I'm%20from%20Salem%20and%20interested%20in%20Engineering%20programmes%20at%20JKKNCET.%20Please%20share%20admission%20details%20for%202027-28.",
     whyChooseHeadline: 'Why Salem Students Choose JKKNCET',
     whyChooseSubtitle:
       'JKKNCET is 57 km from Salem on NH-544, in Komarapalayam, Namakkal district. Learners from Salem can travel daily or stay in the campus hostel.',
@@ -665,7 +665,7 @@ export const CITY_PAGES_CONFIG: CityPageConfig[] = [
       programmes: '7',
     },
     whatsappMessage:
-      "Hi%2C%20I'm%20from%20Tiruppur%20and%20interested%20in%20Engineering%20programmes%20at%20JKKNCET.%20Please%20share%20admission%20details%20for%202026-27.",
+      "Hi%2C%20I'm%20from%20Tiruppur%20and%20interested%20in%20Engineering%20programmes%20at%20JKKNCET.%20Please%20share%20admission%20details%20for%202027-28.",
     whyChooseHeadline: 'Why Tiruppur Students Choose JKKNCET',
     whyChooseSubtitle:
       'JKKNCET is 67 km from Tiruppur on NH-544, in Komarapalayam, Namakkal district. Learners from Tiruppur can travel daily or stay in the campus hostel.',
@@ -760,7 +760,7 @@ export const CITY_PAGES_CONFIG: CityPageConfig[] = [
       programmes: '7',
     },
     whatsappMessage:
-      "Hi%2C%20I'm%20from%20Karur%20and%20interested%20in%20Engineering%20programmes%20at%20JKKNCET.%20Please%20share%20admission%20details%20for%202026-27.",
+      "Hi%2C%20I'm%20from%20Karur%20and%20interested%20in%20Engineering%20programmes%20at%20JKKNCET.%20Please%20share%20admission%20details%20for%202027-28.",
     whyChooseHeadline: 'Why Karur Students Choose JKKNCET',
     whyChooseSubtitle:
       'JKKNCET is 84 km from Karur on NH-544, in Komarapalayam, Namakkal district. Most learners from Karur stay in the campus hostel; college transport is available.',
@@ -855,7 +855,7 @@ export const CITY_PAGES_CONFIG: CityPageConfig[] = [
       programmes: '7',
     },
     whatsappMessage:
-      "Hi%2C%20I'm%20from%20Tiruchengode%20and%20interested%20in%20Engineering%20programmes%20at%20JKKNCET.%20Please%20share%20admission%20details%20for%202026-27.",
+      "Hi%2C%20I'm%20from%20Tiruchengode%20and%20interested%20in%20Engineering%20programmes%20at%20JKKNCET.%20Please%20share%20admission%20details%20for%202027-28.",
     whyChooseHeadline: 'Why Tiruchengode Students Choose JKKNCET',
     whyChooseSubtitle:
       'JKKNCET is 26 km from Tiruchengode on NH-544, in Komarapalayam, Namakkal district. Learners from Tiruchengode can travel daily or stay in the campus hostel.',
@@ -949,7 +949,7 @@ export const CITY_PAGES_CONFIG: CityPageConfig[] = [
       programmes: '7',
     },
     whatsappMessage:
-      "Hi%2C%20I'm%20from%20Perundurai%20and%20interested%20in%20Engineering%20programmes%20at%20JKKNCET.%20Please%20share%20admission%20details%20for%202026-27.",
+      "Hi%2C%20I'm%20from%20Perundurai%20and%20interested%20in%20Engineering%20programmes%20at%20JKKNCET.%20Please%20share%20admission%20details%20for%202027-28.",
     whyChooseHeadline: 'Why Perundurai Students Choose JKKNCET',
     whyChooseSubtitle:
       'JKKNCET is 29 km from Perundurai on NH-544, in Komarapalayam, Namakkal district. Learners from Perundurai can travel daily or stay in the campus hostel.',
@@ -1043,7 +1043,7 @@ export const CITY_PAGES_CONFIG: CityPageConfig[] = [
       programmes: '7',
     },
     whatsappMessage:
-      "Hi%2C%20I'm%20from%20Dharmapuri%20and%20interested%20in%20Engineering%20programmes%20at%20JKKNCET.%20Please%20share%20admission%20details%20for%202026-27.",
+      "Hi%2C%20I'm%20from%20Dharmapuri%20and%20interested%20in%20Engineering%20programmes%20at%20JKKNCET.%20Please%20share%20admission%20details%20for%202027-28.",
     whyChooseHeadline: 'Why Dharmapuri Students Choose JKKNCET',
     whyChooseSubtitle:
       'JKKNCET is 110 km from Dharmapuri on NH-544, in Komarapalayam, Namakkal district. Most learners from Dharmapuri stay in the campus hostel; college transport is available.',
@@ -1137,7 +1137,7 @@ export const CITY_PAGES_CONFIG: CityPageConfig[] = [
       programmes: '7',
     },
     whatsappMessage:
-      "Hi%2C%20I'm%20from%20Rasipuram%20and%20interested%20in%20Engineering%20programmes%20at%20JKKNCET.%20Please%20share%20admission%20details%20for%202026-27.",
+      "Hi%2C%20I'm%20from%20Rasipuram%20and%20interested%20in%20Engineering%20programmes%20at%20JKKNCET.%20Please%20share%20admission%20details%20for%202027-28.",
     whyChooseHeadline: 'Why Rasipuram Students Choose JKKNCET',
     whyChooseSubtitle:
       'JKKNCET is 60 km from Rasipuram on NH-544, in Komarapalayam, Namakkal district. Learners from Rasipuram can travel daily or stay in the campus hostel.',
@@ -1231,7 +1231,7 @@ export const CITY_PAGES_CONFIG: CityPageConfig[] = [
       programmes: '7',
     },
     whatsappMessage:
-      "Hi%2C%20I'm%20from%20Mettur%20and%20interested%20in%20Engineering%20programmes%20at%20JKKNCET.%20Please%20share%20admission%20details%20for%202026-27.",
+      "Hi%2C%20I'm%20from%20Mettur%20and%20interested%20in%20Engineering%20programmes%20at%20JKKNCET.%20Please%20share%20admission%20details%20for%202027-28.",
     whyChooseHeadline: 'Why Mettur Students Choose JKKNCET',
     whyChooseSubtitle:
       'JKKNCET is 45 km from Mettur on NH-544, in Komarapalayam, Namakkal district. Learners from Mettur can travel daily or stay in the campus hostel.',
@@ -1325,7 +1325,7 @@ export const CITY_PAGES_CONFIG: CityPageConfig[] = [
       programmes: '7',
     },
     whatsappMessage:
-      "Hi%2C%20I'm%20from%20Trichy%20and%20interested%20in%20Engineering%20programmes%20at%20JKKNCET.%20Please%20share%20admission%20details%20for%202026-27.",
+      "Hi%2C%20I'm%20from%20Trichy%20and%20interested%20in%20Engineering%20programmes%20at%20JKKNCET.%20Please%20share%20admission%20details%20for%202027-28.",
     whyChooseHeadline: 'Why Trichy Students Choose JKKNCET',
     whyChooseSubtitle:
       'JKKNCET is 145 km from Trichy on NH-544, in Komarapalayam, Namakkal district. Most learners from Trichy stay in the campus hostel; college transport is available.',

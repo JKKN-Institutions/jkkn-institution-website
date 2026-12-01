@@ -50,11 +50,14 @@ export function CityHeroSection({ cityConfig }: CityHeroSectionProps) {
 
         {/* CTA buttons */}
         <div className="hero-cta">
+          {/* 2026-12-01 (GL6-400, user D1 = A): was "Apply Now - 2026-27" to /admission/, while the
+              same page says 2026-27 admissions are closed and 2027-28 enquiries are open. Now it jumps
+              to this page's own enquiry form (#enquiry-form, city-enquiry-form.tsx). */}
           <a
-            href="https://engg.jkkn.ac.in/admission/"
+            href="#enquiry-form"
             className="btn btn-accent"
           >
-            Apply Now &mdash; 2026-27
+            Enquire for 2027-28
           </a>
           <a
             href="#programmes"
