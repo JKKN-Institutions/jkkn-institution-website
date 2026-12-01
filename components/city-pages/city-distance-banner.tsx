@@ -24,13 +24,16 @@ function MapIcon() {
 
 export default function CityDistanceBanner({ cityConfig }: CityDistanceBannerProps) {
   const { distanceKm, travelTime, transport } = cityConfig
+  // distanceKm carries its unit ("18 km") for the sentences that quote it; the banner prints the
+  // unit itself in <small>, so strip it here - before 2026-12-01 every city banner read "18 kmkm".
+  const distanceNumber = distanceKm.replace(/\s*km\s*$/i, '')
 
   return (
     <div className="distance-wrap">
       <div className="distance-banner">
         <div className="distance-main">
           <div className="distance-num">
-            {distanceKm}
+            {distanceNumber}
             <small>km</small>
           </div>
           <div className="distance-text">
