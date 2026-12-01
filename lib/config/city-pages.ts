@@ -272,7 +272,7 @@ export const CITY_PAGES_CONFIG: CityPageConfig[] = [
     // Placeholder testimonials removed 2026-10-01 (GL6-371); add only real, consented ones.
     testimonials: [],
     // Names and TNEA codes copied from Anna University's own district page on 2026-09-25;
-    // re-read 2026-11-03: the same 14 rows, no change. Kongu School of Architecture (TNEA 2344)
+    // re-read 2026-11-03 and 2026-12-01: the same 14 rows, no change. Kongu School of Architecture (TNEA 2344)
     // is on that page too; it is left out because this table lists engineering colleges.
     districtColleges: {
       heading: 'Engineering Colleges in Erode District',
@@ -298,7 +298,7 @@ export const CITY_PAGES_CONFIG: CityPageConfig[] = [
       ],
       sourceLabel: 'Anna University, Centre for Affiliation of Institutions — Erode district list',
       sourceUrl: 'https://www.annauniv.edu/cai/District%20wise/district/Erode.php',
-      readOn: '3 November 2026',
+      readOn: '1 December 2026',
       jkknNote:
         'JKKN College of Engineering and Technology — Komarapalayam, Namakkal district, 18 km from Erode on NH-544.',
     },
