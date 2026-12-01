@@ -1132,7 +1132,7 @@ export type USPCard = z.infer<typeof USPCardSchema>
 export const WhyChooseJKKNPropsSchema = z.object({
   // === CONTENT FIELDS ===
   title: z.string().default('Why Choose JKKN?'),
-  subtitle: z.string().default('73+ Years of Transforming Lives Through Progressive Education'),
+  subtitle: z.string().default('74+ Years of Transforming Lives Through Progressive Education'),
   tagline: z.string().default('Where Legacy Meets Innovation | Excellence Without Elitism'),
   badgeText: z.string().default('Why Choose Us'),
   additionalUspsHeading: z.string().default('And Much More...'),

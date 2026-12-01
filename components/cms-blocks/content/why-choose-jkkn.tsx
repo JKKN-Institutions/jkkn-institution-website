@@ -171,7 +171,7 @@ function getIconComponent(iconType: USPCard['icon']) {
 
 // Default USP Cards
 const defaultUspCards: USPCard[] = [
-  { icon: 'heritage', title: 'Years of Educational Legacy', stat: '73+' },
+  { icon: 'heritage', title: 'Years of Educational Legacy', stat: '74+' },
   { icon: 'career', title: 'Dedicated Placement Cell' },
   { icon: 'excellence', title: 'NAAC-Accredited Colleges', stat: '5' },
   { icon: 'expertise', title: 'Expert Learning Facilitators', stat: '400+' },
@@ -313,7 +313,7 @@ function USPCardComponent({
 export default function WhyChooseJKKN({
   // Content
   title = 'Why Choose JKKN?',
-  subtitle = '73+ Years of Transforming Lives Through Progressive Education',
+  subtitle = '74+ Years of Transforming Lives Through Progressive Education',
   tagline = 'Where Legacy Meets Innovation | Excellence Without Elitism',
   badgeText = 'Why Choose Us',
   additionalUspsHeading = 'And Much More...',

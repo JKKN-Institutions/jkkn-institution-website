@@ -15,10 +15,10 @@ export function WhyChooseSection() {
   return (
     <WhyChooseJKKN
       title="Why Choose JKKN?"
-      subtitle="73+ Years of Transforming Lives Through Progressive Education"
+      subtitle="74+ Years of Transforming Lives Through Progressive Education"
       tagline="Where Legacy Meets Innovation | Excellence Without Elitism"
       uspCards={[
-        { icon: 'heritage', title: '73+ Years of Educational Legacy' },
+        { icon: 'heritage', title: '74+ Years of Educational Legacy' },
         { icon: 'career', title: 'Dedicated Placement Cell' },
         { icon: 'excellence', title: '5 NAAC-Accredited Colleges' },
         { icon: 'expertise', title: '400+ Expert Learning Facilitators' },

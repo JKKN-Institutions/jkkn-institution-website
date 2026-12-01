@@ -581,7 +581,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/news/naac',
-        destination: '/',
+        destination: '/naac',
         permanent: true,
       },
       {

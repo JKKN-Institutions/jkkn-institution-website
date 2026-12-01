@@ -1382,7 +1382,7 @@ export const COMPONENT_REGISTRY: ComponentRegistry = {
     defaultProps: {
       // Content
       title: 'Why Choose JKKN?',
-      subtitle: '73+ Years of Transforming Lives Through Progressive Education',
+      subtitle: '74+ Years of Transforming Lives Through Progressive Education',
       tagline: 'Where Legacy Meets Innovation | Excellence Without Elitism',
       badgeText: 'Why Choose Us',
       additionalUspsHeading: 'And Much More...',
@@ -1427,7 +1427,7 @@ export const COMPONENT_REGISTRY: ComponentRegistry = {
       // === CONTENT ===
       { name: 'badgeText', type: 'string', label: 'Badge Text', placeholder: 'Why Choose Us' },
       { name: 'title', type: 'string', label: 'Section Title', required: true, placeholder: 'Why Choose JKKN?' },
-      { name: 'subtitle', type: 'string', label: 'Subtitle', placeholder: '73+ Years of Transforming Lives...' },
+      { name: 'subtitle', type: 'string', label: 'Subtitle', placeholder: '74+ Years of Transforming Lives...' },
       { name: 'tagline', type: 'string', label: 'Tagline', placeholder: 'Where Legacy Meets Innovation...' },
       { name: 'additionalUspsHeading', type: 'string', label: 'Additional USPs Heading', placeholder: 'And Much More...' },
 
