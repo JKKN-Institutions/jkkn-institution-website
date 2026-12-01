@@ -52,9 +52,12 @@ export function CityHeroSection({ cityConfig }: CityHeroSectionProps) {
         <div className="hero-cta">
           {/* 2026-12-01 (GL6-400, user D1 = A): was "Apply Now - 2026-27" to /admission/, while the
               same page says 2026-27 admissions are closed and 2027-28 enquiries are open. Now it jumps
-              to this page's own enquiry form (#enquiry-form, city-enquiry-form.tsx). */}
+              to the page's enquiry form: the shared EnquirySection that app/(public)/layout.tsx renders
+              on every city page (heading id "enquiry-section-title"). city-enquiry-form.tsx
+              (#enquiry-form) is NOT rendered by city-landing-page.tsx - the first push pointed there
+              and the jump went nowhere (fixed the same day). */}
           <a
-            href="#enquiry-form"
+            href="#enquiry-section-title"
             className="btn btn-accent"
           >
             Enquire for 2027-28
