@@ -396,6 +396,13 @@ const nextConfig: NextConfig = {
         ? [{ ...ENGG_CAREERS_LIST_REDIRECT, permanent: true }]
         : []),
 
+      // === Main site: /gallery -> the photo gallery page (2026-12-03) ===
+      // Engineering has its own CMS page at /gallery, so this rule is for the main site only.
+      // Temporary on purpose: the main site may get a CMS page at /gallery later.
+      ...((process.env.NEXT_PUBLIC_INSTITUTION_ID || 'main') === 'main'
+        ? [{ source: '/gallery', destination: '/photo-gallery', permanent: false }]
+        : []),
+
       // Department faculty PDFs moved from /pdfs/faculty/<dept>.pdf to the
       // shorter /faculty/<dept>.pdf; keep any already-shared links working.
       {
@@ -478,7 +485,12 @@ const nextConfig: NextConfig = {
       // === About Section Restructuring ===
       {
         source: '/about-the-institutions',
-        destination: '/about/our-institutions',
+        destination: '/our-institutions',
+        permanent: true,
+      },
+      {
+        source: '/about/our-institutions',
+        destination: '/our-institutions',
         permanent: true,
       },
       {

@@ -308,6 +308,7 @@ function getMainPages(siteUrl: string): SitemapEntry[] {
     { loc: `${siteUrl}/hospital`, lastmod: TODAY, changefreq: 'monthly', priority: 0.7 },
     { loc: `${siteUrl}/digital-classroom`, lastmod: TODAY, changefreq: 'yearly', priority: 0.5 },
     { loc: `${siteUrl}/events`, lastmod: TODAY, changefreq: 'weekly', priority: 0.6 },
+    { loc: `${siteUrl}/photo-gallery`, lastmod: TODAY, changefreq: 'monthly', priority: 0.5 },
     { loc: `${siteUrl}/more`, lastmod: TODAY, changefreq: 'monthly', priority: 0.5 },
     { loc: `${siteUrl}/privacy-policy`, lastmod: TODAY, changefreq: 'yearly', priority: 0.3 },
     { loc: `${siteUrl}/terms-and-conditions`, lastmod: TODAY, changefreq: 'yearly', priority: 0.3 },
