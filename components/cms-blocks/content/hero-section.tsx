@@ -190,7 +190,7 @@ export default function HeroSection({
 
   // Default buttons if none provided
   const defaultButtons = [
-    { label: 'Online Admissions 2025-2026', link: '/admissions', variant: 'primary' as const },
+    { label: 'Online Admissions', link: '/admissions', variant: 'primary' as const },
     { label: 'Academic Calendar', link: '/academic-calendar', variant: 'secondary' as const },
   ]
 

@@ -896,7 +896,7 @@ export const COMPONENT_REGISTRY: ComponentRegistry = {
       overlay: true,
       overlayOpacity: 0.3,
       ctaButtons: [
-        { label: 'Online Admissions 2025-2026', link: '/admissions', variant: 'primary' },
+        { label: 'Online Admissions', link: '/admissions', variant: 'primary' },
         { label: 'Academic Calendar', link: '/academic-calendar', variant: 'secondary' },
       ],
       minHeight: '100vh',
