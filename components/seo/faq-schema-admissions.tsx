@@ -55,7 +55,7 @@ export function FAQSchemaAdmissions() {
     },
     {
       question: 'Does JKKN Engineering College provide hostel facilities?',
-      answer: 'Yes, separate hostels for boys and girls with 24/7 security, Wi-Fi, mess facilities, and recreational rooms. Hostel fees are approximately ₹50,000 per year including food and accommodation.'
+      answer: 'Yes, separate hostels for boys and girls with 24/7 security, Wi-Fi, mess facilities, and recreational rooms. Hostel room is ₹27,500 to ₹72,500 a year and mess ₹42,500 or ₹62,500 a year.'
     },
     {
       question: 'Is JKKN Engineering College AICTE approved and Anna University affiliated?',
@@ -98,7 +98,7 @@ export function FAQSchemaAdmissionsMain() {
     },
     {
       question: 'What is the fee structure at JKKN colleges?',
-      answer: 'Fee structures vary by program. Approximate annual tuition ranges from ₹35,000 for Arts & Science programs to ₹5,00,000 for BDS. Hostel accommodation is available at approximately ₹50,000–₹75,000 per year including mess charges. Exact fees are confirmed during the admission process. Scholarships and fee concessions are available for eligible students.'
+      answer: 'Fee structures vary by program. Approximate annual tuition ranges from ₹35,000 for Arts & Science programs to ₹5,00,000 for BDS. Hostel room is ₹27,500 to ₹72,500 a year and mess ₹42,500 or ₹62,500 a year. Exact fees are confirmed during the admission process. Scholarships and fee concessions are available for eligible students.'
     },
     {
       question: 'Are scholarships available at JKKN Institutions?',

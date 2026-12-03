@@ -138,7 +138,7 @@ export default function CityProgrammesGrid({ cityConfig }: CityProgrammesGridPro
         </div>
 
         <p style={{ textAlign: 'center', fontSize: '0.8rem', color: '#94a3b8', marginTop: '16px' }}>
-          * Hostel accommodation (optional, all-inclusive): ₹60,000 per year. Fees subject to revision per TN Govt &amp; AICTE norms.
+          * Hostel room (optional): ₹27,500 to ₹72,500 a year and mess ₹42,500 or ₹62,500 a year. Fees subject to revision per TN Govt &amp; AICTE norms.
         </p>
       </div>
     </section>

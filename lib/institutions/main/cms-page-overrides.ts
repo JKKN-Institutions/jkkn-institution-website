@@ -98,8 +98,23 @@ const RANKINGS_BLOCK_OVERRIDES: Partial<Record<string, (props: Props) => Props>>
   CallToAction: overrideCta,
 }
 
+/**
+ * /fee-structure FAQ: hostel and mess amounts from the fee config (read 2026-12-03, the user: correct for all colleges).
+ * Block props are plain JSON, so the sentence is swapped wherever the page holds it.
+ */
+export const FEE_SLUG = 'fee-structure'
+export const HOSTEL_OLD = 'hostel (₹65,000–₹95,000/year), mess (₹45,000–₹60,000/year)'
+export const HOSTEL_NEW = 'hostel room (₹27,500–₹72,500/year), mess (₹42,500 or ₹62,500/year)'
+
+function swapHostelFees(props: Props): Props {
+  return JSON.parse(JSON.stringify(props).split(HOSTEL_OLD).join(HOSTEL_NEW)) as Props
+}
+
 /** Returns new block objects; the blocks passed in are never mutated. */
 export function applyMainCmsPageOverrides<T extends CmsBlock>(slug: string, blocks: T[]): T[] {
+  if (slug === FEE_SLUG) {
+    return blocks.map((block) => (isRecord(block.props) ? { ...block, props: swapHostelFees(block.props) } : block))
+  }
   if (slug !== RANKINGS_SLUG) return blocks
   return blocks.map((block) => {
     const override = RANKINGS_BLOCK_OVERRIDES[block.component_name]

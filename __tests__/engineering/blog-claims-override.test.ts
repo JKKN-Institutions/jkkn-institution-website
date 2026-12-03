@@ -110,4 +110,22 @@ describe('engineering blog claims (F10)', () => {
     applyEngineeringBlogClaims(`b-e-cse${SUFFIX}`, post)
     expect(post.content.html).toBe(CSE_METRICS)
   })
+
+  it('every guide: the old "Rs 60,000 with food" hostel row becomes the room and mess fees', () => {
+    // Rows exactly as the live posts served them on 2026-12-03.
+    const live: Record<string, string> = {
+      'b-e-cse': '<tr><td><p>Hostel Fee</p></td><td><p>₹60,000 / year</p></td><td><p>Includes food &amp; utilities</p></td></tr>',
+      'b-e-ece': '<tr><td><p>Hostel Fee (Optional)</p></td><td><p>₹60,000 / Year</p></td><td><p>Includes food, Wi-Fi, and utilities</p></td></tr>',
+      'b-e-eee': '<tr><td><p>Hostel Fee (Optional)</p></td><td><p>₹60,000 / Year</p></td><td><p>Includes food, Wi-Fi, and utilities</p></td></tr>',
+      'b-e-mechanical': '<tr><td><p>Hostel (Optional)</p></td><td><p>₹60,000/year</p></td><td><p>Includes food, Wi-Fi &amp; utilities</p></td></tr>',
+      'b-tech-it': '<tr><td><p>Hostel (Optional)</p></td><td><p>₹60,000/year</p></td><td><p>Includes food, Wi-Fi &amp; utilities</p></td></tr>',
+      'm-e-cse': '<tr><td><p>Hostel Fee (Optional)</p></td><td><p>₹60,000 / year</p></td><td><p>Includes food, Wi-Fi &amp; utilities</p></td></tr>',
+      mba: '<tr><td><p>Hostel Fee (Optional)</p></td><td><p>₹60,000 / year</p></td><td><p>Includes food, Wi-Fi &amp; utilities</p></td></tr>',
+    }
+    for (const [slug, oldRow] of Object.entries(live)) {
+      const text = html(applyEngineeringBlogClaims(`${slug}${SUFFIX}`, { content: { type: 'html', html: oldRow } }))
+      expect(text, slug).toContain('₹27,500 – ₹72,500 / year')
+      expect(text, slug).not.toContain('60,000')
+    }
+  })
 })

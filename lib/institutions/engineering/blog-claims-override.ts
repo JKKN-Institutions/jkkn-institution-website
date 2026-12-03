@@ -31,6 +31,15 @@ const packages = (average: string, highest: string, strong = false): Rule => [
   '',
 ]
 
+/**
+ * Hostel row of the fee table. The guides said Rs 60,000 "includes food"; the college's fee config (read 2026-12-03,
+ * the user: correct for all colleges) charges room and mess separately, the same for girls and boys.
+ */
+const hostel = (label: string, amount: string, note: string): Rule => [
+  `<tr><td><p>${label}</p></td><td><p>${amount}</p></td><td><p>${note}</p></td></tr>`,
+  '<tr><td><p>Hostel Room (Optional)</p></td><td><p>₹27,500 – ₹72,500 / year</p></td><td><p>By room type. Mess is separate: ₹42,500 or ₹62,500 / year</p></td></tr>',
+]
+
 const SLUG_SUFFIX = '-at-jkkn-career-curriculum-fees-admission-guide-for-2026'
 
 // User's choice 2026-11-23: no comparison with other colleges (no document supports it); the fee page does show
@@ -41,6 +50,7 @@ const LOWEST_UG_FEE_LINE =
 
 export const ENGG_BLOG_CLAIM_RULES: Readonly<Record<string, readonly Rule[]>> = {
   [`b-e-cse${SLUG_SUFFIX}`]: [
+    hostel('Hostel Fee', '₹60,000 / year', 'Includes food &amp; utilities'),
     placementRate('92%+', true),
     [
       row('Placement Rate', '92%+') +
@@ -55,11 +65,13 @@ export const ENGG_BLOG_CLAIM_RULES: Readonly<Record<string, readonly Rule[]>> = 
     ],
   ],
   [`b-e-ece${SLUG_SUFFIX}`]: [
+    hostel('Hostel Fee (Optional)', '₹60,000 / Year', 'Includes food, Wi-Fi, and utilities'),
     placementRate('85%+'),
     ['<p>Average Salary Package: ₹3.5 LPA</p><p></p>', ''],
     ['<p>Highest Package: ₹7.5 LPA+ for VLSI and Embedded Systems roles</p><p></p>', ''],
   ],
   [`b-e-eee${SLUG_SUFFIX}`]: [
+    hostel('Hostel Fee (Optional)', '₹60,000 / Year', 'Includes food, Wi-Fi, and utilities'),
     placementRate('88%+'),
     packages('₹3.2 LPA', '₹6.5 LPA+'),
     [
@@ -68,6 +80,7 @@ export const ENGG_BLOG_CLAIM_RULES: Readonly<Record<string, readonly Rule[]>> = 
     ],
   ],
   [`b-e-mechanical${SLUG_SUFFIX}`]: [
+    hostel('Hostel (Optional)', '₹60,000/year', 'Includes food, Wi-Fi &amp; utilities'),
     [row('Sanctioned Seats', '120', true), row('Sanctioned Seats', '60', true)],
     placementRate('85%+', true),
     packages('₹3.0 LPA', '₹6 LPA+', true),
@@ -80,8 +93,13 @@ export const ENGG_BLOG_CLAIM_RULES: Readonly<Record<string, readonly Rule[]>> = 
       '<h2>1. Batch Size</h2><p>AICTE has approved 60 seats a year for B.E. Mechanical Engineering at JKKN (approval for 2026-27). A batch of this size supports:</p><p></p><p>Peer learning</p><p>Project collaboration</p>',
     ],
   ],
-  [`b-tech-it${SLUG_SUFFIX}`]: [placementRate('90%+', true), packages('₹3.5 LPA', '₹8 LPA+', true)],
+  [`b-tech-it${SLUG_SUFFIX}`]: [
+    hostel('Hostel (Optional)', '₹60,000/year', 'Includes food, Wi-Fi &amp; utilities'),
+    placementRate('90%+', true),
+    packages('₹3.5 LPA', '₹8 LPA+', true),
+  ],
   [`m-e-cse${SLUG_SUFFIX}`]: [
+    hostel('Hostel Fee (Optional)', '₹60,000 / year', 'Includes food, Wi-Fi &amp; utilities'),
     [row('Sanctioned Seats', '60'), row('Sanctioned Seats', '12')],
     [
       'With a tuition fee of only ₹30,000 per year, JKKN offers one of the most affordable M.E CSE programs in Tamil Nadu.',
@@ -89,6 +107,7 @@ export const ENGG_BLOG_CLAIM_RULES: Readonly<Record<string, readonly Rule[]>> = 
     ],
   ],
   [`mba${SLUG_SUFFIX}`]: [
+    hostel('Hostel Fee (Optional)', '₹60,000 / year', 'Includes food, Wi-Fi &amp; utilities'),
     [
       '<tr><th colspan="1" rowspan="1"><p>Category</p></th><th colspan="1" rowspan="1"><p>Package</p></th></tr>' +
         row('Average Package', '₹4 LPA+') +
