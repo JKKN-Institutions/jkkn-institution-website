@@ -5,6 +5,7 @@ import { ApplyForm } from '@/components/public/careers/apply-form'
 import { StickyApply } from '@/components/public/careers/apply-cta'
 import { JobViewTracker } from '@/components/public/careers/careers-trackers'
 import { JobDetail, RelatedJobs } from '@/components/public/careers/job-detail'
+import { AutofillInvite } from '@/components/public/careers/job-why-here'
 import { JobPostingSchema } from '@/components/seo/job-posting-schema'
 import { isMainInstitution } from '@/lib/config/multi-tenant'
 import type { PublicJob } from '@/lib/schemas/public-careers'
@@ -94,6 +95,7 @@ export default async function JobPage({ params }: JobPageProps) {
   if (slug !== segment) permanentRedirect(`/careers/${slug}`)
 
   const pageUrl = `${getMainSiteUrl()}/careers/${slug}`
+  const autofillVia = resumeAutofillMode()
   // The list pages exist on the parent site only; a college site links to none.
   const listPage = isMainInstitution()
     ? listPageFor({ title: formatJobTitle(job.title), roleCategory: job.role_category })
@@ -107,17 +109,18 @@ export default async function JobPage({ params }: JobPageProps) {
 
       {/* Mobile order: job → form → similar jobs. From lg the form is a sticky second column. */}
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-8 sm:px-6 sm:py-12 lg:grid-cols-[minmax(0,1fr)_420px]">
-        <JobDetail job={job} slug={slug} pageUrl={pageUrl} listPage={listPage} />
+        <JobDetail job={job} slug={slug} pageUrl={pageUrl} listPage={listPage} cvAutofill={autofillVia !== null} />
         <aside
           id={APPLY_SECTION_ID}
           aria-label="Apply for this job"
           className="scroll-mt-32 lg:sticky lg:top-32 lg:row-span-2 lg:max-h-[calc(100dvh-9rem)] lg:self-start lg:overflow-y-auto lg:rounded-2xl"
         >
+          {autofillVia && <AutofillInvite />}
           <ApplyForm
             jobId={job.id}
             jobTitle={formatJobTitle(job.title)}
             apiBaseUrl={getMyJkknBaseUrl()}
-            autofillVia={resumeAutofillMode()}
+            autofillVia={autofillVia}
           />
         </aside>
         <RelatedJobs jobs={related} />

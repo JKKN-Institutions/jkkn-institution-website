@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
+import { HERO } from '@/lib/content/careers-story'
 import type { JobCardData } from '@/lib/services/public-careers-search'
 import { CAMPUS, STAFF_TRANSPORT, buildDistanceBlock, staffTransportText, type Faq } from '@/lib/utils/careers-landing'
 import { CareersUnavailable } from './careers-unavailable'
@@ -134,8 +135,19 @@ export function JobLanding(props: JobLandingProps) {
         </nav>
 
         <header className="pb-8 pt-4">
-          <h1 className="max-w-4xl font-sans font-bold text-foreground">{props.h1}</h1>
+          <h1 className="max-w-4xl font-sans text-3xl font-bold leading-tight text-foreground sm:text-4xl lg:text-5xl">{props.h1}</h1>
           <p className="mt-4 max-w-3xl text-lg text-foreground/90">{props.intro}</p>
+          {/* Looks only: the facts, questions and structured data below are unchanged. */}
+          <p className="mt-5 max-w-3xl rounded-2xl bg-brand-primary-dark p-5 text-primary-foreground">
+            <span className="block text-xl font-bold leading-snug sm:text-2xl">{/* Without the first line: not every list page is about teaching or care. */}
+              {HERO.lines.slice(1).join(' ')}</span>
+            <Link
+              href="/careers"
+              className="mt-2 inline-block font-semibold text-secondary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
+            >
+              See what your first year at JKKN looks like
+            </Link>
+          </p>
           <ul className="mt-5 flex flex-wrap gap-2 text-sm font-medium">
             {props.chips.map(chip => (
               <li key={chip} className="rounded-full bg-primary/10 px-3 py-1.5 text-primary">{chip}</li>

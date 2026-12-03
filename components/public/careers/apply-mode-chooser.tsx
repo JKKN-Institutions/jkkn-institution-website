@@ -24,14 +24,21 @@ export function ApplyModeChooser({ onChoose, maxLane = false }: { onChoose: (mod
       <div role="group" aria-labelledby="apply-mode-heading" className="space-y-3">
         <div className="space-y-2">
           {/* data-apply-focus: "Apply now" buttons move focus here (apply-cta.tsx). */}
-          <button type="button" data-apply-focus="" onClick={() => onChoose('upload')} className={card}>
-            <span className={icon}><FileUp className="h-5 w-5" aria-hidden="true" /></span>
+          <button
+            type="button"
+            data-apply-focus=""
+            onClick={() => onChoose('upload')}
+            className="flex w-full items-start gap-3 rounded-xl bg-primary p-4 text-left text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-secondary text-secondary-foreground">
+              <FileUp className="h-5 w-5" aria-hidden="true" />
+            </span>
             <span className="min-w-0">
-              <span className="flex flex-wrap items-center gap-2 font-semibold text-foreground">
-                Upload resume
+              <span className="flex flex-wrap items-center gap-2 font-semibold">
+                Upload your CV
                 <span className="rounded-full bg-secondary px-2 py-0.5 text-xs font-semibold text-secondary-foreground">Fastest</span>
               </span>
-              <span className="mt-0.5 block text-sm text-muted-foreground">We fill in the form for you</span>
+              <span className="mt-0.5 block text-sm text-primary-foreground/85">We fill in the form for you. You check it and send.</span>
             </span>
           </button>
           <p className="px-1 text-xs leading-relaxed text-muted-foreground">
