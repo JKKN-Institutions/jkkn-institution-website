@@ -261,6 +261,11 @@ function normalizePolicyCategory(category: unknown): PolicyCategory {
   return parsed.success ? parsed.data : 'general'
 }
 
+/** A placeholder link left in the CMS, and the real PDF for it. */
+const PLACEHOLDER_PDFS: Record<string, string> = {
+  'https://drive.google.com/file/d/YOUR_FILE_ID_9/view': '/pdfs/Policy/jkkn-yuva-policy.pdf',
+}
+
 // ==========================================
 // Default Policy Items (Engineering College)
 // ==========================================
@@ -904,6 +909,7 @@ export default function InstitutionPoliciesPage({
   const displayPolicies = (policies.length > 0 ? policies : defaultPolicies).map((policy) => ({
     ...policy,
     category: normalizePolicyCategory(policy.category),
+    pdfUrl: PLACEHOLDER_PDFS[policy.pdfUrl] ?? policy.pdfUrl,
   }))
 
   // Filter policies
