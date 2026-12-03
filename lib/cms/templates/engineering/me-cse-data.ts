@@ -176,7 +176,7 @@ export const meCSECourseData: MECSECoursePageProps = {
         title: 'Artificial Intelligence & Machine Learning',
         badge: 'Most Popular',
         description: 'Deep dive into neural networks, deep learning, natural language processing, and computer vision. Work on AI-powered applications and intelligent systems.',
-        image: '/images/courses/me-cse/ai-ml-learning lab copy.png',
+        image: '/images/courses/me-cse/ai-ml-lab copy.png',
         topics: [
           'Deep Learning',
           'Neural Networks',
@@ -463,7 +463,7 @@ export const meCSECourseData: MECSECoursePageProps = {
       {
         name: 'AI & Machine Learning Learning Lab',
         description: 'High-performance computing systems with GPU clusters for deep learning research',
-        image: '/images/courses/me-cse/ai-ml-learning lab copy.png'
+        image: '/images/courses/me-cse/ai-ml-lab copy.png'
       },
 
       {

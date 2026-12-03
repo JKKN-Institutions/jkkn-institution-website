@@ -283,19 +283,19 @@ export const SH_SAMPLE_DATA: SHCoursePageProps = {
     {
       name: 'Physics Learning Lab',
       description: 'Well-equipped physics learning lab with modern instruments for mechanics, optics, thermodynamics, and electronics experiments.',
-      image: '/images/courses/s&h/JKKN Physics Learning Lab.png',
+      image: '/images/courses/s&h/JKKN Physics Laboratory.png',
       features: ['Modern Instruments', 'Experiment Kits', 'Measurement Tools'],
     },
     {
       name: 'Chemistry Learning Lab',
       description: 'Advanced chemistry learning lab with analytical instruments, fume hoods, and comprehensive chemical analysis equipment.',
-      image: '/images/courses/s&h/JKKN Chemistry Learning Lab.png',
+      image: '/images/courses/s&h/JKKN Chemistry Laboratory.png',
       features: ['Analytical Instruments', 'Safety Equipment', 'Chemical Storage'],
     },
     {
       name: 'Mathematics Learning Lab',
       description: 'Computer-aided mathematics learning lab with software for numerical methods, statistics, and mathematical modeling.',
-      image: '/images/courses/s&h/JKKN Mathematics Learning Lab.png',
+      image: '/images/courses/s&h/JKKN Mathematics Lab.png',
       features: ['MATLAB', 'Mathematica', 'Statistical Software'],
     },
     {
