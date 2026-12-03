@@ -95,7 +95,7 @@ export const HERO = {
   /** The Director's three beats, one per line. */
   lines: ['Care and teach in one place.', 'Grow fast.', 'Belong here.'],
   intro:
-    'At JKKN Dental College and Hospital, and in the Nursing, Pharmacy and Allied Health Sciences colleges beside it, you look after patients and teach learners in the same working day. You get new tools early, real responsibility early, and a campus where people know you.',
+    'At JKKN Dental College and Hospital you look after patients and teach learners in the same working day. In the Nursing, Pharmacy and Allied Health Sciences colleges beside it, you teach and guide learners through their practice. You get new tools early, real responsibility early, and a campus where people know you.',
   photoCaption: 'JKKN Dental College and Hospital, Komarapalayam.',
   primaryCta: 'See open roles',
   secondaryCta: 'Your first year here',
@@ -127,7 +127,7 @@ export const GROW = {
     },
     {
       title: 'Responsibility comes early',
-      text: 'You lead your own classes and clinical sessions from your first month, and you are asked how the department could work better.',
+      text: 'You are trusted with real work early, and you are asked how the department could work better.',
     },
     {
       title: 'Freedom to try',
@@ -161,6 +161,12 @@ export const BELONG = {
 // person does, not a promise.
 
 export interface Stage { when: string; title: string; doing: string[] }
+
+/**
+ * The first-year plan is a draft with no HR source yet. It stays hidden, with every
+ * link to it, until a named HR person approves the wording (second read, 3 Dec 2026).
+ */
+export const FIRST_YEAR_APPROVED = false
 
 export const FIRST_YEAR = {
   heading: 'Your first year, in plain steps.',
@@ -233,10 +239,10 @@ export const CLINICAL_COLLEGES: ClinicalCollege[] = [
   {
     key: 'nursing',
     match: /nursing/i,
-    // OPEN QUESTION: the site publishes this photo and name; the jobs feed says
-    // "JKKN College of Nursing and Research". Confirm they are one college.
-    name: 'Sresakthimayeil Institute of Nursing and Research',
-    fact: 'NAAC B++',
+    // Name as in MyJKKN's institutions list and the jobs feed (read 3 Dec 2026). The
+    // college's own site calls it "Sresakthimayeil Institute of Nursing and Research".
+    name: 'JKKN College of Nursing and Research',
+    fact: 'NAAC B++, first cycle, 2024',
     line: 'You teach nursing and guide learners through their clinical practice.',
     photo: PHOTOS.nursing,
   },

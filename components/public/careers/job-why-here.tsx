@@ -2,7 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { FileUp } from 'lucide-react'
 import {
-  APPLY, FIRST_YEAR_SHORT, REPLY_TIME_NOTE, WHY_HERE, clinicalCollegeFor, roleKindFor,
+  APPLY, FIRST_YEAR_APPROVED, FIRST_YEAR_SHORT, REPLY_TIME_NOTE, WHY_HERE, clinicalCollegeFor, roleKindFor,
 } from '@/lib/content/careers-story'
 import type { PublicJob } from '@/lib/schemas/public-careers'
 import { formatDate } from '@/lib/utils/careers-format'
@@ -18,7 +18,7 @@ export function JobWhyHere({ job }: { job: PublicJob }) {
   const institution = job.institution?.name ?? 'JKKN Institutions'
   const college = clinicalCollegeFor(job.institution?.name)
   const copy = WHY_HERE[roleKindFor(job.role_category, job.institution?.name)]
-  // The clinic floor is the dental hospital's own photo; other colleges show their building.
+  // Each clinical college shows its own building. No patient photos (Director, 3 Dec 2026).
   const photo = college ? college.photo : null
   const place = job.department ? `${job.department.name}, ${institution}` : institution
   const closes = job.closes_at ? formatDate(job.closes_at) : null
@@ -32,7 +32,7 @@ export function JobWhyHere({ job }: { job: PublicJob }) {
       </>,
     ],
     ['Who you would work with', copy.people],
-    [
+    ...(FIRST_YEAR_APPROVED ? [[
       'How you would grow',
       <ul key="grow" className="space-y-1.5">
         {FIRST_YEAR_SHORT.map(stage => (
@@ -46,7 +46,7 @@ export function JobWhyHere({ job }: { job: PublicJob }) {
           </Link>
         </li>
       </ul>,
-    ],
+    ] as [string, React.ReactNode]] : []),
     ['The tools you would use', copy.tools],
     [
       'Why now',

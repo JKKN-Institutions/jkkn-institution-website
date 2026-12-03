@@ -2,7 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowDown, ArrowRight, Camera } from 'lucide-react'
 import {
-  APPLY, BELONG, CLINICAL_COLLEGES, FIRST_YEAR, GROW, HERO, LEARNERS, PHOTOS, PHOTO_NEEDED, RECORD, REPLY_TIME_NOTE,
+  APPLY, BELONG, CLINICAL_COLLEGES, FIRST_YEAR, FIRST_YEAR_APPROVED, GROW, HERO, LEARNERS, PHOTOS, PHOTO_NEEDED, RECORD, REPLY_TIME_NOTE,
   STAFF_VOICES, STAFF_VOICES_ENABLED, WHERE, showPhotoSlots, type ClinicalKey, type Reason,
 } from '@/lib/content/careers-story'
 
@@ -77,12 +77,12 @@ export function CareersHero({ clinical }: { clinical: boolean }) {
             >
               {HERO.primaryCta} <ArrowDown className="h-4 w-4" aria-hidden="true" />
             </a>
-            <a
+            {FIRST_YEAR_APPROVED && <a
               href={`#${FIRST_YEAR_ID}`}
               className="inline-flex min-h-12 items-center rounded-full border border-primary-foreground/50 px-6 text-base font-semibold hover:bg-primary-foreground/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
             >
               {HERO.secondaryCta}
-            </a>
+            </a>}
           </div>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-primary-foreground/90 sm:text-lg">
             {clinical ? HERO.intro : HERO.fallbackIntro}
@@ -189,6 +189,7 @@ function StaffVoices() {
 const STAGE_RULE = ['h-1', 'h-2', 'h-3.5']
 
 export function FirstYear() {
+  if (!FIRST_YEAR_APPROVED) return null
   return (
     <section id={FIRST_YEAR_ID} aria-labelledby="first-year-title" className="scroll-mt-28 bg-card">
       <div className={`${wrap} py-12 sm:py-16 lg:py-20`}>

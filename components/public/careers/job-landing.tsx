@@ -145,7 +145,7 @@ export function JobLanding(props: JobLandingProps) {
               href="/careers"
               className="mt-2 inline-block font-semibold text-secondary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
             >
-              See what your first year at JKKN looks like
+              See why people work at JKKN
             </Link>
           </p>
           <ul className="mt-5 flex flex-wrap gap-2 text-sm font-medium">

@@ -7,11 +7,11 @@ import { FileUp, PenLine } from 'lucide-react'
 export type ApplyMode = 'upload' | 'manual'
 
 export const AUTOFILL_PRIVACY_NOTICE =
-  "Your resume is read by AI (Anthropic's Claude) to fill in this form. We don't keep it. It's only sent to JKKN HR when you submit."
+  "Your CV is read by AI (Anthropic's Claude) to fill in this form. We don't keep it. It's only sent to JKKN HR when you submit."
 
 /** Main website: the text is read on JKKN's own system (MyJKKN) and deleted after reading. */
 export const AUTOFILL_PRIVACY_NOTICE_MAX =
-  "Your resume's text is read by AI (Anthropic's Claude) on JKKN's own system to fill in this form, and deleted after reading. The resume is only sent to JKKN HR when you submit."
+  "Your CV's text is read by AI (Anthropic's Claude) on JKKN's own system to fill in this form, and deleted after reading. The CV is only sent to JKKN HR when you submit."
 
 const card =
   'flex w-full items-start gap-3 rounded-xl border border-border bg-card p-4 text-left transition-colors hover:border-primary/60 hover:bg-primary/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary'
