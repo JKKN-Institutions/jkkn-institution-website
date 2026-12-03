@@ -48,8 +48,8 @@ export function CareersHero({ clinical }: { clinical: boolean }) {
           <figure className="relative lg:order-2">
             <div className="relative aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[34rem]">
               <Image
-                src={PHOTOS.clinicFloor.src}
-                alt={PHOTOS.clinicFloor.alt}
+                src={PHOTOS.dental.src}
+                alt={PHOTOS.dental.alt}
                 fill
                 priority
                 sizes="(min-width: 1024px) 55vw, 100vw"

@@ -2,7 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { FileUp } from 'lucide-react'
 import {
-  APPLY, FIRST_YEAR_SHORT, PHOTOS, REPLY_TIME_NOTE, WHY_HERE, clinicalCollegeFor, roleKindFor,
+  APPLY, FIRST_YEAR_SHORT, REPLY_TIME_NOTE, WHY_HERE, clinicalCollegeFor, roleKindFor,
 } from '@/lib/content/careers-story'
 import type { PublicJob } from '@/lib/schemas/public-careers'
 import { formatDate } from '@/lib/utils/careers-format'
@@ -19,7 +19,7 @@ export function JobWhyHere({ job }: { job: PublicJob }) {
   const college = clinicalCollegeFor(job.institution?.name)
   const copy = WHY_HERE[roleKindFor(job.role_category, job.institution?.name)]
   // The clinic floor is the dental hospital's own photo; other colleges show their building.
-  const photo = college ? (college.key === 'dental' ? PHOTOS.clinicFloor : college.photo) : null
+  const photo = college ? college.photo : null
   const place = job.department ? `${job.department.name}, ${institution}` : institution
   const closes = job.closes_at ? formatDate(job.closes_at) : null
   const openings = `${job.positions_open} ${job.positions_open === 1 ? 'opening' : 'openings'}`

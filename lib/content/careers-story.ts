@@ -46,17 +46,8 @@ const CMS = 'https://pmqodbfhsejbvfbmsfeq.supabase.co/storage/v1/object/public/c
 export interface StoryPhoto { src: string; alt: string; width: number; height: number; source: string }
 
 export const PHOTOS = {
-  /**
-   * NEEDS THE DIRECTOR'S OKAY: it shows patients and staff. It is the hero of
-   * dental.jkkn.ac.in today; this is a resized copy (1600 px) of
-   * https://dental.jkkn.ac.in/images/JKKN-Dental-Clinical-Training.webp
-   */
-  clinicFloor: {
-    src: '/images/careers/dental-hospital-clinic-floor.webp',
-    alt: 'Senior Learners and learners treating patients at the dental chairs of JKKN Dental College and Hospital',
-    width: 1600, height: 1067,
-    source: 'dental.jkkn.ac.in homepage (JKKN-Dental-Clinical-Training.webp)',
-  },
+  // No patient photos (Director, 3 Dec 2026): the hero uses the Dental building until a
+  // staff-only clinic photo with written permission is shot.
   campusGate: {
     src: `${CMS}/06032de1-cbb1-498b-bdc1-52e1ffd4c8e9.webp`,
     alt: 'The main gate of the JKKN campus in Komarapalayam',
@@ -105,7 +96,7 @@ export const HERO = {
   lines: ['Care and teach in one place.', 'Grow fast.', 'Belong here.'],
   intro:
     'At JKKN Dental College and Hospital, and in the Nursing, Pharmacy and Allied Health Sciences colleges beside it, you look after patients and teach learners in the same working day. You get new tools early, real responsibility early, and a campus where people know you.',
-  photoCaption: 'The clinic floor at JKKN Dental College and Hospital, Komarapalayam.',
+  photoCaption: 'JKKN Dental College and Hospital, Komarapalayam.',
   primaryCta: 'See open roles',
   secondaryCta: 'Your first year here',
   /** Shown on a college site (not jkkn.ac.in), where the clinical story may not fit. */

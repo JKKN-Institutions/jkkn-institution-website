@@ -108,12 +108,12 @@ export default async function JobPage({ params }: JobPageProps) {
       <JobViewTracker jobId={job.id} title={formatJobTitle(job.title)} institution={job.institution?.name ?? ''} />
 
       {/* Mobile order: job → form → similar jobs. From lg the form is a sticky second column. */}
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-8 sm:px-6 sm:py-12 lg:grid-cols-[minmax(0,1fr)_420px]">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 py-8 sm:px-6 sm:py-12 lg:grid-cols-[minmax(0,1fr)_420px]">
         <JobDetail job={job} slug={slug} pageUrl={pageUrl} listPage={listPage} cvAutofill={autofillVia !== null} />
         <aside
           id={APPLY_SECTION_ID}
           aria-label="Apply for this job"
-          className="scroll-mt-32 lg:sticky lg:top-32 lg:row-span-2 lg:max-h-[calc(100dvh-9rem)] lg:self-start lg:overflow-y-auto lg:rounded-2xl"
+          className="min-w-0 scroll-mt-32 lg:sticky lg:top-32 lg:row-span-2 lg:max-h-[calc(100dvh-9rem)] lg:self-start lg:overflow-y-auto lg:rounded-2xl"
         >
           {autofillVia && <AutofillInvite />}
           <ApplyForm
