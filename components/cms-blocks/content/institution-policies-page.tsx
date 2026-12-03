@@ -250,6 +250,17 @@ const CATEGORY_CONFIG: Record<
   },
 }
 
+/**
+ * CMS data can hold a category this block does not know, and one unknown value used to crash the
+ * whole page. The engineering page stores 'learner' where this block uses 'student' (see the
+ * terminology sweep in docs/database/engineering-supabase/01-terminology-compliance-sweep.sql).
+ */
+function normalizePolicyCategory(category: unknown): PolicyCategory {
+  if (category === 'learner') return 'student'
+  const parsed = PolicyCategoryEnum.safeParse(category)
+  return parsed.success ? parsed.data : 'general'
+}
+
 // ==========================================
 // Default Policy Items (Engineering College)
 // ==========================================
@@ -890,7 +901,10 @@ export default function InstitutionPoliciesPage({
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedCategory, setSelectedCategory] = useState<PolicyCategory | 'all'>('all')
 
-  const displayPolicies = policies.length > 0 ? policies : defaultPolicies
+  const displayPolicies = (policies.length > 0 ? policies : defaultPolicies).map((policy) => ({
+    ...policy,
+    category: normalizePolicyCategory(policy.category),
+  }))
 
   // Filter policies
   const filteredPolicies = displayPolicies.filter((policy) => {
