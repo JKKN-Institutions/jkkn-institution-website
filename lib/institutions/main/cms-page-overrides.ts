@@ -99,21 +99,25 @@ const RANKINGS_BLOCK_OVERRIDES: Partial<Record<string, (props: Props) => Props>>
 }
 
 /**
- * /fee-structure FAQ: hostel and mess amounts from the fee config (read 2026-12-03, the user: correct for all colleges).
+ * /fee-structure FAQ: hostel and mess amounts from the fee config (read 2026-12-03, the user: correct for all colleges);
+ * bus fee ₹5,500 a year on every route (college office via the user, 2026-11-21).
  * Block props are plain JSON, so the sentence is swapped wherever the page holds it.
  */
 export const FEE_SLUG = 'fee-structure'
 export const HOSTEL_OLD = 'hostel (₹65,000–₹95,000/year), mess (₹45,000–₹60,000/year)'
 export const HOSTEL_NEW = 'hostel room (₹27,500–₹72,500/year), mess (₹42,500 or ₹62,500/year)'
+export const BUS_OLD = 'transport (₹25,000–₹48,000/year based on route)'
+export const BUS_NEW = 'college bus (₹5,500/year on every route)'
 
-function swapHostelFees(props: Props): Props {
-  return JSON.parse(JSON.stringify(props).split(HOSTEL_OLD).join(HOSTEL_NEW)) as Props
+function swapExtraFees(props: Props): Props {
+  const text = JSON.stringify(props).split(HOSTEL_OLD).join(HOSTEL_NEW).split(BUS_OLD).join(BUS_NEW)
+  return JSON.parse(text) as Props
 }
 
 /** Returns new block objects; the blocks passed in are never mutated. */
 export function applyMainCmsPageOverrides<T extends CmsBlock>(slug: string, blocks: T[]): T[] {
   if (slug === FEE_SLUG) {
-    return blocks.map((block) => (isRecord(block.props) ? { ...block, props: swapHostelFees(block.props) } : block))
+    return blocks.map((block) => (isRecord(block.props) ? { ...block, props: swapExtraFees(block.props) } : block))
   }
   if (slug !== RANKINGS_SLUG) return blocks
   return blocks.map((block) => {

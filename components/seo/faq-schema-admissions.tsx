@@ -51,7 +51,7 @@ export function FAQSchemaAdmissions() {
     },
     {
       question: 'What is the fee structure for engineering courses?',
-      answer: 'Annual tuition fees range from ₹75,000 to ₹1,00,000 depending on the branch. Additional charges for hostel, transportation, and activities apply. Scholarships and fee concessions available for eligible students.'
+      answer: 'Management Quota tuition is ₹80,000 a year for B.E. CSE and B.Tech IT, ₹70,000 for ECE and ₹45,000 for EEE and Mechanical. Government Quota tuition is as per Government norms. The college bus costs ₹5,500 a year on every route. Scholarships and fee concessions available for eligible students.'
     },
     {
       question: 'Does JKKN Engineering College provide hostel facilities?',
@@ -98,7 +98,7 @@ export function FAQSchemaAdmissionsMain() {
     },
     {
       question: 'What is the fee structure at JKKN colleges?',
-      answer: 'Fee structures vary by program. Approximate annual tuition ranges from ₹35,000 for Arts & Science programs to ₹5,00,000 for BDS. Hostel room is ₹27,500 to ₹72,500 a year and mess ₹42,500 or ₹62,500 a year. Exact fees are confirmed during the admission process. Scholarships and fee concessions are available for eligible students.'
+      answer: 'Management Quota fees per year: Arts & Science ₹20,000 to ₹34,000, B.Ed ₹35,000, B.E. / B.Tech ₹45,000 to ₹80,000, B.Pharm ₹1,40,000, B.Sc Nursing ₹1,50,000 to ₹1,75,000, and BDS ₹4,50,000 (day scholar) or ₹5,50,000 (with hostel). Government Quota fees are as per Government norms. Hostel room is ₹27,500 to ₹72,500 a year and mess ₹42,500 or ₹62,500 a year. Exact fees are confirmed during the admission process. Scholarships and fee concessions are available for eligible students.'
     },
     {
       question: 'Are scholarships available at JKKN Institutions?',
@@ -172,7 +172,7 @@ export function HowToSchemaAdmissions() {
       '@type': 'MonetaryAmount',
       'currency': 'INR',
       'value': '80000',
-      'description': 'Annual tuition fee (AICTE regulated, 2026-27)',
+      'description': 'Highest Management Quota tuition per year for B.E. / B.Tech',
     },
     'step': [
       {
@@ -206,7 +206,7 @@ export function HowToSchemaAdmissions() {
         '@type': 'HowToStep',
         'position': 5,
         'name': 'Pay College Fees and Complete Enrollment',
-        'text': 'Pay the annual tuition fee (₹80,000–₹1,00,000 depending on branch) and hostel/transport fees if required. Collect your student ID and complete the enrollment formalities at the college office.',
+        'text': 'Pay the annual tuition fee (Management Quota: ₹45,000 to ₹80,000 depending on branch; Government Quota: as per Government norms) and hostel/transport fees if required. Collect your student ID and complete the enrollment formalities at the college office.',
       },
     ],
   }
