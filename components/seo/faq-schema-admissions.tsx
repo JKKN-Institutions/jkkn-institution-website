@@ -110,7 +110,7 @@ export function FAQSchemaAdmissionsMain() {
     },
     {
       question: 'Where is JKKN Institutions located?',
-      answer: 'JKKN Institutions is located at Natarajapuram, NH-544 (Salem to Coimbatore National Highway), Komarapalayam (TK), Namakkal (DT), Tamil Nadu 638183. The campus is 15 km from Erode City, well-connected by road and rail, near Salem, Erode, Tiruchengode, and Namakkal.'
+      answer: 'JKKN Institutions is located at Natarajapuram, NH-544 (Salem to Coimbatore National Highway), Komarapalayam (TK), Namakkal (DT), Tamil Nadu 638183. The campus is 18 km from Erode bus stand, well-connected by road and rail, near Salem, Erode, Tiruchengode, and Namakkal.'
     },
     {
       question: 'Does JKKN provide hostel and campus facilities?',

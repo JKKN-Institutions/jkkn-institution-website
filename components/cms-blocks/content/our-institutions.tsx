@@ -24,7 +24,7 @@ export const OurInstitutionsPropsSchema = z.object({
     'At JKKN Institutions, our core teaching objective is to empower learners with technical knowledge and essential skills to meet the growing challenges of today\'s competitive world. We implement cutting-edge teaching practices, laying a robust foundation for holistic education.',
     'Our state-of-the-art campus features meticulously designed academic blocks, advanced learning lab facilities, operation centers, knowledge-rich libraries, and comprehensive sports infrastructure. We also provide separate accommodations for boys and girls, as well as general and dental hospitals for healthcare services and practices. Our proactive Placement Cell assures successful placement opportunities for all our learners.',
     'With contemporary facilities designed for the continuous enhancement of both learners and senior learners, we maintain tie-ups with leading manufacturing and commercial enterprises. These connections facilitate valuable industrial and corporate exposure, aligning our educational experiences with real-world applications.',
-    'Situated at Komarapalayam, just 15 km from Erode City in Tamil Nadu, India, we are easily accessible via Erode railway station and Salem/Coimbatore airports.',
+    'Situated at Komarapalayam, 18 km from Erode bus stand in Tamil Nadu, India, we are easily accessible via Erode railway station and Salem/Coimbatore airports.',
     'JKKN Institutions are home to some of the region\'s leading institutes of higher learning. We foster a culture that emphasises commitment, transparency, and teamwork. Our continuing success is marked by our reputation as a knowledge center, generating and nurturing exceptional levels of opportunity and initiative.',
   ]).describe('Content paragraphs'),
 
@@ -99,7 +99,7 @@ export function OurInstitutions({
     'At JKKN Institutions, our core teaching objective is to empower learners with technical knowledge and essential skills to meet the growing challenges of today\'s competitive world. We implement cutting-edge teaching practices, laying a robust foundation for holistic education.',
     'Our state-of-the-art campus features meticulously designed academic blocks, advanced learning lab facilities, operation centers, knowledge-rich libraries, and comprehensive sports infrastructure. We also provide separate accommodations for boys and girls, as well as general and dental hospitals for healthcare services and practices. Our proactive Placement Cell assures successful placement opportunities for all our learners.',
     'With contemporary facilities designed for the continuous enhancement of both learners and senior learners, we maintain tie-ups with leading manufacturing and commercial enterprises. These connections facilitate valuable industrial and corporate exposure, aligning our educational experiences with real-world applications.',
-    'Situated at Komarapalayam, just 15 km from Erode City in Tamil Nadu, India, we are easily accessible via Erode railway station and Salem/Coimbatore airports.',
+    'Situated at Komarapalayam, 18 km from Erode bus stand in Tamil Nadu, India, we are easily accessible via Erode railway station and Salem/Coimbatore airports.',
     'JKKN Institutions are home to some of the region\'s leading institutes of higher learning. We foster a culture that emphasises commitment, transparency, and teamwork. Our continuing success is marked by our reputation as a knowledge center, generating and nurturing exceptional levels of opportunity and initiative.',
   ]
 

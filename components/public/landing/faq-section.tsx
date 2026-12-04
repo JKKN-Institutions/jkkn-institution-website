@@ -64,7 +64,7 @@ const faqs = [
   {
     question: 'How do I reach JKKN from Erode?',
     answer:
-      'JKKN is located just 15 km from Erode City on NH-544 (Salem-Coimbatore Highway). Reach by bus from Erode Bus Stand (30 minutes), train to Erode Junction (18 km), or air via Salem Airport (60 km) or Coimbatore Airport (100 km).',
+      'JKKN is 18 km from Erode bus stand, on NH-544 (Salem-Coimbatore Highway). Reach by bus from Erode Bus Stand, train to Erode Junction (22 km), or air via Salem Airport (60 km) or Coimbatore Airport (100 km).',
   },
   {
     question: "What is JKKN's address?",
