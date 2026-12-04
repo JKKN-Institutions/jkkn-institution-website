@@ -126,6 +126,16 @@ function overrideAdmissionHero(props: Props): Props {
   return props.trustBadges === undefined ? { ...props, trustBadges: ENGG_TRUST_BADGES } : props
 }
 
+/** /our-institutions said the campus is 15 km from Erode City; the road distance to Erode bus stand is 18 km (measured 2026-12-03). */
+export const ERODE_DISTANCE_OLD = 'just 15 km from Erode City in Tamil Nadu, India,'
+export const ERODE_DISTANCE_NEW = '18 km from Erode bus stand in Tamil Nadu, India,'
+
+function overrideInstitutions(props: Props): Props {
+  if (!Array.isArray(props.paragraphs)) return props
+  const paragraphs = props.paragraphs.map((text) => (typeof text === 'string' ? text.replace(ERODE_DISTANCE_OLD, ERODE_DISTANCE_NEW) : text))
+  return { ...props, paragraphs }
+}
+
 function overrideBlock(slug: string, block: CmsBlock): Props | null {
   if (!isRecord(block.props)) return null
   if (block.component_name === 'ApprovalsAffiliationSection' && slug === APPROVALS_SLUG) {
@@ -133,6 +143,7 @@ function overrideBlock(slug: string, block: CmsBlock): Props | null {
   }
   if (block.component_name === 'AdmissionHero') return overrideAdmissionHero(block.props)
   if (block.component_name === 'ModernTransportSection') return overrideTransport(block.props)
+  if (block.component_name === 'OurInstitutions') return overrideInstitutions(block.props)
   return null
 }
 
