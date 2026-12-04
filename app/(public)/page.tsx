@@ -24,6 +24,8 @@ import {
   applyEngineeringHomepageOverrides,
   applyEngineeringHomepageSeoOverrides,
 } from '@/lib/institutions/engineering/homepage-overrides'
+import { HOME_SLUG } from '@/lib/institutions/main/claim-corrections'
+import { applyMainCmsPageOverrides, applyMainCmsSeoOverrides } from '@/lib/institutions/main/cms-page-overrides'
 
 // Generate metadata for SEO
 export async function generateMetadata(): Promise<Metadata> {
@@ -58,7 +60,11 @@ export async function generateMetadata(): Promise<Metadata> {
   const cmsSeo = Array.isArray(page.cms_seo_metadata)
     ? page.cms_seo_metadata[0]
     : page.cms_seo_metadata
-  const seo = isInstitution('engineering') ? applyEngineeringHomepageSeoOverrides(cmsSeo) : cmsSeo
+  const seo = isInstitution('engineering')
+    ? applyEngineeringHomepageSeoOverrides(cmsSeo)
+    : isInstitution('main')
+      ? applyMainCmsSeoOverrides(HOME_SLUG, cmsSeo)
+      : cmsSeo
 
   return {
     title: {
@@ -214,7 +220,11 @@ export default async function HomePage() {
     parent_block_id: block.parent_block_id,
     is_visible: block.is_visible ?? true,
   }))
-  const blocks = isInstitution('engineering') ? applyEngineeringHomepageOverrides(cmsBlocks) : cmsBlocks
+  const blocks = isInstitution('engineering')
+    ? applyEngineeringHomepageOverrides(cmsBlocks)
+    : isInstitution('main')
+      ? applyMainCmsPageOverrides(HOME_SLUG, cmsBlocks)
+      : cmsBlocks
 
   // Extract typography settings from page metadata
   const pageTypography = (page.metadata as Record<string, unknown> | null)?.typography as PageTypographySettings | undefined

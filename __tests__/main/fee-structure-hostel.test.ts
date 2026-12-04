@@ -22,6 +22,6 @@ describe('main /fee-structure hostel and bus fees', () => {
   })
 
   it('leaves every other page alone', () => {
-    expect(applyMainCmsPageOverrides('about', blocks)).toBe(blocks)
+    expect(applyMainCmsPageOverrides('contact', blocks)).toBe(blocks)
   })
 })

@@ -10,6 +10,11 @@
  * NAAC grades: NAAC "Institutions having valid accreditation" list as on 14-08-2025 (re-read 2026-11-20).
  */
 
+import { NAAC_BY_COLLEGE } from './naac'
+import { correctProps, correctText, isCorrectedSlug, isDroppedBlock } from './claim-corrections'
+
+export { NAAC_BY_COLLEGE }
+
 type Props = Record<string, unknown>
 
 interface CmsBlock {
@@ -22,8 +27,6 @@ function isRecord(value: unknown): value is Props {
 }
 
 export const RANKINGS_SLUG = 'rankings-and-recognitions'
-
-export const NAAC_BY_COLLEGE = 'Dental A, Pharmacy A, Nursing B++, Engineering B+, Arts and Science B'
 
 const HERO_SUBTITLE_OLD =
   'NAAC A Accredited | AICTE Approved | UGC Recognised | NBA Accredited | NIRF Ranked | 74+ Years of Excellence'
@@ -119,6 +122,11 @@ export function applyMainCmsPageOverrides<T extends CmsBlock>(slug: string, bloc
   if (slug === FEE_SLUG) {
     return blocks.map((block) => (isRecord(block.props) ? { ...block, props: swapExtraFees(block.props) } : block))
   }
+  if (isCorrectedSlug(slug)) {
+    return blocks
+      .filter((block) => !isDroppedBlock(slug, block.component_name))
+      .map((block) => (isRecord(block.props) ? { ...block, props: correctProps(slug, block.props) } : block))
+  }
   if (slug !== RANKINGS_SLUG) return blocks
   return blocks.map((block) => {
     const override = RANKINGS_BLOCK_OVERRIDES[block.component_name]
@@ -128,8 +136,13 @@ export function applyMainCmsPageOverrides<T extends CmsBlock>(slug: string, bloc
 
 /** Title and description of a main-site CMS page (cms_seo_metadata), with their share-text copies. */
 export function applyMainCmsSeoOverrides<T extends object>(slug: string, seo: T | null | undefined): T | null | undefined {
-  if (!seo || slug !== RANKINGS_SLUG) return seo
+  if (!seo) return seo
   const row = seo as Props
+  if (isCorrectedSlug(slug)) {
+    const entries = Object.entries(row).map(([key, value]) => [key, typeof value === 'string' ? correctText(slug, value) : value])
+    return Object.fromEntries(entries) as T
+  }
+  if (slug !== RANKINGS_SLUG) return seo
   const out: Props = { ...row }
   for (const key of ['meta_title', 'og_title', 'twitter_title']) {
     if (row[key] === META_TITLE_OLD) out[key] = META_TITLE_NEW
