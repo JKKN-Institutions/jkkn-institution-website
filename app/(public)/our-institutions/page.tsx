@@ -5,6 +5,7 @@ import { Suspense } from 'react'
 import { getInstitutionId } from '@/lib/config/multi-tenant'
 import { getPageBySlug, getPageWithVisibility } from '@/app/actions/cms/pages'
 import { getActiveCustomComponents } from '@/app/actions/cms/get-custom-components'
+import { applyEngineeringCmsPageOverrides } from '@/lib/institutions/engineering/cms-page-overrides'
 import { PageRenderer } from '@/components/cms-blocks/page-renderer'
 import { CustomComponentRegistrar } from '@/components/cms-blocks/custom-component-registrar'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -167,7 +168,7 @@ export default async function OurInstitutionsPage() {
   const redirectUrl = pageMetadata?.redirect_url as string | undefined
   if (redirectUrl) return <CmsRedirect url={redirectUrl} />
 
-  const blocks = page.cms_page_blocks.map((block) => ({
+  const cmsBlocks = page.cms_page_blocks.map((block) => ({
     id: block.id,
     component_name: block.component_name,
     props: block.props,
@@ -175,6 +176,8 @@ export default async function OurInstitutionsPage() {
     parent_block_id: block.parent_block_id,
     is_visible: block.is_visible ?? true,
   }))
+  // This static route bypasses [...slug], where the engineering corrections are applied.
+  const blocks = institutionId === 'engineering' ? applyEngineeringCmsPageOverrides(CMS_SLUG, cmsBlocks) : cmsBlocks
 
   const pageTypography = (page.metadata as Record<string, unknown> | null)?.typography as PageTypographySettings | undefined
 
