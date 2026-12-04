@@ -44,7 +44,7 @@ const INSTITUTIONS: InstitutionEntry[] = [
     schemaType: 'CollegeOrUniversity',
     schemaId: 'https://dental.jkkn.ac.in/#organization',
     schemaDescription:
-      'BDS and MDS programs with 350-bed teaching hospital. DCI approved. Established 1987.',
+      'BDS and MDS programs with a 200+ chair dental hospital. DCI approved. Established 1987.',
     foundedYear: 1987,
   },
   {

@@ -78,13 +78,13 @@ const COLLEGES: Institution[] = [
     url: 'https://dental.jkkn.ac.in/',
     isExternal: true,
     description:
-      'BDS (Bachelor of Dental Surgery), MDS (Master of Dental Surgery) across 5 specialties. 350-bed teaching hospital. DCI approved.',
+      'BDS (Bachelor of Dental Surgery), MDS (Master of Dental Surgery) across 5 specialties. 200+ chair dental hospital. DCI approved.',
     visitLabel: 'Visit Dental College',
     alternateName: ['JKK Nataraja Dental College', 'JKKN Dental'],
     schemaType: 'CollegeOrUniversity',
     schemaId: 'https://dental.jkkn.ac.in/#organization',
     schemaDescription:
-      'BDS and MDS programs with 350-bed teaching hospital. DCI approved. Established 1987.',
+      'BDS and MDS programs with a 200+ chair dental hospital. DCI approved. Established 1987.',
     foundedYear: 1987,
     approval: 'DCI Approved',
     affiliation: 'TN Dr. M.G.R. Medical University',
@@ -325,7 +325,7 @@ const FAQS = [
   },
   {
     q: 'How big is the JKKN campus?',
-    a: 'JKKN\'s main campus spans 70 acres on a single integrated site at Komarapalayam, accommodating all 9 institutions — academic blocks, learning labs, libraries, separate hostels for boys and girls, sports facilities, a 350-bed dental teaching hospital, auditoriums, and transport hubs serving Erode and Salem corridors.',
+    a: 'JKKN\'s main campus spans 70 acres on a single integrated site at Komarapalayam, accommodating all 9 institutions — academic blocks, learning labs, libraries, separate hostels for boys and girls, sports facilities, a 200+ chair dental hospital, auditoriums, and transport hubs serving Erode and Salem corridors.',
   },
   {
     q: 'Are JKKN colleges autonomous?',
@@ -350,7 +350,7 @@ const SERVICE_ICONS: Record<string, typeof Home> = {
   'Campus Transport': Bus,
   'Central Library': Library,
   'Sports Complex': Dumbbell,
-  'Teaching Hospital': Hospital,
+  'Dental Hospital': Hospital,
 }
 
 // ─── JSON-LD @graph Schema ──────────────────────────────────────────────────
@@ -1214,7 +1214,7 @@ export default function MainOurInstitutionsPage() {
             </h2>
             <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
               Everything a learner needs on a single integrated 70-acre campus — housing,
-              transport, libraries, sports, and a teaching hospital.
+              transport, libraries, sports, and a dental hospital.
             </p>
           </div>
 

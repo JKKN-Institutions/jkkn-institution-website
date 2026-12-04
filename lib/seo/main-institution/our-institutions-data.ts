@@ -228,10 +228,10 @@ export const SERVICES: ServiceEntry[] = [
       'Cricket ground, football field, indoor courts (badminton, basketball, volleyball), gym, and athletic track open to all learners.',
   },
   {
-    name: 'Teaching Hospital',
+    name: 'Dental Hospital',
     serviceType: 'Healthcare Service',
     description:
-      '350-bed teaching hospital at the Dental College providing clinical exposure for dental, allied health, and nursing learners.',
+      'Teaching hospital of the Dental College with 200+ dental chairs, where BDS and MDS learners treat patients.',
   },
 ]
 

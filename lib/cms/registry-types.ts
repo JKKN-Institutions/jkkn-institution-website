@@ -483,7 +483,7 @@ export const FAQSectionPropsSchema = z.object({
     },
     {
       question: 'What are the unique facilities available at JKKN campus?',
-      answer: "JKKN's 70-acre campus features smart Learning Studios, advanced research laboratories, digital library with 50,000+ books, 500-bed multi-specialty hospital, sports complex with indoor and outdoor facilities, auditorium (2000+ seating), food court, bank & post office, ambulance services, and complete Wi-Fi coverage. All facilities are designed to provide a holistic learning environment.",
+      answer: "JKKN's 70-acre campus features smart Learning Studios, advanced research laboratories, digital library with 50,000+ books, 200+ chair dental hospital, sports complex with indoor and outdoor facilities, auditorium (2000+ seating), food court, bank & post office, ambulance services, and complete Wi-Fi coverage. All facilities are designed to provide a holistic learning environment.",
     },
     {
       question: 'What makes JKKN different from other colleges in Tamil Nadu?',
@@ -969,7 +969,7 @@ export const AccreditationsSectionPropsSchema = z.object({
     {
       icon: 'CheckCircle',
       name: 'DCI Approved',
-      description: 'Dental Council of India approval for JKKN Dental College, authorizing BDS and MDS programs with 500-bed teaching hospital.',
+      description: 'Dental Council of India approval for JKKN Dental College, authorizing BDS and MDS programs.',
       order: 5,
     },
     {
@@ -1226,7 +1226,7 @@ export const CollegesGridPropsSchema = z.object({
 
   // Colleges data
   colleges: z.array(CollegeItemSchema).default([
-    { name: 'JKKN Dental College & Hospital', description: 'Premier dental education with 500-bed teaching hospital', headerColor: '#0b6d41', link: '/colleges/dental' },
+    { name: 'JKKN Dental College & Hospital', description: 'BDS and MDS with a 200+ chair dental hospital on campus', headerColor: '#0b6d41', link: '/colleges/dental' },
     { name: 'JKKN College of Pharmacy', description: 'B.Pharm, M.Pharm & Pharm.D programs with PCI approval', headerColor: '#1e3a8a', link: '/colleges/pharmacy' },
     { name: 'JKKN College of Engineering', description: 'AICTE approved programs in emerging technologies', headerColor: '#7c2d12', link: '/colleges/engineering' },
     { name: 'Sresakthimayeil Institute of Nursing', description: 'INC approved nursing programs with clinical training', headerColor: '#0f766e', link: '/colleges/nursing' },
@@ -1726,7 +1726,7 @@ export const CampusFeaturesGridPropsSchema = z.object({
     { emoji: '📚', title: 'Libraries', description: '50,000+ books, journals, digital resources across all campuses.' },
     { emoji: '🔬', title: 'Learning Labs', description: 'State-of-the-art labs, simulation centers, and research facilities.' },
     { emoji: '🏃', title: 'Sports', description: 'Cricket, basketball, volleyball, indoor games, and fitness center.' },
-    { emoji: '🏥', title: 'Healthcare', description: 'On-campus health center and attached hospital facilities.' },
+    { emoji: '🏥', title: 'Healthcare', description: 'On-campus health center and dental hospital.' },
     { emoji: '🚌', title: 'Transport', description: 'College buses covering Namakkal, Salem, Erode & surrounding areas.' },
     { emoji: '🛡️', title: 'Security', description: '24/7 CCTV surveillance, security personnel, strict visitor management.' },
   ]),

@@ -263,7 +263,7 @@ export default function MainAdmissionsPage() {
         colleges={[
           {
             name: 'JKKN Dental College and Hospital',
-            description: 'Premier dental education with 500-bed teaching hospital',
+            description: 'BDS and MDS with a 200+ chair dental hospital on campus',
             headerColor: '#0b6d41',
             link: 'https://dental.jkkn.ac.in/admission',
           },
@@ -572,7 +572,7 @@ export default function MainAdmissionsPage() {
           { emoji: '', icon: 'BookOpen', title: 'Libraries', description: '50,000+ books, journals, digital resources across all campuses.' },
           { emoji: '', icon: 'FlaskConical', title: 'Learning Learning Labs', description: 'State-of-the-art learning labs, simulation centers, and research facilities.' },
           { emoji: '', icon: 'Trophy', title: 'Sports', description: 'Cricket, basketball, volleyball, indoor games, and fitness center.' },
-          { emoji: '', icon: 'HeartPulse', title: 'Healthcare', description: 'On-campus health center and attached hospital facilities.' },
+          { emoji: '', icon: 'HeartPulse', title: 'Healthcare', description: 'On-campus health center and dental hospital.' },
           { emoji: '', icon: 'Bus', title: 'Transport', description: 'College buses covering Namakkal, Salem, Erode & surrounding areas.' },
           { emoji: '', icon: 'ShieldCheck', title: 'Security', description: '24/7 CCTV surveillance, security personnel, strict visitor management.' },
         ]}

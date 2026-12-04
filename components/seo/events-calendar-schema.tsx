@@ -341,7 +341,7 @@ export function EventsCalendarSchema() {
           {
             "@type": "Event",
             "name": "Campus Tour - Dental College & Hospital",
-            "description": "Guided tour of JKKN Dental College facilities including the 300-bed dental hospital, clinics, and laboratories.",
+            "description": "Guided tour of JKKN Dental College facilities including the 200+ chair dental hospital, clinics, and laboratories.",
             "startDate": "2026-01-15T10:00:00+05:30",
             "endDate": "2026-01-15T11:00:00+05:30",
             "duration": "PT1H",
@@ -578,7 +578,7 @@ export function EventsCalendarSchema() {
         "location": {
           "@type": "Hospital",
           "name": "JKKN Dental College and Hospital",
-          "description": "300-bed dental hospital with state-of-the-art facilities",
+          "description": "Dental hospital with 200+ dental chairs",
           "medicalSpecialty": [
             "Dentistry",
             "Orthodontics",

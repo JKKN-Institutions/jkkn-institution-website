@@ -114,7 +114,7 @@ export function FAQSchemaAdmissionsMain() {
     },
     {
       question: 'Does JKKN provide hostel and campus facilities?',
-      answer: 'Yes, JKKN offers separate hostels for boys and girls with 24/7 security, Wi-Fi, and mess facilities. The campus features a 500-bed teaching hospital, 50,000+ book library, state-of-the-art laboratories, sports facilities, college bus transport covering Namakkal, Salem, Erode and surrounding areas, cafeteria, and 24/7 CCTV surveillance.'
+      answer: 'Yes, JKKN offers separate hostels for boys and girls with 24/7 security, Wi-Fi, and mess facilities. The campus features a 200+ chair dental hospital, 50,000+ book library, state-of-the-art laboratories, sports facilities, college bus transport covering Namakkal, Salem, Erode and surrounding areas, cafeteria, and 24/7 CCTV surveillance.'
     },
   ]
 
