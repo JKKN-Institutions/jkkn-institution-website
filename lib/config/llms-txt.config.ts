@@ -122,7 +122,7 @@ Contact: +91 93458 55001 | info@jkkn.ac.in | ${siteUrl}
 - [JKKN College of Arts and Science](https://cas.jkkn.ac.in/): Established 1974. UG/PG programs. Periyar University affiliated. UGC recognized.
 - [JKKN College of Allied Health Sciences](https://ahs.jkkn.ac.in/): Established 2019. B.Sc Allied Health Sciences. Tamil Nadu Dr. M.G.R. Medical University affiliated.
 - [Sresakthimayeil Institute of Nursing and Research](https://nursing.sresakthimayeil.jkkn.ac.in/): Established 2006. B.Sc Nursing, P.B.B.Sc Nursing, M.Sc Nursing. Indian Nursing Council recognized.
-- [JKKN College of Education](https://edu.jkkn.ac.in/): Established 2016. B.Ed. NCTE approved, TNTEU affiliated.
+- [JKKN College of Education](https://edu.jkkn.ac.in/): Established 2016. B.Ed. NCTE recognised, TNTEU affiliated; you apply to the college directly (no state counselling for its self-financing seats).
 
 ## Schools Under JKKN
 
@@ -132,7 +132,7 @@ Contact: +91 93458 55001 | info@jkkn.ac.in | ${siteUrl}
 
 ## Admissions
 
-- [Admissions 2026-27](${siteUrl}/admissions): Programs across all 7 colleges. NEET required for Dental (BDS/MDS); TNEA counselling for Engineering; TNTEU counselling for B.Ed; merit-based for Arts & Science, Pharmacy, Nursing and Allied Health Sciences.
+- [Admissions 2026-27](${siteUrl}/admissions): Programs across all 7 colleges. NEET required for Dental (BDS/MDS); TNEA counselling for Engineering; direct admission at the college for B.Ed; merit-based for Arts & Science, Pharmacy, Nursing and Allied Health Sciences.
 - Online application: jkkn.ai/apply/jkkn-admission-2026.
 - Contact admissions: +91 93458 55001.
 
@@ -157,7 +157,7 @@ Contact: +91 93458 55001 | info@jkkn.ac.in | ${siteUrl}
 - Dental Council of India Recognition
 - Pharmacy Council of India Approval
 - Indian Nursing Council Recognition
-- NCTE Approval (Education)
+- NCTE Recognition (Education)
 - Unnat Bharat Abhiyan — Ministry of Education
 
 ## About
