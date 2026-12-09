@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { buildJobPostingJsonLd } from '@/components/seo/job-posting-schema'
 import type { PublicJob } from '@/lib/schemas/public-careers'
@@ -41,6 +43,17 @@ describe('buildIndeedJobXml', () => {
     expect(xml).toContain('<education><![CDATA[Postgraduate degree]]></education>')
     expect(xml).toContain('<category><![CDATA[Teaching Faculty]]></category>')
     expect(xml).toContain('<experience><![CDATA[5+ years]]></experience>')
+  })
+
+  it('keeps the job URL clean when no utm is given (what the live feed does)', () => {
+    const xml = buildIndeedJobXml(entryFor(), { accountEmail: EMAIL })!
+    expect(xml).toContain(`<url><![CDATA[${PAGE}]]></url>`)
+    expect(xml).not.toContain('utm_')
+  })
+
+  it('the live feed route passes no utm (robots.txt disallows /*?utm_ links)', () => {
+    const route = readFileSync(join(process.cwd(), 'app', 'indeed-jobs.xml', 'route.ts'), 'utf8')
+    expect(route).not.toMatch(/INDEED_UTM|utm\s*:/)
   })
 
   it('leaves out the ATS-only tags', () => {

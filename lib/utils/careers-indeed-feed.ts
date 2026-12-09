@@ -31,12 +31,16 @@ export interface IndeedFeedEntry {
 export interface IndeedJobOptions {
   /** The email address of JKKN's Indeed employer account (required by Indeed). */
   accountEmail: string
-  /** Added to every job URL so GA4 can tell Indeed visits apart. */
+  /**
+   * Added to every job URL so GA4 can tell Indeed visits apart. The live feed
+   * passes none: robots.txt disallows /*?utm_ links (see app/indeed-jobs.xml/route.ts).
+   */
   utm?: Record<string, string>
 }
 
 export type IndeedFeedOptions = IndeedJobOptions
 
+/** Not used by the live feed while robots.txt disallows /*?utm_ links. */
 export const INDEED_UTM: Readonly<Record<string, string>> = { utm_source: 'indeed', utm_medium: 'job_feed' }
 
 const JOB_TYPE: Record<string, string> = {
