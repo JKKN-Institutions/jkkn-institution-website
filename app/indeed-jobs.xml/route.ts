@@ -14,7 +14,7 @@ import { buildJobPostingJsonLd } from '@/components/seo/job-posting-schema'
 import { isMainInstitution } from '@/lib/config/multi-tenant'
 import { getSiteCareers } from '@/lib/services/public-careers-search'
 import { categoryLabel } from '@/lib/utils/careers-facets'
-import { buildIndeedFeedXml, INDEED_UTM, type IndeedFeedEntry } from '@/lib/utils/careers-indeed-feed'
+import { buildIndeedFeedXml, type IndeedFeedEntry } from '@/lib/utils/careers-indeed-feed'
 import { getSiteUrl } from '@/lib/utils/site-url'
 
 export const dynamic = 'force-dynamic'
@@ -54,9 +54,13 @@ export async function GET() {
     return new NextResponse('Service Unavailable', { status: 503, headers: { 'Retry-After': '600' } })
   }
 
+  // No UTM tag on the job links. robots.txt (lib/config/robots-txt.config.ts)
+  // disallows /*?utm_source= for every crawler without its own group, so a
+  // tagged link tells Indeed's crawler not to open the job page. Found
+  // 2026-12-10, when Indeed reported 9 of 369 feed jobs indexed. GA4 then sees
+  // Indeed visits by their referrer instead of a utm tag.
   const xml = buildIndeedFeedXml(entries, {
     accountEmail: INDEED_ACCOUNT_EMAIL,
-    utm: INDEED_UTM,
   })
   return new NextResponse(xml, {
     headers: {
