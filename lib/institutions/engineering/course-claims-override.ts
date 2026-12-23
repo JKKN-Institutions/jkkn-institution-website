@@ -18,10 +18,23 @@ interface Benefit {
   description: string
 }
 
-/** B.Tech IT: no per-role salary ranges. */
-export function withVerifiedItClaims<T extends { careerPaths?: CareerPath[] }>(data: T): T {
+const IT_CTA_LABEL_OLD = 'Apply Now for 2026-27'
+const IT_CTA_LABEL_NEW = 'Enquire for 2027-28'
+const IT_CTA_TEXT_OLD = 'Applications for 2026-27 batch are now open!'
+const IT_CTA_TEXT_NEW = 'Enquiries for 2027-28 are open.'
+
+interface ItPageData {
+  careerPaths?: CareerPath[]
+  heroCTAs?: { label: string }[]
+  ctaDescription?: string
+}
+
+/** B.Tech IT: no per-role salary ranges, and the admission buttons ask for 2027-28 (2026-12-23). */
+export function withVerifiedItClaims<T extends ItPageData>(data: T): T {
   return {
     ...data,
+    heroCTAs: data.heroCTAs?.map((cta) => (cta.label === IT_CTA_LABEL_OLD ? { ...cta, label: IT_CTA_LABEL_NEW } : cta)),
+    ctaDescription: data.ctaDescription?.replace(IT_CTA_TEXT_OLD, IT_CTA_TEXT_NEW),
     careerPaths: data.careerPaths?.map(({ avgSalary: _avgSalary, ...path }) => path),
   }
 }

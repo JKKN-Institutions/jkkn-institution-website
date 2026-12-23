@@ -19,7 +19,7 @@ export const SH_SAMPLE_DATA: SHCoursePageProps = {
     { icon: 'CheckCircle', label: 'Established', value: '2008' },
   ],
   heroCTAs: [
-    { label: 'Apply Now for 2026-27', link: 'https://www.jkkn.ai/apply/jkkn-admission-2026', variant: 'primary' },
+    { label: 'Enquire for 2027-28', link: 'https://www.jkkn.ai/apply/jkkn-admission-2026', variant: 'primary' },
     { label: 'Explore Learning Framework', link: '#curriculum', variant: 'secondary' },
   ],
   affiliatedTo: 'Autonomous | Affiliated to Anna University, Chennai',
@@ -454,7 +454,7 @@ export const SH_SAMPLE_DATA: SHCoursePageProps = {
   // CTA Section
   // ==========================================
   ctaTitle: 'Build Your Engineering Foundation with Science & Humanities',
-  ctaDescription: 'Join JKKN College of Engineering & Technology and gain comprehensive knowledge in fundamental sciences. Applications for 2026-27 batch are now open!',
+  ctaDescription: 'Join JKKN College of Engineering & Technology and gain comprehensive knowledge in fundamental sciences. Enquiries for 2027-28 are open.',
   ctaButtons: [
     { label: 'Apply Now', link: 'https://www.jkkn.ai/apply/jkkn-admission-2026', variant: 'primary' },
     { label: 'Talk to Counselor', link: 'tel:+919345855001', variant: 'secondary' },

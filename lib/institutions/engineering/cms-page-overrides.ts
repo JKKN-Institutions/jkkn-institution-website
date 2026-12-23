@@ -14,6 +14,7 @@
  *   ₹5,500 a year, the same on every route.
  */
 
+import { NEXT_YEAR_FEE_NOTE } from './admission-year'
 import { APPROVALS_DIRECT_ANSWER, NAAC_LABEL, UGC_SECTION_LABEL } from './official-data'
 
 type Props = Record<string, unknown>
@@ -122,8 +123,13 @@ function overrideTransport(props: Props): Props {
   return changed ? { ...props, features } : props
 }
 
+/** /fee-structure: the fees shown are 2026-27, and the 2027-28 note follows them (2026-12-23). */
+export const FEE_SUBTITLE_OLD =
+  'Course-wise fees for B.E / B.Tech / M.E / MBA programs for academic year 2026-27. Government Quota follows Tamil Nadu government norms; Management Quota fees are shown below.'
+
 function overrideAdmissionHero(props: Props): Props {
-  return props.trustBadges === undefined ? { ...props, trustBadges: ENGG_TRUST_BADGES } : props
+  const withNote = props.subtitle === FEE_SUBTITLE_OLD ? { ...props, subtitle: `${FEE_SUBTITLE_OLD} ${NEXT_YEAR_FEE_NOTE}` } : props
+  return withNote.trustBadges === undefined ? { ...withNote, trustBadges: ENGG_TRUST_BADGES } : withNote
 }
 
 /** /our-institutions said the campus is 15 km from Erode City; the road distance to Erode bus stand is 18 km (measured 2026-12-03). */

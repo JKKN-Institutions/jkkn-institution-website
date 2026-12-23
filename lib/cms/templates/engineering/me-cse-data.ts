@@ -105,20 +105,20 @@ export const meCSECourseData: MECSECoursePageProps = {
     ],
     importantDates: [
       {
-        label: 'Applications Open',
-        value: 'April 2026'
+        label: 'Enquiries for 2027-28',
+        value: 'Open now'
       },
       {
-        label: 'Last Date to Apply',
-        value: 'June 30, 2026'
+        label: 'CEETA-PG 2027',
+        value: 'Not announced yet'
       },
       {
-        label: 'Counselling',
-        value: 'July 2026'
+        label: 'CEETA-PG 2026 Last Date to Apply',
+        value: '10 April 2026'
       },
       {
-        label: 'Classes Commence',
-        value: 'August 2026'
+        label: 'CEETA-PG 2026 Exam (M.E.)',
+        value: '10 May 2026'
       }
     ]
   },
