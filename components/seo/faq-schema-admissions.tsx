@@ -42,7 +42,7 @@ export function FAQSchemaGenerator({ faqs }: { faqs: FAQItem[] }) {
 export function FAQSchemaAdmissions() {
   const faqs: FAQItem[] = [
     {
-      question: 'How do I apply for JKKN Engineering College admission 2026-27?',
+      question: 'How do I apply for JKKN Engineering College admission 2027-28?',
       answer: 'Apply online at jkkn.ac.in/admissions or visit our campus with required documents. You can also call +91 93458 55001 for admission guidance. Applications are accepted throughout the year, but seats are limited.'
     },
     {

@@ -230,7 +230,7 @@ export default function EngineeringCTASection({
               transitionDelay: '300ms'
             }}
           >
-            Admissions Open for 2026-27 Academic Year
+            Admission Enquiries Open for 2027-28
           </p>
         </div>
       </div>

@@ -18,6 +18,12 @@ import type { FooterSettings } from '@/app/actions/cms/footer'
 import { withoutUnsourcedFooterClaim } from '@/lib/institutions/engineering/footer-copy'
 import { LazyFooterMap } from './footer-map-lazy'
 
+/** Engineering already takes 2027-28 enquiries, so its footer never prints an earlier year than 2027. */
+function footerYear(): number {
+  const year = new Date().getFullYear()
+  return process.env.NEXT_PUBLIC_INSTITUTION_ID === 'engineering' ? Math.max(2027, year) : year
+}
+
 interface SiteFooterProps {
   settings?: FooterSettings
 }
@@ -198,7 +204,7 @@ export function SiteFooter({ settings }: SiteFooterProps) {
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="flex items-center gap-4 text-sm text-white/70 text-center md:text-left">
               <p suppressHydrationWarning>
-                © {new Date().getFullYear()} JKKN Institutions. All Rights Reserved.
+                © {footerYear()} JKKN Institutions. All Rights Reserved.
               </p>
               <span className="hidden md:inline text-white/30">|</span>
               <Link

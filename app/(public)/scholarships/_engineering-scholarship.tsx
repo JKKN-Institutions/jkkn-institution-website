@@ -318,7 +318,7 @@ export default function EngineeringScholarshipPage() {
       <section className="bg-[#0b6d41] py-14 md:py-20">
         <div className="max-w-5xl mx-auto px-4 md:px-8 text-center">
           <span className="inline-block bg-[#ffde59] text-[#0b6d41] text-xs font-semibold uppercase tracking-wide px-4 py-1.5 rounded-full mb-5">
-            Scholarships 2026-27
+            For 2027-28 Admission
           </span>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white mb-4">
             Scholarship Details
@@ -326,7 +326,8 @@ export default function EngineeringScholarshipPage() {
           <p className="text-white/80 text-base md:text-lg max-w-2xl mx-auto mb-8">
             Government, Trust, and Naan Mudhalvan scholarship benefits available
             for B.E / B.Tech, M.B.A, and M.E learners at JKKN College of
-            Engineering and Technology.
+            Engineering and Technology. Details are as per the 2026-27 schemes; the 2027-28 details
+            will be added when they are announced.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             <Link

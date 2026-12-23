@@ -372,7 +372,7 @@ function HeroSection({
               <div className="inline-flex items-center gap-2 bg-gradient-to-r from-yellow-50 to-orange-50 border-2 border-yellow-400 rounded-full px-4 py-2 shadow-md">
               <span className="text-yellow-600 text-lg">⭐</span>
               <span className="text-sm font-bold text-gray-800">
-                #JKKN100 Centenary Year Admissions Open 2026-27
+                Admission Enquiries Open 2027-28
               </span>
             </div>
             {/* Title with Brand Green Color */}

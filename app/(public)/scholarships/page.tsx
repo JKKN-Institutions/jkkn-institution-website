@@ -45,7 +45,7 @@ export async function generateMetadata(): Promise<Metadata> {
   if (id === 'engineering') {
     return {
       title:
-        'Scholarship Details 2026-27 | JKKN College of Engineering and Technology',
+        'Scholarships for 2027-28 Admission | JKKN College of Engineering and Technology',
       description:
         'Government, Trust, and Naan Mudhalvan scholarship details for B.E / B.Tech, M.B.A, and M.E programmes at JKKN Engineering College. Covers PMSS (SC/SCA/ST/BC-CC), First Graduate (BC/MBC/DNC/BCM), Maintenance, and Merit-based Trust Scholarship.',
       keywords: [
@@ -57,7 +57,7 @@ export async function generateMetadata(): Promise<Metadata> {
         'Trust scholarship JKKN',
         'BC MBC DNC BCM scholarship',
         'SC ST scholarship engineering',
-        'merit scholarship engineering 2026',
+        'merit scholarship engineering 2027',
         'JKKN BE BTech scholarship',
         'MBA scholarship Namakkal',
         'engineering scholarship eligibility',
@@ -65,7 +65,7 @@ export async function generateMetadata(): Promise<Metadata> {
       alternates: { canonical: 'https://engg.jkkn.ac.in/scholarships' },
       openGraph: {
         title:
-          'Scholarship Details 2026-27 — JKKN College of Engineering and Technology',
+          'Scholarships for 2027-28 Admission — JKKN College of Engineering and Technology',
         description:
           'Complete scholarship details for engineering programmes — Government schemes, Trust Merit Scholarship, and Naan Mudhalvan benefits.',
         url: 'https://engg.jkkn.ac.in/scholarships',
@@ -77,7 +77,7 @@ export async function generateMetadata(): Promise<Metadata> {
             url: '/og/engineering-admissions.jpg',
             width: 1200,
             height: 630,
-            alt: 'JKKN Engineering — Scholarship Details 2026-27',
+            alt: 'JKKN Engineering — Scholarships for 2027-28 Admission',
           },
         ],
       },

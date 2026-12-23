@@ -402,7 +402,7 @@ const INSTITUTION_SEO_CONFIGS: Record<string, InstitutionSEOConfig> = {
     numberOfEmployees: { min: 46, max: 46 },
 
     faqs: [
-      { question: 'How do I apply for JKKN Engineering College admission 2026-27?', answer: 'Apply online at jkkn.ac.in/admissions or visit our campus with required documents. You can also call +91 93458 55001 for admission guidance. Applications are accepted throughout the year, but seats are limited.' },
+      { question: 'How do I apply for JKKN Engineering College admission 2027-28?', answer: 'Apply online at jkkn.ac.in/admissions or visit our campus with required documents. You can also call +91 93458 55001 for admission guidance. Applications are accepted throughout the year, but seats are limited.' },
       { question: 'What are the eligibility criteria for B.E./B.Tech admission?', answer: 'A pass in 10+2 with Mathematics, Physics and Chemistry, with a minimum average of 45% for General Category and 40% for BC / MBC / DNC / SC / SCA / ST, as per the TNEA 2026 information brochure. Admission is through TNEA counselling or direct Management Quota.' },
       { question: 'What is the fee structure for engineering courses?', answer: 'For the 2026-27 academic year, Management Quota annual tuition ranges from ₹30,000 to ₹80,000 depending on the programme. Government Quota tuition is As Per Government Norm. Hostel, transport, examination fees and caution deposit are charged separately. Scholarships and fee concessions are available for eligible learners.' },
       { question: 'Does JKKN Engineering College provide hostel facilities?', answer: 'Yes, separate hostels for boys and girls with 24/7 security, Wi-Fi, mess facilities, and recreational rooms. Hostel and mess charges are quoted by the admissions office.' },

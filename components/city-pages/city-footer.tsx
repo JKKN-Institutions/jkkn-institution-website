@@ -85,7 +85,7 @@ export default function CityFooter() {
 
       {/* Bottom bar */}
       <div className="border-t border-white/10 pt-5 text-center text-xs opacity-60 max-w-5xl mx-auto">
-        &copy; 2026 JKKN College of Engineering and Technology | Part of JKKN Institutions |
+        &copy; 2027 JKKN College of Engineering and Technology | Part of JKKN Institutions |
         All institution names follow the JKKN Official Name Registry | Page optimised for SEO,
         AEO, and GEO
       </div>

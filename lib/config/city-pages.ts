@@ -213,11 +213,11 @@ export const CITY_PAGES_CONFIG: CityPageConfig[] = [
     seo: {
       title: 'Engineering College near Coimbatore - JKKNCET, 112 km on NH-544',
       description:
-        'JKKN College of Engineering and Technology is 112 km from Coimbatore on NH-544, in Komarapalayam. AICTE approved, affiliated to Anna University. Admissions 2026-27.',
+        'JKKN College of Engineering and Technology is 112 km from Coimbatore on NH-544, in Komarapalayam. AICTE approved, affiliated to Anna University. Admission 2027-28.',
       canonicalPath: '/coimbatore',
       ogImage: '/images/city/coimbatore-og.jpg',
       twitterDescription:
-        'JKKNCET, Komarapalayam: 112 km from Coimbatore on NH-544. AICTE approved. Admissions 2026-27.',
+        'JKKNCET, Komarapalayam: 112 km from Coimbatore on NH-544. AICTE approved. Admission 2027-28.',
     },
     schema: {
       breadcrumbLabel: 'Engineering College near Coimbatore',
@@ -636,11 +636,11 @@ export const CITY_PAGES_CONFIG: CityPageConfig[] = [
     seo: {
       title: 'Engineering College near Salem - JKKNCET, 57 km on NH-544',
       description:
-        'JKKN College of Engineering and Technology is 57 km from Salem on NH-544, in Komarapalayam. AICTE approved, affiliated to Anna University. Admissions 2026-27.',
+        'JKKN College of Engineering and Technology is 57 km from Salem on NH-544, in Komarapalayam. AICTE approved, affiliated to Anna University. Admission 2027-28.',
       canonicalPath: '/salem',
       ogImage: '/images/city/salem-og.jpg',
       twitterDescription:
-        'JKKNCET, Komarapalayam: 57 km from Salem on NH-544. AICTE approved. Admissions 2026-27.',
+        'JKKNCET, Komarapalayam: 57 km from Salem on NH-544. AICTE approved. Admission 2027-28.',
     },
     schema: {
       breadcrumbLabel: 'Engineering College near Salem',
@@ -731,11 +731,11 @@ export const CITY_PAGES_CONFIG: CityPageConfig[] = [
     seo: {
       title: 'Engineering College near Tiruppur - JKKNCET, 67 km on NH-544',
       description:
-        'JKKN College of Engineering and Technology is 67 km from Tiruppur on NH-544, in Komarapalayam. AICTE approved, affiliated to Anna University. Admissions 2026-27.',
+        'JKKN College of Engineering and Technology is 67 km from Tiruppur on NH-544, in Komarapalayam. AICTE approved, affiliated to Anna University. Admission 2027-28.',
       canonicalPath: '/tiruppur',
       ogImage: '/images/city/tiruppur-og.jpg',
       twitterDescription:
-        'JKKNCET, Komarapalayam: 67 km from Tiruppur on NH-544. AICTE approved. Admissions 2026-27.',
+        'JKKNCET, Komarapalayam: 67 km from Tiruppur on NH-544. AICTE approved. Admission 2027-28.',
     },
     schema: {
       breadcrumbLabel: 'Engineering College near Tiruppur',
@@ -826,11 +826,11 @@ export const CITY_PAGES_CONFIG: CityPageConfig[] = [
     seo: {
       title: 'Engineering College near Karur - JKKNCET, 84 km on NH-544',
       description:
-        'JKKN College of Engineering and Technology is 84 km from Karur on NH-544, in Komarapalayam. AICTE approved, affiliated to Anna University. Admissions 2026-27.',
+        'JKKN College of Engineering and Technology is 84 km from Karur on NH-544, in Komarapalayam. AICTE approved, affiliated to Anna University. Admission 2027-28.',
       canonicalPath: '/karur',
       ogImage: '/images/engineering/campus-hero.jpg',
       twitterDescription:
-        'JKKNCET, Komarapalayam: 84 km from Karur on NH-544. AICTE approved. Admissions 2026-27.',
+        'JKKNCET, Komarapalayam: 84 km from Karur on NH-544. AICTE approved. Admission 2027-28.',
     },
     schema: {
       breadcrumbLabel: 'Engineering College near Karur',
@@ -920,11 +920,11 @@ export const CITY_PAGES_CONFIG: CityPageConfig[] = [
     seo: {
       title: 'Engineering College near Tiruchengode - JKKNCET, 26 km on NH-544',
       description:
-        'JKKN College of Engineering and Technology is 26 km from Tiruchengode on NH-544, in Komarapalayam. AICTE approved, affiliated to Anna University. Admissions 2026-27.',
+        'JKKN College of Engineering and Technology is 26 km from Tiruchengode on NH-544, in Komarapalayam. AICTE approved, affiliated to Anna University. Admission 2027-28.',
       canonicalPath: '/tiruchengode',
       ogImage: '/images/engineering/campus-hero.jpg',
       twitterDescription:
-        'JKKNCET, Komarapalayam: 26 km from Tiruchengode on NH-544. AICTE approved. Admissions 2026-27.',
+        'JKKNCET, Komarapalayam: 26 km from Tiruchengode on NH-544. AICTE approved. Admission 2027-28.',
     },
     schema: {
       breadcrumbLabel: 'Engineering College near Tiruchengode',
@@ -1014,11 +1014,11 @@ export const CITY_PAGES_CONFIG: CityPageConfig[] = [
     seo: {
       title: 'Engineering College near Perundurai - JKKNCET, 29 km on NH-544',
       description:
-        'JKKN College of Engineering and Technology is 29 km from Perundurai on NH-544, in Komarapalayam. AICTE approved, affiliated to Anna University. Admissions 2026-27.',
+        'JKKN College of Engineering and Technology is 29 km from Perundurai on NH-544, in Komarapalayam. AICTE approved, affiliated to Anna University. Admission 2027-28.',
       canonicalPath: '/perundurai',
       ogImage: '/images/engineering/campus-hero.jpg',
       twitterDescription:
-        'JKKNCET, Komarapalayam: 29 km from Perundurai on NH-544. AICTE approved. Admissions 2026-27.',
+        'JKKNCET, Komarapalayam: 29 km from Perundurai on NH-544. AICTE approved. Admission 2027-28.',
     },
     schema: {
       breadcrumbLabel: 'Engineering College near Perundurai',
@@ -1108,11 +1108,11 @@ export const CITY_PAGES_CONFIG: CityPageConfig[] = [
     seo: {
       title: 'Engineering College near Dharmapuri - JKKNCET, 110 km on NH-544',
       description:
-        'JKKN College of Engineering and Technology is 110 km from Dharmapuri on NH-544, in Komarapalayam. AICTE approved, affiliated to Anna University. Admissions 2026-27.',
+        'JKKN College of Engineering and Technology is 110 km from Dharmapuri on NH-544, in Komarapalayam. AICTE approved, affiliated to Anna University. Admission 2027-28.',
       canonicalPath: '/dharmapuri',
       ogImage: '/images/engineering/campus-hero.jpg',
       twitterDescription:
-        'JKKNCET, Komarapalayam: 110 km from Dharmapuri on NH-544. AICTE approved. Admissions 2026-27.',
+        'JKKNCET, Komarapalayam: 110 km from Dharmapuri on NH-544. AICTE approved. Admission 2027-28.',
     },
     schema: {
       breadcrumbLabel: 'Engineering College near Dharmapuri',
@@ -1202,11 +1202,11 @@ export const CITY_PAGES_CONFIG: CityPageConfig[] = [
     seo: {
       title: 'Engineering College near Rasipuram - JKKNCET, 60 km on NH-544',
       description:
-        'JKKN College of Engineering and Technology is 60 km from Rasipuram on NH-544, in Komarapalayam. AICTE approved, affiliated to Anna University. Admissions 2026-27.',
+        'JKKN College of Engineering and Technology is 60 km from Rasipuram on NH-544, in Komarapalayam. AICTE approved, affiliated to Anna University. Admission 2027-28.',
       canonicalPath: '/rasipuram',
       ogImage: '/images/engineering/campus-hero.jpg',
       twitterDescription:
-        'JKKNCET, Komarapalayam: 60 km from Rasipuram on NH-544. AICTE approved. Admissions 2026-27.',
+        'JKKNCET, Komarapalayam: 60 km from Rasipuram on NH-544. AICTE approved. Admission 2027-28.',
     },
     schema: {
       breadcrumbLabel: 'Engineering College near Rasipuram',
@@ -1296,11 +1296,11 @@ export const CITY_PAGES_CONFIG: CityPageConfig[] = [
     seo: {
       title: 'Engineering College near Mettur - JKKNCET, 45 km on NH-544',
       description:
-        'JKKN College of Engineering and Technology is 45 km from Mettur on NH-544, in Komarapalayam. AICTE approved, affiliated to Anna University. Admissions 2026-27.',
+        'JKKN College of Engineering and Technology is 45 km from Mettur on NH-544, in Komarapalayam. AICTE approved, affiliated to Anna University. Admission 2027-28.',
       canonicalPath: '/mettur',
       ogImage: '/images/engineering/campus-hero.jpg',
       twitterDescription:
-        'JKKNCET, Komarapalayam: 45 km from Mettur on NH-544. AICTE approved. Admissions 2026-27.',
+        'JKKNCET, Komarapalayam: 45 km from Mettur on NH-544. AICTE approved. Admission 2027-28.',
     },
     schema: {
       breadcrumbLabel: 'Engineering College near Mettur',
@@ -1390,11 +1390,11 @@ export const CITY_PAGES_CONFIG: CityPageConfig[] = [
     seo: {
       title: 'Engineering College near Trichy - JKKNCET, 145 km on NH-544',
       description:
-        'JKKN College of Engineering and Technology is 145 km from Trichy on NH-544, in Komarapalayam. AICTE approved, affiliated to Anna University. Admissions 2026-27.',
+        'JKKN College of Engineering and Technology is 145 km from Trichy on NH-544, in Komarapalayam. AICTE approved, affiliated to Anna University. Admission 2027-28.',
       canonicalPath: '/trichy',
       ogImage: '/images/engineering/campus-hero.jpg',
       twitterDescription:
-        'JKKNCET, Komarapalayam: 145 km from Trichy on NH-544. AICTE approved. Admissions 2026-27.',
+        'JKKNCET, Komarapalayam: 145 km from Trichy on NH-544. AICTE approved. Admission 2027-28.',
     },
     schema: {
       breadcrumbLabel: 'Engineering College near Trichy',
