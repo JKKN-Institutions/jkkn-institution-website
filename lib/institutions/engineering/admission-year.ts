@@ -1,3 +1,5 @@
+import { withoutDegreeLinks } from './official-exam-names'
+
 /**
  * Admission-cycle wording for engg.jkkn.ac.in (2026-12-23), same idea as the Dental, Pharmacy, Nursing and AHS sites.
  *
@@ -50,6 +52,12 @@ interface YearPost {
   published_at: string | null
   content_html?: string
   seo: { title: string; description: string | null }
+}
+
+/** Every engineering post: dead degree links removed, then the admission wording. */
+export function withEngineeringPostFixes<T extends YearPost>(post: T): T {
+  const html = post.content_html
+  return withEngineeringAdmissionYear(typeof html === 'string' ? { ...post, content_html: withoutDegreeLinks(html) } : post)
 }
 
 /** The same MyJKKN post with its admission wording moved to 2027. */

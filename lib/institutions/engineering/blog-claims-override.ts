@@ -105,6 +105,11 @@ export const ENGG_BLOG_CLAIM_RULES: Readonly<Record<string, readonly Rule[]>> = 
       'With a tuition fee of only ₹30,000 per year, JKKN offers one of the most affordable M.E CSE programs in Tamil Nadu.',
       'The M.E. CSE tuition fee at JKKN is ₹30,000 a year.',
     ],
+    // M.E. / M.Tech. entrance test: CEETA-PG, not TANCET (official 2026 brochure, 2026-12-23).
+    ['<p>TANCET score preferred</p>', '<p>CEETA-PG score preferred</p>'],
+    ['<h2>TANCET-Based Admission</h2><p>Appear for TANCET conducted by Anna University</p><p>Apply to JKKN with valid TANCET score</p>', '<h2>CEETA-PG-Based Admission</h2><p>Appear for CEETA-PG conducted by Anna University</p><p>Apply to JKKN with valid CEETA-PG score</p>'],
+    ['<p>TANCET 2026</p></td><td><p>April – May 2026</p>', '<p>CEETA-PG 2026</p></td><td><p>10 May 2026</p>'],
+    ['JKKN offers both TANCET-based and', 'JKKN offers both CEETA-PG-based and'],
   ],
   [`mba${SLUG_SUFFIX}`]: [
     hostel('Hostel Fee (Optional)', '₹60,000 / year', 'Includes food, Wi-Fi &amp; utilities'),

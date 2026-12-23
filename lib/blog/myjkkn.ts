@@ -22,7 +22,7 @@ import type { BlogPostWithRelations } from '@/app/actions/cms/blog'
 import type { BlogCategory } from '@/app/actions/cms/blog-categories'
 import type { BlogTag } from '@/app/actions/cms/blog-tags'
 import { getMyJkknBaseUrl } from '@/lib/services/public-careers-api'
-import { withEngineeringAdmissionYear } from '@/lib/institutions/engineering/admission-year'
+import { withEngineeringPostFixes } from '@/lib/institutions/engineering/admission-year'
 
 export const BLOG_CACHE_TAG = 'myjkkn-blog'
 const REVALIDATE_SECONDS = 300
@@ -110,7 +110,7 @@ function toTag(tag: string): NonNullable<BlogPostWithRelations['tags']>[number] 
 }
 
 function toSitePost(source: ApiPost): MyJkknPost {
-  const p = blogSiteKey() === 'engineering' ? withEngineeringAdmissionYear(source) : source
+  const p = blogSiteKey() === 'engineering' ? withEngineeringPostFixes(source) : source
   return {
     id: p.id,
     title: p.title,
