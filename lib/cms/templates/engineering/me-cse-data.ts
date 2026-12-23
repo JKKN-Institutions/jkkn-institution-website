@@ -440,13 +440,13 @@ export const meCSECourseData: MECSECoursePageProps = {
     academicRequirements: [
       'BE/B.Tech in Computer Science, Information Technology, Electronics, or related branches',
       'Minimum 50% aggregate marks (45% for SC/ST candidates)',
-      'Valid TANCET score or GATE qualification (preferred but not mandatory)',
+      'Valid CEETA-PG score or GATE qualification (preferred but not mandatory)',
       'Candidates with relevant work experience will be given preference',
       'Final year learners can apply (admission subject to completion)'
     ],
     admissionProcess: [
       'Submit online application with academic transcripts and certificates',
-      'Appear for entrance learning assessment (TANCET) or submit GATE scorecard',
+      'Appear for entrance learning assessment (CEETA-PG) or submit GATE scorecard',
       'Attend counselling session (online or offline)',
       'Document verification and seat confirmation',
       'Complete admission formalities and fee payment'
@@ -553,7 +553,7 @@ export const meCSECourseData: MECSECoursePageProps = {
     items: [
       {
         question: 'What is the eligibility criteria for ME CSE admission?',
-        answer: 'Candidates must have a BE/B.Tech degree in Computer Science, IT, Electronics, or related branches with a minimum of 50% aggregate marks (45% for SC/ST). TANCET or GATE score is preferred but not mandatory. Final year learners can also apply.'
+        answer: 'Candidates must have a BE/B.Tech degree in Computer Science, IT, Electronics, or related branches with a minimum of 50% aggregate marks (45% for SC/ST). CEETA-PG or GATE score is preferred but not mandatory. Final year learners can also apply.'
       },
       {
         question: 'What specializations are offered in the ME CSE program?',

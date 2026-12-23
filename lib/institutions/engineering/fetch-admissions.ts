@@ -21,6 +21,7 @@ import {
 import type { AdmissionDateItem } from '@/lib/cms/registry-types'
 import { withOfficialMbaText } from './admissions-mba-override'
 import { withHonestAdmissionsFaqs } from './admissions-faq-override'
+import { withOfficialExamNames } from './official-exam-names'
 
 export interface EngineeringAdmissionsData {
   overview: string
@@ -80,7 +81,7 @@ export async function fetchEngineeringAdmissionsData(): Promise<EngineeringAdmis
       )
 
     // DB rows can still carry unsourced MBA lines; map them to the official text (2026-11-03, GL6-376).
-    return withOfficialMbaText({
+    return withOfficialExamNames(withOfficialMbaText({
       overview:          (map.admissions_overview          as string)                                                ?? OVERVIEW,
       programs:          (map.admissions_programs          as ProgramTableRow[])                                     ?? PROGRAMS_TABLE,
       eligibility:       (map.admissions_eligibility       as DetailedEligibilityItem[])                             ?? DETAILED_ELIGIBILITY,
@@ -92,7 +93,7 @@ export async function fetchEngineeringAdmissionsData(): Promise<EngineeringAdmis
       dates:             ADMISSION_DATES,
       scholarshipGroups: (map.admissions_scholarship_groups as ScholarshipGroup[])                                   ?? SCHOLARSHIP_GROUPS,
       faqs:              withHonestAdmissionsFaqs((map.admissions_faqs as FAQItem[]) ?? FAQS),
-    })
+    }))
   } catch {
     // Network error or misconfigured env — silently fall back to static data
     return staticFallback()

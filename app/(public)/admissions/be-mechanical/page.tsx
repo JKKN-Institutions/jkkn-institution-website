@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     description:
       '60 seats · ₹45,000/yr · CAD/CAM · Thermal · Manufacturing. Most affordable engineering branch. Eligibility, application steps, and scholarships.',
     type: 'website',
-    images: [{ url: '/og/engineering-admissions.jpg', width: 1200, height: 630, alt: 'JKKN B.E Mechanical Admissions 2027-28' }],
+    images: [{ url: '/images/engineering/campus-hero.jpg', width: 750, height: 414, alt: 'JKKN B.E Mechanical Admissions 2027-28' }],
   },
   alternates: { canonical: '/admissions/be-mechanical' },
 }

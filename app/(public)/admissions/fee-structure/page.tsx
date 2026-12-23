@@ -41,9 +41,9 @@ export function generateMetadata(): Metadata {
         locale: 'en_IN',
         images: [
           {
-            url: '/og/engineering-admissions.jpg',
-            width: 1200,
-            height: 630,
+            url: '/images/engineering/campus-hero.jpg',
+            width: 750,
+            height: 414,
             alt: 'JKKN Engineering — Fee Structure 2026-27',
           },
         ],

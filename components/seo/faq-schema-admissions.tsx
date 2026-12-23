@@ -186,8 +186,8 @@ export function HowToSchemaAdmissions() {
         '@type': 'HowToStep',
         'position': 2,
         'name': 'Fill TNEA Online Application',
-        'text': 'Register and fill the TNEA online application at tnea.ac.in during the counselling window (typically June–August). Select JKKN College of Engineering & Technology (Institution Code) as one of your college preferences.',
-        'url': 'https://www.tnea.ac.in/',
+        'text': 'Register and fill the TNEA online application at tneaonline.org during the registration window (3 May to 5 June in 2026; the 2027 dates are not announced yet). Select JKKN College of Engineering & Technology (Institution Code) as one of your college preferences.',
+        'url': 'https://www.tneaonline.org/',
       },
       {
         '@type': 'HowToStep',

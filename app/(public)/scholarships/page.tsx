@@ -74,9 +74,9 @@ export async function generateMetadata(): Promise<Metadata> {
         locale: 'en_IN',
         images: [
           {
-            url: '/og/engineering-admissions.jpg',
-            width: 1200,
-            height: 630,
+            url: '/images/engineering/campus-hero.jpg',
+            width: 750,
+            height: 414,
             alt: 'JKKN Engineering — Scholarships for 2027-28 Admission',
           },
         ],

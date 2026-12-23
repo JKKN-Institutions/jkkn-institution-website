@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     description:
       '60 seats · AICTE · NAAC · AI/ML/Cloud specializations. Eligibility, application steps, documents, scholarships and dates for B.E Computer Science Engineering admission.',
     type: 'website',
-    images: [{ url: '/og/engineering-admissions.jpg', width: 1200, height: 630, alt: 'JKKN B.E CSE Admissions 2027-28' }],
+    images: [{ url: '/images/engineering/campus-hero.jpg', width: 750, height: 414, alt: 'JKKN B.E CSE Admissions 2027-28' }],
   },
   alternates: { canonical: '/admissions/be-cse' },
 }

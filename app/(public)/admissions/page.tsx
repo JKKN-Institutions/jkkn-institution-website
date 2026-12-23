@@ -64,9 +64,9 @@ export function generateMetadata(): Metadata {
         type: 'website',
         images: [
           {
-            url: '/og/engineering-admissions.jpg',
-            width: 1200,
-            height: 630,
+            url: '/images/engineering/campus-hero.jpg',
+            width: 750,
+            height: 414,
             alt: 'JKKN College of Engineering — Admission Process 2027-28',
           },
         ],

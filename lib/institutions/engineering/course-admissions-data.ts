@@ -57,12 +57,12 @@ const UG_COUNSELLING_PATHS = [
 
 const PG_ME_COUNSELLING_PATHS = [
   {
-    type: 'TANCET-based Admission',
-    badge: 'Merit + TANCET score',
+    type: 'CEETA-PG-based Admission',
+    badge: 'Merit + CEETA-PG score',
     color: 'blue' as const,
     points: [
-      'Appear for TANCET (Tamil Nadu Common Entrance Test) conducted by Anna University',
-      'Apply to JKKN with valid TANCET score card',
+      'Appear for CEETA-PG (Common Engineering Entrance Test and Admissions) conducted by Anna University',
+      'Apply to JKKN with a valid CEETA-PG score card',
       'Document verification and merit-based shortlisting',
       'Counselling intimation and provisional admission letter issued',
       'Fee payment and seat confirmation',
@@ -224,7 +224,7 @@ export const BE_EEE_ADMISSION: CourseAdmissionData = {
     {
       question: 'What is the eligibility for B.E EEE admission at JKKN?',
       answer:
-        '10+2 (HSC) with Physics, Chemistry, Mathematics — minimum 45% aggregate (40% for reserved categories). Admission via TNEA counselling (Anna University) or direct Management Quota.',
+        '10+2 (HSC) with Physics, Chemistry, Mathematics — minimum 45% aggregate (40% for reserved categories). Admission via TNEA counselling or direct Management Quota.',
     },
     {
       question: 'How many seats are available for B.E EEE?',
@@ -268,7 +268,7 @@ export const BE_EEE_ADMISSION: CourseAdmissionData = {
     {
       question: 'What is the difference between Government Quota and Management Quota?',
       answer:
-        'GQ seats allotted through TNEA counselling based on 10+2 cutoff (Anna University). MQ seats filled directly by college on merit-cum-preference basis. For B.E EEE the Government Quota fee is As Per Government Norm.',
+        'GQ seats allotted through TNEA counselling based on 10+2 cutoff. MQ seats filled directly by college on merit-cum-preference basis. For B.E EEE the Government Quota fee is As Per Government Norm.',
     },
     AUTONOMOUS_FAQ,
   ],
@@ -540,7 +540,7 @@ export const ME_CSE_ADMISSION: CourseAdmissionData = {
   eligibility: [
     'B.E / B.Tech in a relevant Engineering discipline from a recognized university',
     'Minimum 50% aggregate marks in the qualifying degree',
-    'TANCET score preferred (Tamil Nadu Common Entrance Test); direct merit-based admission also available',
+    'CEETA-PG score preferred (Common Engineering Entrance Test and Admissions); direct merit-based admission also available',
     'Must satisfy subject equivalency norms as per Anna University regulations',
     'No upper age limit',
   ],
@@ -556,11 +556,11 @@ export const ME_CSE_ADMISSION: CourseAdmissionData = {
     {
       question: 'What is the eligibility for M.E CSE admission?',
       answer:
-        'B.E / B.Tech in CSE / IT / ECE / EEE or related engineering discipline with minimum 50% aggregate from a recognized university. TANCET score preferred; direct merit-based admission available.',
+        'B.E / B.Tech in CSE / IT / ECE / EEE or related engineering discipline with minimum 50% aggregate from a recognized university. CEETA-PG score preferred; direct merit-based admission available.',
     },
     {
       question: 'How many M.E CSE seats at JKKN?',
-      answer: '12 sanctioned seats, as approved by AICTE for 2026-27. Both TANCET-based and direct merit admissions accepted.',
+      answer: '12 sanctioned seats, as approved by AICTE for 2026-27. Both CEETA-PG-based and direct merit admissions accepted.',
     },
     {
       question: 'What is the M.E CSE fee?',
@@ -568,9 +568,9 @@ export const ME_CSE_ADMISSION: CourseAdmissionData = {
         'Management Quota: ₹30,000/year — the most affordable PG engineering fee. Government Quota: As Per Government Norm. Hostel (optional, all-inclusive): as quoted by the admissions office. Zero application fee.',
     },
     {
-      question: 'Is TANCET mandatory for M.E CSE?',
+      question: 'Is CEETA-PG mandatory for M.E CSE?',
       answer:
-        'TANCET is preferred but not mandatory. JKKN also accepts direct merit-based admissions based on UG aggregate marks and personal interview.',
+        'CEETA-PG, the Anna University entrance test for M.E. / M.Tech., is preferred but not mandatory (TANCET is for MBA and MCA). JKKN also accepts direct merit-based admissions based on UG aggregate marks and personal interview.',
     },
     {
       question: 'What specializations does M.E CSE offer?',

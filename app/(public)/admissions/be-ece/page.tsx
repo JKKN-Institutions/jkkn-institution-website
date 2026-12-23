@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     description:
       '60 seats · ₹70,000/yr · VLSI · Embedded · Telecom specializations. Eligibility, application steps, documents and scholarships for B.E ECE admission.',
     type: 'website',
-    images: [{ url: '/og/engineering-admissions.jpg', width: 1200, height: 630, alt: 'JKKN B.E ECE Admissions 2027-28' }],
+    images: [{ url: '/images/engineering/campus-hero.jpg', width: 750, height: 414, alt: 'JKKN B.E ECE Admissions 2027-28' }],
   },
   alternates: { canonical: '/admissions/be-ece' },
 }

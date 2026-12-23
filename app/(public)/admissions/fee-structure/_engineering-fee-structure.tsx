@@ -265,7 +265,7 @@ export default function EngineeringFeeStructurePage() {
               <h3 className="text-base font-semibold text-gray-900">Government Quota</h3>
             </div>
             <p className="text-sm text-gray-700 leading-relaxed">
-              Allotted through TNEA counselling by Anna University, Chennai. Tuition fees are regulated by the Tamil Nadu Government and may be revised each academic year. Government Quota fee: As Per Government Norm.
+              Allotted through TNEA counselling by the Directorate of Technical Education, Tamil Nadu. Tuition fees are regulated by the Tamil Nadu Government and may be revised each academic year. Government Quota fee: As Per Government Norm.
             </p>
           </div>
           <div className="rounded-xl border border-[#0b6d41]/15 bg-[#f6faf7] p-6">

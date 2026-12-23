@@ -73,7 +73,7 @@ const COURSES: Course[] = [
     intake: 12,
     duration: '2 Years',
     level: 'PG',
-    eligibility: 'B.E./B.Tech in relevant discipline; TANCET/GATE',
+    eligibility: 'B.E./B.Tech in relevant discipline; CEETA-PG/GATE',
   },
   {
     icon: Briefcase,

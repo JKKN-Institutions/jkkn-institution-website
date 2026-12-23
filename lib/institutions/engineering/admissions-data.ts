@@ -17,7 +17,7 @@ export const TRUST_STATS: TrustStat[] = [
 // ─── Overview ────────────────────────────────────────────────────────────────
 
 export const OVERVIEW =
-  'JKKN College of Engineering and Technology (JKKNCET) offers admissions to undergraduate (B.E / B.Tech) and postgraduate (M.E & MBA) programmes. Admissions are governed by TNEA counselling administered by Anna University, Chennai, and direct admission under Management Quota as per AICTE and Tamil Nadu Government norms.The college is AICTE approved, NAAC Accredited, and Autonomous — affiliated to Anna University. Learners benefit from a placement-oriented learning framework, experienced senior learners, state-of-the-art learning labs, and fully-residential hostel facilities for boys and girls.'
+  'JKKN College of Engineering and Technology (JKKNCET) offers admissions to undergraduate (B.E / B.Tech) and postgraduate (M.E & MBA) programmes. Admissions are governed by TNEA counselling conducted by the Directorate of Technical Education, Tamil Nadu, and direct admission under Management Quota as per AICTE and Tamil Nadu Government norms.The college is AICTE approved, NAAC Accredited, and Autonomous — affiliated to Anna University. Learners benefit from a placement-oriented learning framework, experienced senior learners, state-of-the-art learning labs, and fully-residential hostel facilities for boys and girls.'
 
 // ─── Programmes Table ────────────────────────────────────────────────────────
 
@@ -99,7 +99,7 @@ export const ELIGIBILITY_CRITERIA: EligibilityCriteriaItem[] = [
       "Bachelor's degree in Engineering / Technology — minimum 50% marks",
     ageLimit: 'No upper limit',
     otherRequirements:
-      'TANCET score preferred. Merit-based direct admission available',
+      'CEETA-PG score preferred. Merit-based direct admission available',
     category: 'engineering',
   },
   {
@@ -127,7 +127,7 @@ export const DETAILED_ELIGIBILITY: DetailedEligibilityItem[] = [
     criteria: [
       'Passed 10+2 (HSC) with Physics, Chemistry, and Mathematics from a recognized Board',
       'Minimum 45% aggregate marks (40% for SC / ST / OBC / MBC reserved categories)',
-      'Admission through TNEA counselling (Anna University) or direct Management Quota',
+      'Admission through TNEA counselling or direct Management Quota',
       'Age: 17–25 years as of July 1 of the admission year',
     ],
   },
@@ -136,7 +136,7 @@ export const DETAILED_ELIGIBILITY: DetailedEligibilityItem[] = [
     criteria: [
       'B.E / B.Tech in a relevant Engineering discipline from a recognized university',
       'Minimum 50% aggregate marks in the qualifying degree',
-      'TANCET score preferred; direct merit-based admission also available',
+      'CEETA-PG score preferred; direct merit-based admission also available',
       'Must satisfy subject equivalency norms as per Anna University regulations',
     ],
   },
@@ -630,7 +630,7 @@ export const FAQS: FAQItem[] = [
   {
     question: 'How does TNEA counselling work for engineering seats?',
     answer:
-      'TNEA is conducted by Anna University. After registering on the TNEA portal, a merit rank is generated based on your 10+2 marks. You participate in online counselling, choose JKKN College of Engineering as your preferred college, and seats are allotted based on rank and availability.',
+      'TNEA is conducted by the Directorate of Technical Education, Tamil Nadu. After registering on the TNEA portal, a merit rank is generated based on your 10+2 marks. You participate in online counselling, choose JKKN College of Engineering as your preferred college, and seats are allotted based on rank and availability.',
     audience: 'student',
   },
   {

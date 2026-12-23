@@ -215,7 +215,7 @@ export const CITY_PAGES_CONFIG: CityPageConfig[] = [
       description:
         'JKKN College of Engineering and Technology is 112 km from Coimbatore on NH-544, in Komarapalayam. AICTE approved, affiliated to Anna University. Admission 2027-28.',
       canonicalPath: '/coimbatore',
-      ogImage: '/images/city/coimbatore-og.jpg',
+      ogImage: '/images/engineering/campus-hero.jpg',
       twitterDescription:
         'JKKNCET, Komarapalayam: 112 km from Coimbatore on NH-544. AICTE approved. Admission 2027-28.',
     },
@@ -378,7 +378,7 @@ export const CITY_PAGES_CONFIG: CityPageConfig[] = [
       description:
         'JKKNCET is 18 km from Erode on NH-544, in Namakkal district. AICTE approved, Anna University affiliated. With the official list of Erode district engineering colleges.',
       canonicalPath: '/erode',
-      ogImage: '/images/city/erode-og.jpg',
+      ogImage: '/images/engineering/campus-hero.jpg',
       twitterDescription:
         'Engineering college near Erode: JKKNCET, 18 km on NH-544. AICTE approved. 2027-28 enquiries open.',
     },
@@ -536,7 +536,7 @@ export const CITY_PAGES_CONFIG: CityPageConfig[] = [
       description:
         'JKKNCET is in Komarapalayam, Namakkal district: TNEA code 2647, AICTE approved, Anna University affiliated. With the official Namakkal district college list.',
       canonicalPath: '/namakkal',
-      ogImage: '/images/city/namakkal-og.jpg',
+      ogImage: '/images/engineering/campus-hero.jpg',
       twitterDescription:
         'JKKNCET, Komarapalayam, Namakkal district. TNEA code 2647. AICTE approved. 2027-28 enquiries open.',
     },
@@ -638,7 +638,7 @@ export const CITY_PAGES_CONFIG: CityPageConfig[] = [
       description:
         'JKKN College of Engineering and Technology is 57 km from Salem on NH-544, in Komarapalayam. AICTE approved, affiliated to Anna University. Admission 2027-28.',
       canonicalPath: '/salem',
-      ogImage: '/images/city/salem-og.jpg',
+      ogImage: '/images/engineering/campus-hero.jpg',
       twitterDescription:
         'JKKNCET, Komarapalayam: 57 km from Salem on NH-544. AICTE approved. Admission 2027-28.',
     },
@@ -733,7 +733,7 @@ export const CITY_PAGES_CONFIG: CityPageConfig[] = [
       description:
         'JKKN College of Engineering and Technology is 67 km from Tiruppur on NH-544, in Komarapalayam. AICTE approved, affiliated to Anna University. Admission 2027-28.',
       canonicalPath: '/tiruppur',
-      ogImage: '/images/city/tiruppur-og.jpg',
+      ogImage: '/images/engineering/campus-hero.jpg',
       twitterDescription:
         'JKKNCET, Komarapalayam: 67 km from Tiruppur on NH-544. AICTE approved. Admission 2027-28.',
     },

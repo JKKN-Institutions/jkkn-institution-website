@@ -371,6 +371,14 @@ const nextConfig: NextConfig = {
     return config;
   },
 
+  // Pages without their own share picture name /og-image.png, a file that never existed (404 on 70 engineering
+  // pages, 2026-12-23). On engineering it now answers with the campus photo; the other sites are unchanged.
+  async rewrites() {
+    return process.env.NEXT_PUBLIC_INSTITUTION_ID === 'engineering'
+      ? [{ source: '/og-image.png', destination: '/images/engineering/campus-hero.jpg' }]
+      : [];
+  },
+
   async redirects() {
     return [
       // === OAuth Code Rescue ===

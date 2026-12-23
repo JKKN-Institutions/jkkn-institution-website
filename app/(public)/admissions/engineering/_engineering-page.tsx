@@ -404,12 +404,12 @@ export default async function EngineeringAdmissionsMain() {
         <div className="mt-6 bg-[#0b6d41]/6 border border-[#0b6d41]/20 rounded-xl px-5 py-4 text-xs text-[#0b6d41]">
           <span className="font-semibold">Note:</span> {ADMISSION_DATES_SOURCE} Dates may change. Always check the official{' '}
           <Link
-            href="https://www.annauniv.edu"
+            href="https://www.tneaonline.org"
             target="_blank"
             rel="noopener noreferrer"
             className="underline underline-offset-2"
           >
-            Anna University website
+            TNEA website (tneaonline.org)
           </Link>{' '}
           for the latest TNEA schedule. Management Quota enquiries for 2027-28 are open — contact our admissions office for current seat availability.
         </div>
