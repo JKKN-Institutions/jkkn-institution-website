@@ -88,7 +88,8 @@ export async function fetchEngineeringAdmissionsData(): Promise<EngineeringAdmis
       guidelines:        (map.admissions_guidelines        as string[])                                              ?? PROCESS_GUIDELINES,
       documents:         (map.admissions_documents         as EngineeringAdmissionsData['documents'])                ?? REQUIRED_DOCUMENTS,
       feeStructure:      isValidFeeStructure ? (rawFees as FeeEntry[]) : FEE_STRUCTURE,
-      dates:             (map.admissions_dates             as AdmissionDateItem[])                                   ?? ADMISSION_DATES,
+      // The admissions_dates row still holds the 2026 cycle (April 1, 2026 ...), so the official table is used instead.
+      dates:             ADMISSION_DATES,
       scholarshipGroups: (map.admissions_scholarship_groups as ScholarshipGroup[])                                   ?? SCHOLARSHIP_GROUPS,
       faqs:              withHonestAdmissionsFaqs((map.admissions_faqs as FAQItem[]) ?? FAQS),
     })

@@ -7,7 +7,7 @@ import {
 } from '@/lib/institutions/engineering/mba-admission-facts'
 
 const APPLY_URL = 'https://www.jkkn.ai/apply/jkkn-admission-2026'
-const ADMISSION_STATUS = '2026-27 closed · 2027-28 enquiry open'
+const ADMISSION_STATUS = '2027-28 enquiries open'
 
 // ─── Shared building blocks ──────────────────────────────────────────────────
 
@@ -24,7 +24,7 @@ const UG_ELIGIBILITY_BASE = [
   'Minimum 45% aggregate marks (40% for SC / ST / OBC / MBC reserved categories)',
   'Tamil Nadu candidates: TNEA rank required for Government Quota seats',
   'Other state candidates: Direct admission under Management Quota with HSC marks',
-  'Age: 17–25 years as of July 1, 2026',
+  'Age: 17–25 years as of July 1 of the admission year',
 ]
 
 const UG_COUNSELLING_PATHS = [
@@ -43,7 +43,7 @@ const UG_COUNSELLING_PATHS = [
   },
   {
     type: 'Management Quota (Direct)',
-    badge: 'Open May 1 – July 31',
+    badge: '2027-28 enquiries open',
     color: 'green' as const,
     points: [
       'Contact JKKN admissions office directly (no TNEA rank needed)',
@@ -144,7 +144,7 @@ export const BE_CSE_ADMISSION: CourseAdmissionData = {
         '10+2 (HSC) with Physics, Chemistry, Mathematics — minimum 45% aggregate (40% for reserved categories). Admission via TNEA counselling (Government Quota) or direct Management Quota.',
     },
     {
-      question: 'How many B.E CSE seats are available in 2026-27?',
+      question: 'How many B.E CSE seats are available?',
       answer:
         '60 sanctioned seats at JKKN College of Engineering. Split between Government Quota (TNEA, ~65%) and Management Quota (~35%) per Tamil Nadu Government norms.',
     },
@@ -176,7 +176,7 @@ export const BE_CSE_ADMISSION: CourseAdmissionData = {
     {
       question: 'When is the application deadline?',
       answer:
-        'Admissions for 2026-27 are closed. Enquiries for 2027-28 are open on the JKKN admission portal, with no application fee. TNEA counselling dates for 2027 are announced by Anna University on tneaonline.org.',
+        'Admissions for 2026-27 are closed. Enquiries for 2027-28 are open on the JKKN admission portal, with no application fee. TNEA counselling dates for 2027 are not announced yet; check tneaonline.org.',
     },
     {
       question: 'Are scholarships available for B.E CSE learners?',
@@ -227,7 +227,7 @@ export const BE_EEE_ADMISSION: CourseAdmissionData = {
         '10+2 (HSC) with Physics, Chemistry, Mathematics — minimum 45% aggregate (40% for reserved categories). Admission via TNEA counselling (Anna University) or direct Management Quota.',
     },
     {
-      question: 'How many seats are available for B.E EEE in 2026-27?',
+      question: 'How many seats are available for B.E EEE?',
       answer:
         '60 sanctioned seats. Split between Government Quota (TNEA, ~65%) and Management Quota (~35%) as per Tamil Nadu Government norms.',
     },
@@ -239,7 +239,7 @@ export const BE_EEE_ADMISSION: CourseAdmissionData = {
     {
       question: 'How do I apply for B.E EEE — what is the process?',
       answer:
-        'Apply online at the JKKN Admissions Portal or visit campus admissions counter (no application fee). For GQ: register on TNEA portal and list JKKN (TNEA counselling code 2647). For MQ: contact admissions office directly — open May 1 to July 31, 2026.',
+        'Apply online at the JKKN Admissions Portal or visit campus admissions counter (no application fee). For GQ: register on TNEA portal and list JKKN (TNEA counselling code 2647). For MQ: contact the admissions office directly — enquiries for 2027-28 are open.',
     },
     {
       question: 'Is TNEA counselling mandatory for B.E EEE admission?',
@@ -257,9 +257,9 @@ export const BE_EEE_ADMISSION: CourseAdmissionData = {
         'Yes. SC/ST/OBC/MBC/EWS get government scholarships (PMSS, Community, First Graduate). JKKN Trust Merit up to 100% tuition waiver. Need-based up to 50% for income <₹2.5L. Naan Mudhalvan: ₹12,000/yr for Tamil-medium govt school learners.',
     },
     {
-      question: 'When does B.E EEE admission close for 2026-27?',
+      question: 'When does B.E EEE admission open for 2027-28?',
       answer:
-        'Admissions for 2026-27 are closed. Enquiries for 2027-28 are open on the JKKN admission portal, with no application fee. TNEA counselling dates for 2027 are announced by Anna University on tneaonline.org.',
+        'Admissions for 2026-27 are closed. Enquiries for 2027-28 are open on the JKKN admission portal, with no application fee. TNEA counselling dates for 2027 are not announced yet; check tneaonline.org.',
     },
     {
       question: 'Is there any application fee for B.E EEE at JKKN?',
@@ -310,7 +310,7 @@ export const BE_ECE_ADMISSION: CourseAdmissionData = {
         '10+2 with Physics, Chemistry, Mathematics — minimum 45% aggregate (40% reserved). Admission via TNEA counselling or direct Management Quota.',
     },
     {
-      question: 'How many B.E ECE seats at JKKN in 2026-27?',
+      question: 'How many B.E ECE seats at JKKN?',
       answer:
         '60 sanctioned seats, split between Government Quota (~65%) and Management Quota (~35%) per Tamil Nadu Government norms.',
     },
@@ -341,7 +341,7 @@ export const BE_ECE_ADMISSION: CourseAdmissionData = {
     {
       question: 'When does admission close?',
       answer:
-        'Admissions for 2026-27 are closed. Enquiries for 2027-28 are open on the JKKN admission portal, with no application fee. TNEA counselling dates for 2027 are announced by Anna University on tneaonline.org.',
+        'Admissions for 2026-27 are closed. Enquiries for 2027-28 are open on the JKKN admission portal, with no application fee. TNEA counselling dates for 2027 are not announced yet; check tneaonline.org.',
     },
     {
       question: 'Scholarships for B.E ECE?',
@@ -423,7 +423,7 @@ export const BE_MECHANICAL_ADMISSION: CourseAdmissionData = {
     {
       question: 'When does admission close?',
       answer:
-        'Admissions for 2026-27 are closed. Enquiries for 2027-28 are open on the JKKN admission portal, with no application fee. TNEA counselling dates for 2027 are announced by Anna University on tneaonline.org.',
+        'Admissions for 2026-27 are closed. Enquiries for 2027-28 are open on the JKKN admission portal, with no application fee. TNEA counselling dates for 2027 are not announced yet; check tneaonline.org.',
     },
     {
       question: 'Scholarships for Mechanical learners?',
@@ -505,7 +505,7 @@ export const BTECH_IT_ADMISSION: CourseAdmissionData = {
     {
       question: 'When does B.Tech IT admission close?',
       answer:
-        'Admissions for 2026-27 are closed. Enquiries for 2027-28 are open on the JKKN admission portal, with no application fee. TNEA counselling dates for 2027 are announced by Anna University on tneaonline.org.',
+        'Admissions for 2026-27 are closed. Enquiries for 2027-28 are open on the JKKN admission portal, with no application fee. TNEA counselling dates for 2027 are not announced yet; check tneaonline.org.',
     },
     {
       question: 'Scholarships available for B.Tech IT?',
@@ -595,7 +595,7 @@ export const ME_CSE_ADMISSION: CourseAdmissionData = {
     {
       question: 'When does M.E CSE admission close?',
       answer:
-        'Admissions for 2026-27 are closed. Enquiries for 2027-28 are open on the JKKN admission portal, with no application fee. TANCET dates for 2027 are announced by Anna University on annauniv.edu.',
+        'Admissions for 2026-27 are closed. Enquiries for 2027-28 are open on the JKKN admission portal, with no application fee. The 2027 entrance test dates are not announced yet; check tancet.annauniv.edu.',
     },
     {
       question: 'Application fee?',
@@ -678,7 +678,7 @@ export const MBA_ADMISSION: CourseAdmissionData = {
     {
       question: 'When does MBA admission close?',
       answer:
-        'Admissions for 2026-27 are closed. Enquiries for 2027-28 are open on the JKKN admission portal, with no application fee. TANCET dates for 2027 are announced by Anna University on annauniv.edu.',
+        'Admissions for 2026-27 are closed. Enquiries for 2027-28 are open on the JKKN admission portal, with no application fee. The 2027 entrance test dates are not announced yet; check tancet.annauniv.edu.',
     },
     AUTONOMOUS_FAQ,
   ],

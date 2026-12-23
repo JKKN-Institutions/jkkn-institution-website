@@ -2,7 +2,7 @@ import React from 'react'
 import Link from 'next/link'
 import { ExternalLink, Phone, Mail, Check } from 'lucide-react'
 import { EngineeringAdmissionsFAQ } from '@/components/public/admissions/engineering-admissions-faq'
-import { CONTACT_INFO } from '@/lib/institutions/engineering/admissions-data'
+import { ADMISSION_DATES_SOURCE, CONTACT_INFO } from '@/lib/institutions/engineering/admissions-data'
 import { NAAC_LABEL, UGC_SECTION_LABEL } from '@/lib/institutions/engineering/official-data'
 import { fetchEngineeringAdmissionsData } from '@/lib/institutions/engineering/fetch-admissions'
 
@@ -124,10 +124,10 @@ export default async function EngineeringAdmissionsMain() {
       <section className="bg-[#0b6d41] py-14 md:py-20">
         <div className="max-w-5xl mx-auto px-4 md:px-8 text-center">
           <span className="inline-block bg-[#ffde59] text-[#0b6d41] text-xs font-semibold uppercase tracking-wide px-4 py-1.5 rounded-full mb-5">
-            Admissions Open 2026
+            Enquiries Open 2027-28
           </span>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white mb-4">
-            Admission Process 2026
+            Admission Process 2027-28
           </h1>
           <p className="text-white/80 text-base md:text-lg max-w-2xl mx-auto mb-8">
             Complete guide to admissions for B.E / B.Tech and M.E / MBA programmes at JKKN College of Engineering and Technology, Namakkal
@@ -154,7 +154,7 @@ export default async function EngineeringAdmissionsMain() {
 
       {/* ── 01: Overview ──────────────────────────────────────────────────── */}
       <Section>
-        <SectionHeading title="Admission 2026 Overview" />
+        <SectionHeading title="Admission 2027-28 Overview" />
         <div className="prose prose-sm md:prose-base max-w-none text-gray-600 leading-relaxed space-y-4">
           {overview.split('\n\n').map((para, i) => (
             <p key={i}>{para}</p>
@@ -182,7 +182,7 @@ export default async function EngineeringAdmissionsMain() {
 
       {/* ── 02: Programmes Offered ────────────────────────────────────────── */}
       <Section gray>
-        <SectionHeading title="Programmes Offered 2026" />
+        <SectionHeading title="Programmes Offered" />
         <div className="overflow-x-auto rounded-xl border border-gray-200 shadow-sm">
           <table className="w-full text-sm">
             <thead>
@@ -382,7 +382,7 @@ export default async function EngineeringAdmissionsMain() {
 
       {/* ── 06: Important Dates ───────────────────────────────────────────── */}
       <Section gray>
-        <SectionHeading title="Important Dates 2026" />
+        <SectionHeading title="Important Dates 2027-28" />
         <div className="space-y-0">
           {dates.map((item, idx) => (
             <div
@@ -395,14 +395,14 @@ export default async function EngineeringAdmissionsMain() {
                 <span className="flex-shrink-0 w-2 h-2 rounded-full bg-[#0b6d41]" />
                 <span className="text-sm font-medium text-gray-800">{item.event}</span>
               </div>
-              <span className="text-sm font-semibold text-[#0b6d41] whitespace-nowrap ml-4">
+              <span className="text-sm font-semibold text-[#0b6d41] text-right ml-4">
                 {item.date}
               </span>
             </div>
           ))}
         </div>
         <div className="mt-6 bg-[#0b6d41]/6 border border-[#0b6d41]/20 rounded-xl px-5 py-4 text-xs text-[#0b6d41]">
-          <span className="font-semibold">Note:</span> Dates for TNEA counselling are set by Anna University and may vary. Always check the official{' '}
+          <span className="font-semibold">Note:</span> {ADMISSION_DATES_SOURCE} Dates may change. Always check the official{' '}
           <Link
             href="https://www.annauniv.edu"
             target="_blank"
@@ -411,7 +411,7 @@ export default async function EngineeringAdmissionsMain() {
           >
             Anna University website
           </Link>{' '}
-          for the latest TNEA schedule. Management Quota direct admission is open from May 1 — contact our admissions office for current seat availability.
+          for the latest TNEA schedule. Management Quota enquiries for 2027-28 are open — contact our admissions office for current seat availability.
         </div>
       </Section>
 

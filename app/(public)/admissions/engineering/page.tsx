@@ -4,20 +4,20 @@ import EngineeringAdmissionsMain from './_engineering-page'
 export const revalidate = 86400
 
 export const metadata: Metadata = {
-  title: 'Admission Process 2026 | JKKN College of Engineering and Technology',
+  title: 'Admission Process 2027-28 | JKKN College of Engineering and Technology',
   description:
     'Complete guide to admissions for B.E / B.Tech and M.E / MBA programmes at JKKN College of Engineering — AICTE approved, Anna University affiliated, NAAC accredited. Eligibility, fee structure, important dates, and scholarships.',
   keywords: [
-    'JKKN engineering admissions 2026',
+    'JKKN engineering admissions 2027',
     'engineering college admissions Tamil Nadu',
-    'TNEA counselling 2026',
+    'TNEA counselling 2027',
     'AICTE approved engineering college',
     'Anna University affiliated college',
     'B.E admissions Namakkal',
     'engineering college fee structure',
   ],
   openGraph: {
-    title: 'JKKN Engineering Admissions 2026 — Complete Admission Guide',
+    title: 'JKKN Engineering Admissions 2027-28 — Complete Admission Guide',
     description:
       'NAAC accredited · 5 UG + 2 PG programmes · Eligibility, fee, dates, scholarships.',
     type: 'website',
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
         url: '/og/engineering-admissions.jpg',
         width: 1200,
         height: 630,
-        alt: 'JKKN College of Engineering — Admission Process 2026',
+        alt: 'JKKN College of Engineering — Admission Process 2027-28',
       },
     ],
   },

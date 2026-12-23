@@ -1,6 +1,7 @@
 import React from 'react'
 import Link from 'next/link'
 import { ExternalLink, Info, GraduationCap, BookOpen, Layers } from 'lucide-react'
+import { NEXT_YEAR_FEE_NOTE } from '@/lib/institutions/engineering/admission-year'
 import { FEE_STRUCTURE, CONTACT_INFO, type FeeEntry } from '@/lib/institutions/engineering/admissions-data'
 
 const phoneContact = CONTACT_INFO.find((c) => c.type === 'phone')
@@ -319,7 +320,7 @@ export default function EngineeringFeeStructurePage() {
           <ul className="space-y-3 text-sm text-gray-700 leading-relaxed">
             <li className="flex gap-3">
               <span className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-[#0b6d41] mt-2" />
-              <span>All figures shown are <strong>annual tuition fees</strong> in Indian Rupees (₹) for the 2026-27 academic year. Fees are payable at the start of each academic year.</span>
+              <span>All figures shown are <strong>annual tuition fees</strong> in Indian Rupees (₹) for the 2026-27 academic year. {NEXT_YEAR_FEE_NOTE} Fees are payable at the start of each academic year.</span>
             </li>
             <li className="flex gap-3">
               <span className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-[#0b6d41] mt-2" />

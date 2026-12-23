@@ -273,42 +273,39 @@ export const FEE_STRUCTURE: FeeEntry[] = [
 
 // ─── Admission Dates ─────────────────────────────────────────────────────────
 
+// Official dates only (2026-12-23). The 2027 dates are not announced; the last cycle's dates show parents the usual
+// timing. Sources: TNEA 2026 schedule and SCA-to-SC schedule (Directorate of Technical Education, static.tneaonline.org),
+// TANCET / CEETA-PG 2026 information brochure (Anna University, tancet.annauniv.edu), TN MBA / MCA supplementary
+// counselling notification 2026 (tn-mbamca.com). The rank-list date is left out: the schedule and later reports differ.
+export const TNEA_DATES: AdmissionDateItem[] = [
+  { event: 'TNEA 2027 online registration', date: 'Not announced yet', status: 'upcoming' },
+  { event: 'TNEA 2026 online registration', date: '3 May to 5 June 2026', status: 'closed' },
+  { event: 'TNEA 2026 certificate verification (online)', date: '8 to 29 June 2026', status: 'closed' },
+  { event: 'TNEA 2026 last counselling (SCA to SC seats)', date: '10 to 12 September 2026', status: 'closed' },
+]
+
+export const MBA_DATES: AdmissionDateItem[] = [
+  { event: 'TANCET 2027 (MBA)', date: 'Not announced yet', status: 'upcoming' },
+  { event: 'TANCET 2026 last date to apply', date: '10 April 2026', status: 'closed' },
+  { event: 'TANCET 2026 (MBA) exam', date: '9 May 2026', status: 'closed' },
+  { event: 'TN MBA supplementary counselling 2026', date: '11 and 12 August 2026', status: 'closed' },
+]
+
+export const ME_DATES: AdmissionDateItem[] = [
+  { event: 'CEETA-PG 2027 (M.E. / M.Tech.)', date: 'Not announced yet', status: 'upcoming' },
+  { event: 'CEETA-PG 2026 last date to apply', date: '10 April 2026', status: 'closed' },
+  { event: 'CEETA-PG 2026 (M.E. / M.Tech.) exam', date: '10 May 2026', status: 'closed' },
+]
+
+/** Printed under every date table. */
+export const ADMISSION_DATES_SOURCE =
+  'The 2027 dates were not announced as of 23 December 2026. The 2026 dates are from the official TNEA, TANCET / CEETA-PG and Tamil Nadu MBA counselling notices.'
+
 export const ADMISSION_DATES: AdmissionDateItem[] = [
-  {
-    event: 'Application Portal Opens',
-    date: 'April 1, 2026',
-    status: 'closed',
-  },
-  {
-    event: 'Last Date to Apply (Regular)',
-    date: 'May 31, 2026',
-    status: 'closed',
-  },
-  {
-    event: 'TNEA Counselling (Anna University)',
-    date: 'June – July 2026',
-    status: 'closed',
-  },
-  {
-    event: 'Direct / Management Quota Window',
-    date: 'May 1 – July 31, 2026',
-    status: 'closed',
-  },
-  {
-    event: 'Document Verification',
-    date: 'July – August 2026',
-    status: 'closed',
-  },
-  {
-    event: 'Fee Payment Deadline',
-    date: 'August 15, 2026',
-    status: 'closed',
-  },
-  {
-    event: 'Classes Commence',
-    date: 'August 2026 (as per Anna University)',
-    status: 'closed',
-  },
+  { event: 'Enquiries for 2027-28', date: 'Open now', status: 'open' },
+  ...TNEA_DATES,
+  ...MBA_DATES.slice(0, 3),
+  ...ME_DATES.filter((d) => !d.event.includes('last date')),
 ]
 
 // ─── Scholarships ────────────────────────────────────────────────────────────

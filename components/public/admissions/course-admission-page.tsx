@@ -21,8 +21,12 @@ import {
   GraduationCap,
   type LucideIcon,
 } from 'lucide-react'
+import { NEXT_YEAR_FEE_NOTE } from '@/lib/institutions/engineering/admission-year'
 import {
-  ADMISSION_DATES,
+  ADMISSION_DATES_SOURCE,
+  MBA_DATES,
+  ME_DATES,
+  TNEA_DATES,
   ADMISSION_STEPS,
   CONTACT_INFO,
   PROCESS_GUIDELINES,
@@ -265,12 +269,14 @@ export function CourseAdmissionPage(props: CourseAdmissionData) {
     courseDetailsLabel,
   } = props
 
+  const importantDates = level === 'UG' ? TNEA_DATES : slug === 'mba' ? MBA_DATES : ME_DATES
+
   // First fee row's amount becomes the headline (typically MQ fee)
   const headlineFee = feeBreakdown[0]?.amount ?? '—'
 
   const quickFacts: { icon: LucideIcon; label: string; value: string }[] = [
     { icon: Users, label: 'Sanctioned Seats', value: String(seats) },
-    { icon: IndianRupee, label: 'Annual Tuition (Mgmt Quota)', value: headlineFee },
+    { icon: IndianRupee, label: 'Annual Tuition 2026-27 (Mgmt Quota)', value: headlineFee },
     { icon: CalendarDays, label: 'Admission Status', value: admissionStatus },
     { icon: ShieldCheck, label: approvalsLabel, value: approvalsValue },
   ]
@@ -292,10 +298,10 @@ export function CourseAdmissionPage(props: CourseAdmissionData) {
       <section className="bg-[#0b6d41] py-14 md:py-20">
         <div className="max-w-5xl mx-auto px-4 md:px-8 text-center">
           <span className="inline-block bg-[#ffde59] text-[#0b6d41] text-xs font-semibold uppercase tracking-wide px-4 py-1.5 rounded-full mb-5">
-            2026-27 Closed · 2027-28 Enquiry Open
+            Enquiries Open 2027-28
           </span>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white mb-4">
-            {shortName} Admission 2026-27
+            {shortName} Admission 2027-28
           </h1>
           <p className="text-white/85 text-base md:text-lg max-w-2xl mx-auto mb-6">
             {heroIntro} {affiliated}.
@@ -318,7 +324,7 @@ export function CourseAdmissionPage(props: CourseAdmissionData) {
             </a>
           </div>
           <p className="text-white/60 text-xs">
-            2026-27 admissions are closed · <span className="font-semibold text-white">2027-28 enquiries are open</span> · Zero application fee
+            <span className="font-semibold text-white">2027-28 enquiries are open</span> · Zero application fee
           </p>
         </div>
       </section>
@@ -505,7 +511,7 @@ export function CourseAdmissionPage(props: CourseAdmissionData) {
 
       {/* ── Fee Structure ─────────────────────────────────────────────────── */}
       <Section>
-        <SectionHeading kicker="Step 5" title={`${shortName} Fee Structure`} />
+        <SectionHeading kicker="Step 5" title={`${shortName} Fee Structure 2026-27`} />
         <div className="overflow-x-auto border border-gray-200 rounded-xl">
           <table className="w-full text-sm">
             <thead>
@@ -529,7 +535,7 @@ export function CourseAdmissionPage(props: CourseAdmissionData) {
           </table>
         </div>
         <p className="mt-4 text-xs text-gray-500">
-          As per Tamil Nadu Government & AICTE fee regulations. <span className="font-semibold text-gray-700">No donation or capitation fee.</span> Refer to <Link href="/admissions/fee-structure" className="text-[#0b6d41] underline">complete engineering fee structure</Link> for other branches.
+          {NEXT_YEAR_FEE_NOTE} As per Tamil Nadu Government & AICTE fee regulations. <span className="font-semibold text-gray-700">No donation or capitation fee.</span> Refer to <Link href="/admissions/fee-structure" className="text-[#0b6d41] underline">complete engineering fee structure</Link> for other branches.
         </p>
       </Section>
 
@@ -560,20 +566,20 @@ export function CourseAdmissionPage(props: CourseAdmissionData) {
 
       {/* ── Important Dates ───────────────────────────────────────────────── */}
       <Section>
-        <SectionHeading kicker="Calendar" title={`Important Dates · ${shortName} 2026-27 (cycle closed)`} />
+        <SectionHeading kicker="Calendar" title={`Important Dates · ${shortName} 2027-28`} />
         <div className="space-y-0">
-          {ADMISSION_DATES.map((item, idx) => (
+          {importantDates.map((item, idx) => (
             <div
               key={item.event}
               className={`flex items-center justify-between py-4 ${
-                idx < ADMISSION_DATES.length - 1 ? 'border-b border-gray-100' : ''
+                idx < importantDates.length - 1 ? 'border-b border-gray-100' : ''
               }`}
             >
               <div className="flex items-center gap-3">
                 <span className="flex-shrink-0 w-2 h-2 rounded-full bg-[#0b6d41]" />
                 <span className="text-sm font-medium text-gray-800">{item.event}</span>
               </div>
-              <span className="text-sm font-semibold text-[#0b6d41] whitespace-nowrap ml-4">
+              <span className="text-sm font-semibold text-[#0b6d41] text-right ml-4">
                 {item.date}
               </span>
             </div>
@@ -582,8 +588,8 @@ export function CourseAdmissionPage(props: CourseAdmissionData) {
         <div className="mt-6 bg-[#0b6d41]/6 border border-[#0b6d41]/20 rounded-xl px-5 py-4 text-xs text-[#0b6d41]">
           <span className="font-semibold">Note:</span>{' '}
           {level === 'UG'
-            ? <>TNEA counselling dates are set by Anna University and may vary. Always check <Link href="https://www.tneaonline.org" target="_blank" rel="noopener noreferrer" className="underline">www.tneaonline.org</Link> for the latest schedule.</>
-            : <>TANCET / entrance learning assessment dates are set by Anna University and may vary. Always check <Link href="https://www.annauniv.edu" target="_blank" rel="noopener noreferrer" className="underline">www.annauniv.edu</Link> for the latest schedule.</>
+            ? <>{ADMISSION_DATES_SOURCE} Always check <Link href="https://www.tneaonline.org" target="_blank" rel="noopener noreferrer" className="underline">www.tneaonline.org</Link> for the latest schedule.</>
+            : <>{ADMISSION_DATES_SOURCE} Always check <Link href="https://tancet.annauniv.edu/tancet/" target="_blank" rel="noopener noreferrer" className="underline">tancet.annauniv.edu</Link> for the latest schedule.</>
           }
         </div>
       </Section>
@@ -671,7 +677,7 @@ export function CourseAdmissionPage(props: CourseAdmissionData) {
             Planning {shortName} for 2027-28?
           </h2>
           <p className="text-white/80 text-sm md:text-base mb-7">
-            2026-27 admissions are closed · Enquire now for 2027-28 · Zero application fee
+            Enquire now for 2027-28 · Zero application fee
           </p>
           <Link
             href={applyUrl}
