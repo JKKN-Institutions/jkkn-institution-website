@@ -5,9 +5,9 @@ import { MainInstitutionPageSchema } from '@/components/seo/main-institution/mai
 import { BreadcrumbSchema } from '@/components/seo/breadcrumb-schema'
 
 export const metadata: Metadata = {
-  title: 'Academic Calendar 2024-2025 | JKKN College of Engineering',
+  title: 'Academic Calendar | JKKN College of Engineering',
   description:
-    'View the complete academic calendar for JKKN College of Engineering including semester schedules, learning assessment dates, holidays, important events, and deadlines for the academic year 2024-2025.',
+    'View the complete academic calendar for JKKN College of Engineering including semester schedules, learning assessment dates, holidays, important events and deadlines.',
   keywords: [
     'academic calendar',
     'JKKN calendar',
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     'important dates',
   ],
   openGraph: {
-    title: 'Academic Calendar 2024-2025 | JKKN College of Engineering',
+    title: 'Academic Calendar | JKKN College of Engineering',
     description:
       'Stay updated with all important academic dates, events, learning assessments, and holidays. Complete academic calendar for JKKN College of Engineering.',
     type: 'website',
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Academic Calendar 2024-2025 | JKKN Engineering',
+    title: 'Academic Calendar | JKKN Engineering',
     description:
       'Complete academic calendar with semester schedules, learning assessment dates, holidays, and important events.',
   },
