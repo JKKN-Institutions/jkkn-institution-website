@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { buildJobPostingJsonLd } from '@/components/seo/job-posting-schema'
 import type { PublicJob } from '@/lib/schemas/public-careers'
 import {
-  buildIndeedFeedXml, buildIndeedJobXml, cdata, experienceText, indeedDate, INDEED_UTM, salaryText,
+  buildIndeedFeedXml, buildIndeedJobXml, cdata, companyName, experienceText, indeedDate, INDEED_UTM, salaryText,
 } from '@/lib/utils/careers-indeed-feed'
 
 const JOB: PublicJob = {
@@ -85,11 +85,20 @@ describe('buildIndeedJobXml', () => {
     expect(buildIndeedJobXml({ jobId: JOB.id, posting }, { accountEmail: ' ' })).toBeNull()
   })
 
-  it('omits optional tags it has no value for', () => {
-    const xml = buildIndeedJobXml(entryFor({ ...JOB, salary: null, min_experience_years: null }), JOB_OPTS)!
-    expect(xml).not.toContain('<salary>')
-    expect(xml).not.toContain('<experience>')
-    expect(xml).not.toContain('<category>')
+  it('sends an empty tag when a job has no value, so every job carries the same tags', () => {
+    const bare = buildIndeedJobXml(entryFor({ ...JOB, salary: null, min_experience_years: null, education_level: null }), JOB_OPTS)!
+    for (const tag of ['salary', 'experience', 'education', 'category']) expect(bare).toContain(`    <${tag} />`)
+    const full = buildIndeedJobXml(entryFor(JOB, { category: 'Teaching Faculty' }), JOB_OPTS)!
+    const tags = (xml: string) => [...xml.matchAll(/^ {4}<([a-z]+)/gm)].map(m => m[1])
+    expect(tags(bare)).toEqual(tags(full))
+  })
+
+  it('drops the funding stream from the company name, and only that', () => {
+    expect(companyName('JKKN College of Arts and Science (Self)')).toBe('JKKN College of Arts and Science')
+    expect(companyName('JKKN College of Arts and Science (Aided)')).toBe('JKKN College of Arts and Science')
+    expect(companyName('JKKN Dental College and Hospital')).toBe('JKKN Dental College and Hospital')
+    const xml = buildIndeedJobXml(entryFor({ ...JOB, institution: { id: 'i2', name: 'JKKN College of Arts and Science (Self)' } }), JOB_OPTS)!
+    expect(xml).toContain('<company><![CDATA[JKKN College of Arts and Science]]></company>')
   })
 })
 
