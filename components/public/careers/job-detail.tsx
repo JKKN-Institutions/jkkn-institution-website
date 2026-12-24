@@ -15,6 +15,7 @@ import type { ListPageRef } from '@/lib/utils/careers-landing'
 import { formatJobTitle } from '@/lib/utils/careers-text'
 import { ApplyNowButton } from './apply-cta'
 import { JobCard } from './job-card'
+import { JobWhyHere } from './job-why-here'
 import { SaveJobButton } from './save-job-button'
 import { ShareJob } from './share-job'
 
@@ -50,9 +51,11 @@ interface JobDetailProps {
   pageUrl: string
   /** The careers list page this job appears on (parent site only). */
   listPage?: ListPageRef | null
+  /** CV auto-fill is on for this site: say so beside the Apply button. */
+  cvAutofill?: boolean
 }
 
-export function JobDetail({ job, slug, pageUrl, listPage }: JobDetailProps) {
+export function JobDetail({ job, slug, pageUrl, listPage, cvAutofill = false }: JobDetailProps) {
   const title = formatJobTitle(job.title)
   const institution = job.institution?.name ?? 'JKKN Institutions'
   const location = [canonicalCity(job.city), job.state].filter(Boolean).join(', ')
@@ -83,16 +86,24 @@ export function JobDetail({ job, slug, pageUrl, listPage }: JobDetailProps) {
       </nav>
 
       <header>
-        <p className="text-xs font-semibold uppercase tracking-wider text-primary">{categoryLabel(job.role_category)}</p>
-        <h1 className="mt-1 font-sans font-bold text-foreground">{title}</h1>
-        <p className="mt-2 text-base text-muted-foreground">
-          {institution}{job.department && <> · {job.department.name}</>}
+        <p className="text-sm font-semibold text-primary">{categoryLabel(job.role_category)}</p>
+        <h1 className="mt-1 font-sans text-3xl font-bold leading-tight text-foreground sm:text-4xl lg:text-5xl">{title}</h1>
+        <p className="mt-3 text-lg text-foreground/80">
+          {institution}{job.department && <>, {job.department.name}</>}
         </p>
         <div className="mt-5 flex flex-wrap items-center gap-3">
           <ApplyNowButton jobId={job.id} />
           <SaveJobButton variant="full" job={{ id: job.id, slug, title, institution: job.institution?.name ?? null }} />
         </div>
+        {cvAutofill && (
+          <p className="mt-3 text-sm text-muted-foreground">
+            Upload your CV and the form fills itself. No account needed.
+          </p>
+        )}
       </header>
+
+      {/* People and the work before the facts table and the form (Director, 3 Dec 2026). */}
+      <JobWhyHere job={job} />
 
       {/* Labelled facts: the same block answers people, search engines and AI assistants (spec §6). */}
       <section aria-labelledby="job-facts-heading">
