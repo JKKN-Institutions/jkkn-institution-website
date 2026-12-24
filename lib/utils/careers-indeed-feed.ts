@@ -12,6 +12,8 @@
 // email (the Indeed account's address), description; postalcode,
 // streetaddress, salary, education, jobtype and experience because the
 // career site shows them; category because Indeed "strongly recommends" it.
+// Every tag is in every job: "If a job has no value, leave the element empty"
+// (same page, re-read 2026-12-24), so a job with no salary sends <salary />.
 // publisher / sourcename are for ATS developers only, so they are left out.
 // No <expirationdate>: JKKN jobs are always open (user decision 2026-10-12),
 // the same reason the JSON-LD carries no validThrough. The feed must hold
@@ -103,6 +105,14 @@ export function experienceText(req: unknown): string | undefined {
   return `${months}+ months`
 }
 
+/**
+ * "JKKN College of Arts and Science (Self)" -> without the bracket. Indeed asks
+ * for the name job seekers know; the funding stream is HR's own label. Feed only.
+ */
+export function companyName(name: string): string {
+  return name.replace(/\s*\((?:self|aided)\)\s*$/i, '').trim()
+}
+
 const capitalise = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 
 function withUtm(url: string, utm: Record<string, string> | undefined): string {
@@ -122,7 +132,7 @@ export function buildIndeedJobXml(entry: IndeedFeedEntry, opts: IndeedJobOptions
   const title = str(p.title)
   const date = str(p.datePosted) ? indeedDate(p.datePosted as string) : undefined
   const pageUrl = str(p.url)
-  const company = str(obj(p.hiringOrganization)?.name)
+  const company = str(companyName(str(obj(p.hiringOrganization)?.name) ?? ''))
   const description = str(p.description)
   const jobId = str(entry.jobId)
   const email = str(opts.accountEmail)
@@ -154,8 +164,7 @@ export function buildIndeedJobXml(entry: IndeedFeedEntry, opts: IndeedJobOptions
     ['experience', experience],
   ]
   const body = fields
-    .filter((f): f is [string, string] => typeof f[1] === 'string' && f[1].length > 0)
-    .map(([tag, value]) => `    <${tag}>${cdata(value)}</${tag}>`)
+    .map(([tag, value]) => (value ? `    <${tag}>${cdata(value)}</${tag}>` : `    <${tag} />`))
     .join('\n')
   return `  <job>\n${body}\n  </job>`
 }
