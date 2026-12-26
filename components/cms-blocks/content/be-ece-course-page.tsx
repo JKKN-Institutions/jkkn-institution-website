@@ -12,6 +12,7 @@ import {
 } from '@/components/ui/carousel'
 import Autoplay from 'embla-carousel-autoplay'
 import { renderIcon } from '@/lib/utils/icon-mapper'
+import { CourseTopEnquiry } from '@/components/lead/course-top-enquiry'
 
 // ============================================
 // Zod Schemas for Type Safety
@@ -236,6 +237,7 @@ export function BEECECoursePage(props: BEECECoursePageProps) {
         affiliatedTo={affiliatedTo}
         primaryColor={primaryColor}
       />
+      <CourseTopEnquiry slug="be-ece" title="Get B.E. ECE Fee & Admission Details" />
 
       {/* Course Overview */}
       <CourseOverviewSection

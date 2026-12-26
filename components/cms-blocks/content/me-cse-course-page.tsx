@@ -2,6 +2,7 @@
 
 import React from 'react'
 import { z } from 'zod'
+import { CourseTopEnquiry } from '@/components/lead/course-top-enquiry'
 import {
   ArrowRight, BookOpen, Calendar, Check, ChevronDown, Settings, Users, Award,
   Briefcase, Building2, Clock, UserCheck, FileText,
@@ -930,6 +931,7 @@ export function MECSECoursePage(props: MECSECoursePageProps) {
   return (
     <div className="w-full bg-[#fbfbee]">
       <HeroSection {...props.hero} colors={props.colors} />
+      <CourseTopEnquiry slug="me-cse" title="Get M.E. CSE Fee & Admission Details" />
       <ProgramOverviewSection {...props.overview} colors={props.colors} />
       <ProgramHighlightsSection {...props.highlights} colors={props.colors} />
       <SpecializationsSection {...props.specializations} colors={props.colors} />

@@ -12,6 +12,7 @@ import {
 } from '@/components/ui/carousel'
 import Autoplay from 'embla-carousel-autoplay'
 import { renderIcon } from '@/lib/utils/icon-mapper'
+import { CourseTopEnquiry } from '@/components/lead/course-top-enquiry'
 
 // ============================================
 // Zod Schemas for Type Safety
@@ -236,6 +237,7 @@ export function BEITCoursePage(props: BEITCoursePageProps) {
         affiliatedTo={affiliatedTo}
         primaryColor={primaryColor}
       />
+      <CourseTopEnquiry slug="btech-it" title="Get B.Tech IT Fee & Admission Details" />
 
       {/* Course Overview */}
       <CourseOverviewSection

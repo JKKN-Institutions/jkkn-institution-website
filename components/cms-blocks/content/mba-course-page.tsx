@@ -35,6 +35,7 @@ import {
   CarouselPrevious,
 } from '@/components/ui/carousel'
 import Autoplay from 'embla-carousel-autoplay'
+import { CourseTopEnquiry } from '@/components/lead/course-top-enquiry'
 
 // ============================================
 // Zod Schemas for Type Safety
@@ -284,6 +285,7 @@ export function MBACoursePage(props: MBACoursePageProps) {
         primaryColor={primaryColor}
         accentColor={accentColor}
       />
+      <CourseTopEnquiry slug="mba" title="Get MBA Fee & Admission Details" />
 
       {/* Program Overview */}
       <ProgramOverviewSection

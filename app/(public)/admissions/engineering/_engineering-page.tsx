@@ -2,6 +2,7 @@ import React from 'react'
 import Link from 'next/link'
 import { ExternalLink, Phone, Mail, Check } from 'lucide-react'
 import { EngineeringAdmissionsFAQ } from '@/components/public/admissions/engineering-admissions-faq'
+import { CourseTopEnquiry } from '@/components/lead/course-top-enquiry'
 import { ADMISSION_DATES_SOURCE, CONTACT_INFO } from '@/lib/institutions/engineering/admissions-data'
 import { NAAC_LABEL, UGC_SECTION_LABEL } from '@/lib/institutions/engineering/official-data'
 import { fetchEngineeringAdmissionsData } from '@/lib/institutions/engineering/fetch-admissions'
@@ -151,6 +152,8 @@ export default async function EngineeringAdmissionsMain() {
           </div>
         </div>
       </section>
+
+      <CourseTopEnquiry />
 
       {/* ── 01: Overview ──────────────────────────────────────────────────── */}
       <Section>
