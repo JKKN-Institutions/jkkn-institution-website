@@ -60,7 +60,7 @@ const BY_SLUG: Readonly<Record<string, readonly Swap[]>> = {
 }
 
 export const NEXT_YEAR_FEE_NOTE = '2027-28 fees are not announced yet.'
-const FEE_INTRO = /((?:fee breakdown across all JKKN colleges|course-wise fees|B\.Ed fee structure|programs) for academic year 2026-27\.)(?! 2027-28)/
+const FEE_INTRO = /(for academic year 2026-27\.)(?! 2027-28)/
 
 function isFeePage(slug: string): boolean {
   return slug === 'fee-structure' || slug.startsWith('fee-structure/')

@@ -29,6 +29,8 @@ describe('www admission year', () => {
     const out = props('fee-structure/dental', { t: 'Dental Fees 2026-27', d: 'BDS (5 years) and MDS (3 years) course-wise fees for academic year 2026-27. Government Quota follows norms.' }) as Record<string, string>
     expect(out.t).toBe('Dental Fees 2026-27')
     expect(out.d).toBe(`BDS (5 years) and MDS (3 years) course-wise fees for academic year 2026-27. ${NEXT_YEAR_FEE_NOTE} Government Quota follows norms.`)
+    // Allied Health and Arts word the line differently.
+    expect((props('fee-structure/allied-health', { d: 'radiology, dialysis, and more, for academic year 2026-27. X' }) as Record<string, string>).d).toContain(NEXT_YEAR_FEE_NOTE)
     const hub = JSON.stringify(props('fee-structure', { a: 'Select a college to view detailed course-wise fees for academic year 2026-27.', b: 'Course-wise fee breakdown across all JKKN colleges for academic year 2026-27. X' }))
     expect(hub.split(NEXT_YEAR_FEE_NOTE)).toHaveLength(2)
   })
