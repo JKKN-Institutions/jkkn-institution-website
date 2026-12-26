@@ -9,6 +9,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { HeroEnquiryCard } from '@/components/lead/hero-enquiry-card'
+import { HomeCoursePicker } from '@/components/lead/home-course-picker'
 import { currentEnquirySite } from '@/lib/enquiry/site'
 
 // ==========================================
@@ -315,6 +316,10 @@ export default function EngineeringHeroSection({
               {title}
             </h1>
 
+            {/* Course buttons, 2026-12-26: homepage only, straight under the H1 so the courses sit in the
+                first phone screen (before: first course link 4.5 screens down) */}
+            {showForm && <HomeCoursePicker className="mb-6 max-w-xl" />}
+
             {/* Description - LCP element, must render immediately */}
             <p
               className="text-lg sm:text-xl mb-8 max-w-xl"
@@ -362,7 +367,7 @@ export default function EngineeringHeroSection({
           </div>
 
           {showForm && (
-            <div className="lg:col-start-2 lg:row-start-1 lg:row-span-2">
+            <div className="lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:self-start">
               <HeroEnquiryCard />
             </div>
           )}

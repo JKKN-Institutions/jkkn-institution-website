@@ -20,6 +20,7 @@ import type { PageTypographySettings } from '@/lib/cms/page-typography-types'
 import { resolvePageSchemas } from '@/lib/seo/schema-resolver'
 import { isInstitution } from '@/lib/config/multi-tenant'
 import { HeroEnquiryCard } from '@/components/lead/hero-enquiry-card'
+import { HomeCoursePicker } from '@/components/lead/home-course-picker'
 import {
   applyEngineeringHomepageOverrides,
   applyEngineeringHomepageSeoOverrides,
@@ -242,6 +243,15 @@ export default async function HomePage() {
   const heroAside = isInstitution('engineering')
     ? undefined
     : { component: 'HeroSection', node: <HeroEnquiryCard showSteps={false} /> }
+  // Course buttons straight under the www hero, above the enquiry card, at every width (2026-12-26).
+  // Engineering shows its own inside the hero (engineering-hero-section.tsx).
+  const homeCourses = isInstitution('main') ? (
+    <section aria-label="Courses" className="px-4 pt-5 sm:pt-8 xl:pb-10">
+      <div className="mx-auto max-w-md sm:max-w-2xl lg:max-w-4xl">
+        <HomeCoursePicker />
+      </div>
+    </section>
+  ) : undefined
   const homeEnquiry = isInstitution('engineering') ? undefined : (
     <section aria-label="Admission enquiry" className="px-4 py-6 sm:py-8">
       <div className="max-w-md mx-auto">
@@ -259,6 +269,7 @@ export default async function HomePage() {
             <PageRenderer
               blocks={blocks}
               pageTypography={pageTypography}
+              belowFirstBlock={homeCourses}
               afterFirstBlock={homeEnquiry}
               firstBlockAside={heroAside}
             />
