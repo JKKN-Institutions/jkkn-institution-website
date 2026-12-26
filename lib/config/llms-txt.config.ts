@@ -132,7 +132,7 @@ Contact: +91 93458 55001 | info@jkkn.ac.in | ${siteUrl}
 
 ## Admissions
 
-- [Admissions 2026-27](${siteUrl}/admissions): Programs across all 7 colleges. NEET required for Dental (BDS/MDS); TNEA counselling for Engineering; direct admission at the college for B.Ed; merit-based for Arts & Science, Pharmacy, Nursing and Allied Health Sciences.
+- [Admissions 2027-28](${siteUrl}/admissions): Programs across all 7 colleges. NEET required for Dental (BDS/MDS); TNEA counselling for Engineering; direct admission at the college for B.Ed; merit-based for Arts & Science, Pharmacy, Nursing and Allied Health Sciences.
 - Online application: jkkn.ai/apply/jkkn-admission-2026.
 - Contact admissions: +91 93458 55001.
 

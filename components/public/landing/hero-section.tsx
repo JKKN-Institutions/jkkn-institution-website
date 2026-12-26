@@ -100,7 +100,7 @@ export function HeroSection() {
               'min-w-[280px]'
             )}
           >
-            Online Admissions 2025-2026
+            Online Admissions 2027-28
           </Link>
 
           {/* Academic Calendar Button - Green */}

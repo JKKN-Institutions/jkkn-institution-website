@@ -66,7 +66,7 @@ const INSTITUTIONS: InstitutionEntry[] = [
     schemaType: 'CollegeOrUniversity',
     schemaId: 'https://engg.jkkn.ac.in/#organization',
     schemaDescription:
-      'Autonomous engineering college affiliated with Anna University. B.E./B.Tech/M.E./M.Tech/MBA programs across CSE, ECE, Mechanical, EEE, Civil, AI/ML. Established 2008.',
+      'Autonomous engineering college affiliated with Anna University. B.E. in CSE, ECE, EEE and Mechanical, B.Tech IT, M.E. CSE and MBA. Established 2008.',
     foundedYear: 2008,
   },
   {

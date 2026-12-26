@@ -51,7 +51,7 @@ export function CTASection() {
               </h2>
               <p className="text-lg text-gray-300 leading-relaxed">
                 Join thousands of successful learners who started their journey at JKKN.
-                Applications for 2025-26 academic year are now open.
+                Enquiries for the 2027-28 academic year are open.
               </p>
             </div>
 

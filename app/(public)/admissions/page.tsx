@@ -13,11 +13,11 @@ export function generateMetadata(): Metadata {
 
   if (id === 'main') {
     return {
-      title: 'Admissions 2026-27 | JKKN Institutions — Apply Now',
+      title: 'Admissions 2027-28 | JKKN Institutions — Apply Now',
       description:
-        'Apply for JKKN Institutions admission 2026-27. 7 colleges (5 NAAC accredited), scholarships available. Komarapalayam, Namakkal, Tamil Nadu.',
+        'Apply for JKKN Institutions admission 2027-28. 7 colleges (5 NAAC accredited), scholarships available. Komarapalayam, Namakkal, Tamil Nadu.',
       keywords: [
-        'JKKN admissions 2026',
+        'JKKN admissions 2027',
         'JKKN Institutions admission',
         'JKKN college admission',
         'Komarapalayam college admission',
@@ -32,9 +32,9 @@ export function generateMetadata(): Metadata {
       ],
       alternates: { canonical: 'https://www.jkkn.ac.in/admissions' },
       openGraph: {
-        title: 'Admissions 2026-27 | JKKN Institutions — Apply Now',
+        title: 'Admissions 2027-28 | JKKN Institutions — Apply Now',
         description:
-          'Apply for JKKN Institutions admission 2026-27. 7 colleges (5 NAAC accredited), scholarships available.',
+          'Apply for JKKN Institutions admission 2027-28. 7 colleges (5 NAAC accredited), scholarships available.',
         url: 'https://www.jkkn.ac.in/admissions',
         siteName: 'JKKN Institutions',
         type: 'website',

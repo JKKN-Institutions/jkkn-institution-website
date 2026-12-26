@@ -11,6 +11,7 @@
  */
 
 import { NAAC_BY_COLLEGE } from './naac'
+import { yearInProps, yearInSeo } from './admission-year'
 import { correctProps, correctText, isCorrectedSlug, isDroppedBlock } from './claim-corrections'
 
 export { NAAC_BY_COLLEGE }
@@ -117,8 +118,17 @@ function swapExtraFees(props: Props): Props {
   return JSON.parse(text) as Props
 }
 
-/** Returns new block objects; the blocks passed in are never mutated. */
+/** Returns new block objects; the blocks passed in are never mutated. Claims first, then the admission year. */
 export function applyMainCmsPageOverrides<T extends CmsBlock>(slug: string, blocks: T[]): T[] {
+  const claimed = overrideClaims(slug, blocks)
+  const out = claimed.map((block) => {
+    const props = yearInProps(slug, block.props)
+    return props === block.props ? block : { ...block, props }
+  })
+  return out.some((block, i) => block !== claimed[i]) ? out : claimed
+}
+
+function overrideClaims<T extends CmsBlock>(slug: string, blocks: T[]): T[] {
   if (slug === FEE_SLUG) {
     return blocks.map((block) => (isRecord(block.props) ? { ...block, props: swapExtraFees(block.props) } : block))
   }
@@ -136,7 +146,10 @@ export function applyMainCmsPageOverrides<T extends CmsBlock>(slug: string, bloc
 
 /** Title and description of a main-site CMS page (cms_seo_metadata), with their share-text copies. */
 export function applyMainCmsSeoOverrides<T extends object>(slug: string, seo: T | null | undefined): T | null | undefined {
-  if (!seo) return seo
+  return seo ? yearInSeo(slug, overrideSeoClaims(slug, seo)) : seo
+}
+
+function overrideSeoClaims<T extends object>(slug: string, seo: T): T {
   const row = seo as Props
   if (isCorrectedSlug(slug)) {
     const entries = Object.entries(row).map(([key, value]) => [key, typeof value === 'string' ? correctText(slug, value) : value])

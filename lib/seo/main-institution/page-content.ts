@@ -15,7 +15,7 @@ import type { FAQ, HowToStep } from './builders'
 // =============================================================================
 
 export const ADMISSIONS_HOWTO_NAME =
-  'How to Apply for Admission at JKKN Institutions 2026-27'
+  'How to Apply for Admission at JKKN Institutions 2027-28'
 
 export const ADMISSIONS_HOWTO_DESCRIPTION =
   'Step-by-step guide to apply for undergraduate and postgraduate admissions at JKKN Institutions, Komarapalayam — covering course selection, online application, document submission, counselling, and fee payment.'
@@ -52,8 +52,8 @@ export const ADMISSIONS_HOWTO_STEPS: HowToStep[] = [
 
 export const ADMISSIONS_FAQS: FAQ[] = [
   {
-    q: 'When do admissions open at JKKN Institutions for 2026-27?',
-    a: 'Online applications for the 2026-27 academic year are open at jkkn.ac.in/admissions. Professional programmes close once statutory counselling rounds complete. Arts & Science and allied programmes continue until seats are filled.',
+    q: 'When do admissions open at JKKN Institutions for 2027-28?',
+    a: 'Enquiries for the 2027-28 academic year are open at jkkn.ac.in/admissions. Professional programmes close once statutory counselling rounds complete. Arts & Science and allied programmes continue until seats are filled.',
   },
   {
     q: 'What are the eligibility criteria for admission at JKKN?',

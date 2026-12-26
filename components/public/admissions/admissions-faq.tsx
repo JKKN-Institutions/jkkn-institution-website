@@ -9,9 +9,9 @@ import {
 
 const ADMISSIONS_FAQS = [
   {
-    question: 'How can I apply for admission at JKKN for 2026-27?',
+    question: 'How can I apply for admission at JKKN for 2027-28?',
     answer:
-      'Admissions for 2026-27 are now open! Fill out the enquiry form above or apply online at our admissions portal. The process includes: (1) Fill online application form, (2) Submit required documents, (3) Pay application fee, (4) Attend counselling, (5) Complete admission formalities. Contact us at +91 93458 55001 or info@jkkn.ac.in.',
+      'Enquiries for 2027-28 are open. Fill out the enquiry form above or apply online at our admissions portal. The process includes: (1) Fill online application form, (2) Submit required documents, (3) Pay application fee, (4) Attend counselling, (5) Complete admission formalities. Contact us at +91 93458 55001 or info@jkkn.ac.in.',
   },
   {
     question: 'What courses are offered at JKKN Institutions?',

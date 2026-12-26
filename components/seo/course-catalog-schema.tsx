@@ -133,7 +133,6 @@ export function CourseCatalogSchema() {
         "educationalProgramMode": "full-time",
         "programType": "Professional Degree",
         "occupationalCategory": ["Dentist", "Dental Surgeon", "Orthodontist", "Periodontist", "Oral Surgeon"],
-        "applicationDeadline": config.admissionDeadline,
         "programPrerequisites": {
           "@type": "EducationalOccupationalCredential",
           "credentialCategory": "HighSchool",
@@ -185,8 +184,6 @@ export function CourseCatalogSchema() {
               "name": `BDS ${config.academicYear} Batch`,
               "courseMode": "full-time",
               "courseWorkload": "P5Y",
-              "startDate": config.courseStartDates.dental,
-              "endDate": config.courseEndDates.bds,
               "location": {
                 "@type": "Place",
                 "name": "JKKN Dental College and Hospital",
@@ -214,8 +211,6 @@ export function CourseCatalogSchema() {
               "category": "Admission",
               "availability": "https://schema.org/InStock",
               "url": config.site.admissionFormUrl,
-              "validFrom": config.offerValidity.validFrom,
-              "validThrough": config.offerValidity.validThrough,
               "eligibleRegion": {
                 "@type": "Country",
                 "name": "India"
@@ -249,7 +244,6 @@ export function CourseCatalogSchema() {
               "@type": "CourseInstance",
               "name": `MDS ${config.academicYear} Batch`,
               "courseMode": "full-time",
-              "startDate": config.courseStartDates.dental,
               "location": {
                 "@type": "Place",
                 "name": "JKKN Dental College and Hospital",
@@ -286,7 +280,6 @@ export function CourseCatalogSchema() {
         "educationalProgramMode": "full-time",
         "programType": "Professional Degree",
         "occupationalCategory": ["Pharmacist", "Clinical Pharmacist", "Pharmaceutical Researcher", "Drug Inspector"],
-        "applicationDeadline": config.admissionDeadline,
         "hasCourse": [
           {
             "@type": "Course",
@@ -312,7 +305,6 @@ export function CourseCatalogSchema() {
               "@type": "CourseInstance",
               "name": `B.Pharm ${config.academicYear} Batch`,
               "courseMode": "full-time",
-              "startDate": config.courseStartDates.pharmacy,
               "location": {
                 "@type": "Place",
                 "name": "JKKN College of Pharmacy",
@@ -336,8 +328,6 @@ export function CourseCatalogSchema() {
               "category": "Admission",
               "availability": "https://schema.org/InStock",
               "url": config.site.admissionFormUrl,
-              "validFrom": config.offerValidity.validFrom,
-              "validThrough": config.offerValidity.validThrough
             }
           },
           {
@@ -354,7 +344,6 @@ export function CourseCatalogSchema() {
               "@type": "CourseInstance",
               "name": `M.Pharm ${config.academicYear} Batch`,
               "courseMode": "full-time",
-              "startDate": config.courseStartDates.pharmacy,
               "location": {
                 "@type": "Place",
                 "name": "JKKN College of Pharmacy",
@@ -389,7 +378,6 @@ export function CourseCatalogSchema() {
               "@type": "CourseInstance",
               "name": `Pharm.D ${config.academicYear} Batch`,
               "courseMode": "full-time",
-              "startDate": config.courseStartDates.pharmacy,
               "location": {
                 "@type": "Place",
                 "name": "JKKN College of Pharmacy",
@@ -425,8 +413,7 @@ export function CourseCatalogSchema() {
         },
         "educationalProgramMode": "full-time",
         "programType": "Professional Degree",
-        "occupationalCategory": ["Software Engineer", "Mechanical Engineer", "Civil Engineer", "Electronics Engineer", "Data Scientist", "Business Manager"],
-        "applicationDeadline": config.admissionDeadline,
+        "occupationalCategory": ["Software Engineer", "Mechanical Engineer", "Electronics Engineer", "Data Scientist", "Business Manager"],
         "hasCourse": [
           {
             "@type": "Course",
@@ -453,7 +440,6 @@ export function CourseCatalogSchema() {
               "@type": "CourseInstance",
               "name": `B.E. CSE ${config.academicYear} Batch`,
               "courseMode": "full-time",
-              "startDate": config.courseStartDates.engineering,
               "location": {
                 "@type": "Place",
                 "name": "JKKN College of Engineering and Technology",
@@ -477,8 +463,6 @@ export function CourseCatalogSchema() {
               "category": "Admission",
               "availability": "https://schema.org/InStock",
               "url": config.site.admissionFormUrl,
-              "validFrom": config.offerValidity.validFrom,
-              "validThrough": config.offerValidity.validThrough
             }
           },
           {
@@ -501,7 +485,6 @@ export function CourseCatalogSchema() {
               "@type": "CourseInstance",
               "name": `B.E. ECE ${config.academicYear} Batch`,
               "courseMode": "full-time",
-              "startDate": config.courseStartDates.engineering,
               "location": {
                 "@type": "Place",
                 "name": "JKKN College of Engineering and Technology",
@@ -535,34 +518,6 @@ export function CourseCatalogSchema() {
               "@type": "CourseInstance",
               "name": `B.E. Mechanical ${config.academicYear} Batch`,
               "courseMode": "full-time",
-              "startDate": config.courseStartDates.engineering,
-              "location": {
-                "@type": "Place",
-                "name": "JKKN College of Engineering and Technology",
-                "address": {
-                  "@type": "PostalAddress",
-                  "addressLocality": config.address.addressLocality,
-                  "addressRegion": config.address.addressRegion,
-                  "postalCode": config.address.postalCode,
-                  "addressCountry": config.address.addressCountry
-                }
-              }
-            }
-          },
-          {
-            "@type": "Course",
-            "@id": `${config.site.url}/#course-be-civil`,
-            "name": "B.E. Civil Engineering",
-            "description": "4-year civil engineering program at JKKN Engineering College covering structural design, construction management, and environmental engineering.",
-            "url": `${config.site.url}/courses-offered/engineering-courses/be-civil`,
-            "courseCode": "BE-CIVIL",
-            "educationalCredentialAwarded": "Bachelor of Engineering in Civil Engineering",
-            "timeRequired": "P4Y",
-            "hasCourseInstance": {
-              "@type": "CourseInstance",
-              "name": `B.E. Civil ${config.academicYear} Batch`,
-              "courseMode": "full-time",
-              "startDate": config.courseStartDates.engineering,
               "location": {
                 "@type": "Place",
                 "name": "JKKN College of Engineering and Technology",
@@ -598,7 +553,6 @@ export function CourseCatalogSchema() {
               "@type": "CourseInstance",
               "name": `MBA ${config.academicYear} Batch`,
               "courseMode": "full-time",
-              "startDate": config.courseStartDates.engineering,
               "location": {
                 "@type": "Place",
                 "name": "JKKN College of Engineering and Technology",
@@ -634,7 +588,6 @@ export function CourseCatalogSchema() {
         },
         "educationalProgramMode": "full-time",
         "occupationalCategory": ["Registered Nurse", "Clinical Nurse", "Nurse Educator", "Nursing Administrator"],
-        "applicationDeadline": config.admissionDeadline,
         "hasCourse": [
           {
             "@type": "Course",
@@ -657,7 +610,6 @@ export function CourseCatalogSchema() {
               "@type": "CourseInstance",
               "name": `B.Sc Nursing ${config.academicYear} Batch`,
               "courseMode": "full-time",
-              "startDate": config.courseStartDates.nursing,
               "location": {
                 "@type": "Place",
                 "name": "Sresakthimayeil Institute of Nursing and Research",
@@ -681,8 +633,6 @@ export function CourseCatalogSchema() {
               "category": "Admission",
               "availability": "https://schema.org/InStock",
               "url": config.site.admissionFormUrl,
-              "validFrom": config.offerValidity.validFrom,
-              "validThrough": config.offerValidity.validThrough
             }
           },
           {
@@ -699,7 +649,6 @@ export function CourseCatalogSchema() {
               "@type": "CourseInstance",
               "name": `M.Sc Nursing ${config.academicYear} Batch`,
               "courseMode": "full-time",
-              "startDate": config.courseStartDates.nursing,
               "location": {
                 "@type": "Place",
                 "name": "Sresakthimayeil Institute of Nursing and Research",
@@ -727,7 +676,6 @@ export function CourseCatalogSchema() {
               "@type": "CourseInstance",
               "name": `P.B.B.Sc Nursing ${config.academicYear} Batch`,
               "courseMode": "full-time",
-              "startDate": config.courseStartDates.nursing,
               "location": {
                 "@type": "Place",
                 "name": "Sresakthimayeil Institute of Nursing and Research",
@@ -763,7 +711,6 @@ export function CourseCatalogSchema() {
         },
         "educationalProgramMode": "full-time",
         "occupationalCategory": ["Medical Lab Technologist", "Radiographer", "Optometrist", "Cardiac Technologist", "Dialysis Technician"],
-        "applicationDeadline": config.admissionDeadline,
         "hasCourse": [
           {
             "@type": "Course",
@@ -786,7 +733,6 @@ export function CourseCatalogSchema() {
               "@type": "CourseInstance",
               "name": `B.Sc MLT ${config.academicYear} Batch`,
               "courseMode": "full-time",
-              "startDate": config.courseStartDates.alliedHealth,
               "location": {
                 "@type": "Place",
                 "name": "JKKN College of Allied Health Sciences",
@@ -810,8 +756,6 @@ export function CourseCatalogSchema() {
               "category": "Admission",
               "availability": "https://schema.org/InStock",
               "url": config.site.admissionFormUrl,
-              "validFrom": config.offerValidity.validFrom,
-              "validThrough": config.offerValidity.validThrough
             }
           },
           {
@@ -834,7 +778,6 @@ export function CourseCatalogSchema() {
               "@type": "CourseInstance",
               "name": `B.Sc Radiology ${config.academicYear} Batch`,
               "courseMode": "full-time",
-              "startDate": config.courseStartDates.alliedHealth,
               "location": {
                 "@type": "Place",
                 "name": "JKKN College of Allied Health Sciences",
@@ -861,7 +804,6 @@ export function CourseCatalogSchema() {
               "@type": "CourseInstance",
               "name": `B.Sc Optometry ${config.academicYear} Batch`,
               "courseMode": "full-time",
-              "startDate": config.courseStartDates.alliedHealth,
               "location": {
                 "@type": "Place",
                 "name": "JKKN College of Allied Health Sciences",
@@ -888,7 +830,6 @@ export function CourseCatalogSchema() {
               "@type": "CourseInstance",
               "name": `B.Sc Cardiac Tech ${config.academicYear} Batch`,
               "courseMode": "full-time",
-              "startDate": config.courseStartDates.alliedHealth,
               "location": {
                 "@type": "Place",
                 "name": "JKKN College of Allied Health Sciences",
@@ -915,7 +856,6 @@ export function CourseCatalogSchema() {
               "@type": "CourseInstance",
               "name": `B.Sc Dialysis Tech ${config.academicYear} Batch`,
               "courseMode": "full-time",
-              "startDate": config.courseStartDates.alliedHealth,
               "location": {
                 "@type": "Place",
                 "name": "JKKN College of Allied Health Sciences",
@@ -950,7 +890,6 @@ export function CourseCatalogSchema() {
           }
         },
         "educationalProgramMode": "full-time",
-        "applicationDeadline": config.admissionDeadline,
         "hasCourse": [
           {
             "@type": "Course",
@@ -973,7 +912,6 @@ export function CourseCatalogSchema() {
               "@type": "CourseInstance",
               "name": `BCA ${config.academicYear} Batch`,
               "courseMode": "full-time",
-              "startDate": config.courseStartDates.artsScience,
               "location": {
                 "@type": "Place",
                 "name": "JKKN College of Arts and Science",
@@ -997,8 +935,6 @@ export function CourseCatalogSchema() {
               "category": "Admission",
               "availability": "https://schema.org/InStock",
               "url": config.site.admissionFormUrl,
-              "validFrom": config.offerValidity.validFrom,
-              "validThrough": config.offerValidity.validThrough
             }
           },
           {
@@ -1014,7 +950,6 @@ export function CourseCatalogSchema() {
               "@type": "CourseInstance",
               "name": `BBA ${config.academicYear} Batch`,
               "courseMode": "full-time",
-              "startDate": config.courseStartDates.artsScience,
               "location": {
                 "@type": "Place",
                 "name": "JKKN College of Arts and Science",
@@ -1041,7 +976,6 @@ export function CourseCatalogSchema() {
               "@type": "CourseInstance",
               "name": `B.Com ${config.academicYear} Batch`,
               "courseMode": "full-time",
-              "startDate": config.courseStartDates.artsScience,
               "location": {
                 "@type": "Place",
                 "name": "JKKN College of Arts and Science",
@@ -1068,7 +1002,6 @@ export function CourseCatalogSchema() {
               "@type": "CourseInstance",
               "name": `B.Sc CS ${config.academicYear} Batch`,
               "courseMode": "full-time",
-              "startDate": config.courseStartDates.artsScience,
               "location": {
                 "@type": "Place",
                 "name": "JKKN College of Arts and Science",
@@ -1096,7 +1029,6 @@ export function CourseCatalogSchema() {
               "@type": "CourseInstance",
               "name": `MCA ${config.academicYear} Batch`,
               "courseMode": "full-time",
-              "startDate": config.courseStartDates.artsScience,
               "location": {
                 "@type": "Place",
                 "name": "JKKN College of Arts and Science",
@@ -1132,7 +1064,6 @@ export function CourseCatalogSchema() {
         },
         "educationalProgramMode": "full-time",
         "occupationalCategory": ["School Teacher", "Educator", "Education Administrator"],
-        "applicationDeadline": config.admissionDeadline,
         "hasCourse": [
           {
             "@type": "Course",
@@ -1157,7 +1088,6 @@ export function CourseCatalogSchema() {
               "@type": "CourseInstance",
               "name": `B.Ed ${config.academicYear} Batch`,
               "courseMode": "full-time",
-              "startDate": config.courseStartDates.education,
               "location": {
                 "@type": "Place",
                 "name": "JKKN College of Education",
@@ -1181,8 +1111,6 @@ export function CourseCatalogSchema() {
               "category": "Admission",
               "availability": "https://schema.org/InStock",
               "url": config.site.admissionFormUrl,
-              "validFrom": config.offerValidity.validFrom,
-              "validThrough": config.offerValidity.validThrough
             }
           }
         ]

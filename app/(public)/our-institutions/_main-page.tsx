@@ -1377,7 +1377,7 @@ export default function MainOurInstitutionsPage() {
             Take the <span className="text-secondary">Next Step</span>
           </h2>
           <p className="mx-auto mb-8 max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg">
-            Admissions 2026-27 are now open across all 9 institutions. Speak to our
+            Enquiries for 2027-28 are open across all 9 institutions. Speak to our
             counselors today and secure your seat at JKKN — Tamil Nadu&apos;s most trusted
             education group since 1952.
           </p>

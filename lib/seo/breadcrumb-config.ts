@@ -87,7 +87,7 @@ export const BREADCRUMB_CONFIG: BreadcrumbConfig = {
   // Admissions
   '/admissions': [
     { name: 'Home', url: '/' },
-    { name: 'Admissions 2026-27', url: '/admissions' },
+    { name: 'Admissions 2027-28', url: '/admissions' },
   ],
 
   // Contact

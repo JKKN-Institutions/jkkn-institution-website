@@ -3,7 +3,6 @@ import WhyChooseSection from '@/components/cms-blocks/admissions/why-choose-sect
 import CollegesGrid from '@/components/cms-blocks/admissions/colleges-grid'
 import EligibilityCriteriaTable from '@/components/cms-blocks/admissions/eligibility-criteria-table'
 import AdmissionProcessTimeline from '@/components/cms-blocks/admissions/admission-process-timeline'
-import AdmissionDatesTable from '@/components/cms-blocks/admissions/admission-dates-table'
 // import FeeStructureTable from '@/components/cms-blocks/admissions/fee-structure-table' // hidden until correct data is added
 import ScholarshipsSection from '@/components/cms-blocks/admissions/scholarships-section'
 import DocumentsChecklist from '@/components/cms-blocks/admissions/documents-checklist'
@@ -21,6 +20,13 @@ import {
   ADMISSIONS_SPEAKABLE_SELECTORS,
 } from '@/lib/seo/main-institution/page-content'
 
+/** Who announces the dates. Links read 2026-12-26. */
+const DATE_SOURCES: ReadonlyArray<{ courses: string; source: string; url?: string }> = [
+  { courses: 'Dental, Pharmacy, Nursing and Allied Health', source: 'TN Selection Committee', url: 'https://tnmedicalselection.net/' },
+  { courses: 'B.E. and B.Tech', source: 'TNEA, Government of Tamil Nadu', url: 'https://www.tneaonline.org/' },
+  { courses: 'Arts and Science, B.Ed', source: 'JKKN admission office, +91 93458 55001' },
+]
+
 export default function MainAdmissionsPage() {
   return (
     <main className="min-h-screen bg-white">
@@ -31,11 +37,11 @@ export default function MainAdmissionsPage() {
       <MainInstitutionPageSchema
         webpage={{
           path: '/admissions',
-          name: 'Admissions 2026-27 | JKKN Institutions',
+          name: 'Admissions 2027-28 | JKKN Institutions',
           description:
-            'Apply for JKKN Institutions admission 2026-27 — 7 colleges (5 NAAC accredited), scholarships available. Komarapalayam, Namakkal, Tamil Nadu.',
+            'Apply for JKKN Institutions admission 2027-28 — 7 colleges (5 NAAC accredited), scholarships available. Komarapalayam, Namakkal, Tamil Nadu.',
           keywords: [
-            'JKKN admissions 2026',
+            'JKKN admissions 2027',
             'JKKN Institutions admission',
             'Komarapalayam college admission',
             'Namakkal college admission',
@@ -54,7 +60,7 @@ export default function MainAdmissionsPage() {
         }}
         offers={[
           {
-            name: 'Admission 2026-27 Application',
+            name: 'Admission 2027-28 Application',
             description:
               'Online admission application to UG and PG programmes across JKKN Institutions 7 colleges. Scholarships and education loans available for eligible learners.',
             url: 'https://www.jkkn.ai/apply/jkkn-admission-2026',
@@ -68,11 +74,11 @@ export default function MainAdmissionsPage() {
 
       {/* 1. Hero */}
       <AdmissionHero
-        title="Admissions 2026-27"
+        title="Admissions 2027-28"
         titleAccentWord=""
         subtitle="Begin your transformative learning journey at J.K.K. Nattraja Educational Institutions — where 5000+ Learners discover their potential across 7 specialized colleges."
         badge={{
-          text: 'Admissions 2026-27',
+          text: 'Admissions 2027-28',
           emoji: '🎓',
         }}
         ctaButtons={[
@@ -355,27 +361,32 @@ export default function MainAdmissionsPage() {
         ]}
       />
 
-      {/* 6. Key Dates */}
-      <AdmissionDatesTable
-        title="Admission Calendar 2026-27"
-        titleAccentWord="Calendar"
-        badge="IMPORTANT DATES"
-        subtitle="Mark your calendar with these important admission dates"
-        backgroundColor="white-professional"
-        showAnimations={true}
-        alternatingRows={true}
-        accentColor="#0b6d41"
-        dates={[
-          { event: 'Application Opens', date: 'January 15, 2026', status: 'open' },
-          { event: 'Early Bird Deadline', date: 'February 28, 2026', status: 'upcoming' },
-          { event: 'Regular Application Deadline', date: 'April 30, 2026', status: 'upcoming' },
-          { event: 'Document Submission', date: 'May 15, 2026', status: 'upcoming' },
-          { event: 'Counselling Phase 1', date: 'June 1-15, 2026', status: 'upcoming' },
-          { event: 'Counselling Phase 2', date: 'June 20-30, 2026', status: 'upcoming' },
-          { event: 'Classes Commence', date: 'July 15, 2026', status: 'upcoming' },
-          { event: 'Application Final Deadline', date: 'August 31, 2026', status: 'upcoming' },
-        ]}
-      />
+      {/* 6. Key Dates. The 2026-27 calendar was removed on 2026-12-26: every date in it had passed and none
+          had a source. Put dates back only from the official notices named here. */}
+      <section aria-labelledby="admission-dates" className="bg-white px-4 py-14 sm:px-6 sm:py-16">
+        <div className="mx-auto max-w-3xl">
+          <h2 id="admission-dates" className="text-2xl font-bold text-[#0b6d41] sm:text-3xl">Admission dates for 2027-28</h2>
+          <p className="mt-3 text-base leading-relaxed text-gray-700">
+            The 2027-28 dates are not announced yet. Each course follows the notice of the body named below. You can send an enquiry now.
+          </p>
+          <dl className="mt-6 divide-y divide-gray-200 border-y border-gray-200">
+            {DATE_SOURCES.map(({ courses, source, url }) => (
+              <div key={courses} className="grid gap-1 py-4 sm:grid-cols-2 sm:gap-6">
+                <dt className="font-semibold text-gray-900">{courses}</dt>
+                <dd className="text-gray-700">
+                  {url ? (
+                    <a href={url} target="_blank" rel="noopener noreferrer" className="font-medium text-[#0b6d41] underline underline-offset-4">
+                      {source}
+                    </a>
+                  ) : (
+                    source
+                  )}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
 
       {/* 7. Fee Structure — hidden until correct fee data is confirmed and ready to publish */}
       {/* <FeeStructureTable
