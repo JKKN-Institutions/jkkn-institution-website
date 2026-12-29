@@ -6,6 +6,7 @@ import {
   crmCampaign,
   parseCampaignTags,
   resolveCampaign,
+  sourceFromReferrer,
   tagApplyHref,
   tagsFromSearch,
 } from '@/lib/enquiry/campaign-tags'
@@ -110,7 +111,7 @@ describe('tagApplyHref', () => {
 describe('first-touch store', () => {
   afterEach(() => vi.unstubAllGlobals())
 
-  function browser(search: string, store: Map<string, string> | null) {
+  function browser(search: string, store: Map<string, string> | null, referrer = '') {
     const sessionStorage = store
       ? { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, v) }
       : {
@@ -121,7 +122,7 @@ describe('first-touch store', () => {
             throw new Error('blocked')
           },
         }
-    vi.stubGlobal('window', { location: { search }, sessionStorage })
+    vi.stubGlobal('window', { location: { search }, sessionStorage, document: { referrer } })
   }
 
   it('keeps the first tagged landing of the visit', () => {
@@ -140,6 +141,52 @@ describe('first-touch store', () => {
     browser('?page=2', store)
     expect(campaignTagsSnapshot()).toBe('')
     expect(store.size).toBe(0)
+  })
+
+  it('no tag: the first known referring site is the source, and stays for the visit', () => {
+    const store = new Map<string, string>()
+    browser('', store, 'https://gemini.google.com/')
+    expect(parseCampaignTags(campaignTagsSnapshot())).toEqual({ utm_source: 'gemini' })
+    browser('', store, 'https://engg.jkkn.ac.in/')
+    expect(parseCampaignTags(campaignTagsSnapshot())).toEqual({ utm_source: 'gemini' })
+    expect(resolveCampaign(parseCampaignTags(campaignTagsSnapshot()), SITE))
+      .toEqual({ utmSource: 'gemini', utmMedium: 'site-form', utmCampaign: 'dental-contact', tagged: true })
+  })
+
+  it('a tag on the URL beats the referrer, on the same page and later in the visit', () => {
+    const store = new Map<string, string>()
+    browser('?utm_source=gbp', store, 'https://www.google.com/')
+    expect(parseCampaignTags(campaignTagsSnapshot())).toEqual({ utm_source: 'gbp' })
+    const later = new Map<string, string>()
+    browser('', later, 'https://www.google.com/')
+    expect(parseCampaignTags(campaignTagsSnapshot())).toEqual({ utm_source: 'google-search' })
+    browser('?gclid=abc', later, 'https://www.google.com/')
+    expect(resolveCampaign(parseCampaignTags(campaignTagsSnapshot()), SITE)).toMatchObject({ utmSource: 'google', utmMedium: 'cpc' })
+  })
+
+  it('blocked storage still reads the referrer', () => {
+    browser('', null, 'https://claude.ai/')
+    expect(parseCampaignTags(campaignTagsSnapshot())).toEqual({ utm_source: 'claude' })
+  })
+
+  it('names only the sites it knows', () => {
+    const cases: Record<string, string> = {
+      'https://chatgpt.com/': 'chatgpt.com',
+      'https://www.perplexity.ai/search': 'perplexity',
+      'https://copilot.microsoft.com/': 'copilot',
+      'https://www.google.co.in/': 'google-search',
+      'https://google.com/': 'google-search',
+      'android-app://com.google.android.googlequicksearchbox/': 'google-search',
+      'https://www.bing.com/': 'bing',
+      'https://mail.google.com/': '',
+      'https://www.google.com.evil.example/': '',
+      'https://notclaude.ai/': '',
+      'https://www.jkkn.ac.in/': '',
+      '': '',
+      'not a url': '',
+    }
+    for (const [referrer, source] of Object.entries(cases)) expect(sourceFromReferrer(referrer), referrer).toBe(source)
+    expect(sourceFromReferrer(undefined)).toBe('')
   })
 
   it("blocked storage still reads this page's own URL", () => {

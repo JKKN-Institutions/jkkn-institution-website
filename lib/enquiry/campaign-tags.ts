@@ -16,6 +16,11 @@
 // before (GA4 splits those). Values follow the house UTM convention: lower case, words joined by "-".
 //
 // Only the campaign words of the landing URL are kept here - never a name, a phone or anything personal.
+//
+// REFERRER (2026-12-28). ChatGPT puts utm_source=chatgpt.com on its links; Gemini, Claude, Perplexity and Google
+// search do not, so those leads read as the site host. A visit with no tag now takes its source from the page it came
+// from (document.referrer, host only). A tag on the URL always beats this guess. "google-search" is kept apart from
+// "google", which means a Google ad. An unknown referrer, or none (many apps send none), stays the site host.
 
 export const CAMPAIGN_KEYS = [
   'utm_source',
@@ -34,6 +39,7 @@ export type CampaignTags = Partial<Record<CampaignKey, string>>
 export type CrmCampaign = { utmSource: string; utmMedium: string; utmCampaign: string }
 
 const STORE_KEY = 'jkkn_first_touch'
+const REFERRER_KEY = 'jkkn_first_referrer'
 const CLICK_IDS: ReadonlyArray<CampaignKey> = ['gclid', 'gbraid', 'wbraid', 'fbclid']
 
 /** House shape for a utm value: lower case, a-z 0-9 . _ - only, spaces become "-". Click ids keep their case. */
@@ -60,6 +66,26 @@ export function tagsFromSearch(search: string): CampaignTags {
   return tags
 }
 
+/** The utm_source for a known referring site, or "" - our own hosts, unknown sites and no referrer give "". */
+export function sourceFromReferrer(referrer: unknown): string {
+  let host = ''
+  try {
+    host = new URL(typeof referrer === 'string' ? referrer : '').hostname.toLowerCase()
+  } catch {
+    return ''
+  }
+  const on = (domain: string) => host === domain || host.endsWith(`.${domain}`)
+  if (on('chatgpt.com') || on('chat.openai.com')) return 'chatgpt.com'
+  if (on('gemini.google.com') || on('bard.google.com') || host === 'com.google.android.apps.bard') return 'gemini'
+  if (on('claude.ai')) return 'claude'
+  if (on('perplexity.ai')) return 'perplexity'
+  if (on('copilot.microsoft.com') || on('copilot.com')) return 'copilot'
+  // Google search only: mail., docs., sites. and the rest of google.com are not a search.
+  if (/^(www\.)?google\.(com|[a-z]{2}|com?\.[a-z]{2})$/.test(host) || host === 'com.google.android.googlequicksearchbox') return 'google-search'
+  if (host === 'bing.com' || host === 'www.bing.com') return 'bing'
+  return ''
+}
+
 /** The tags stored as JSON, cleaned again (storage can be edited by hand). */
 export function parseCampaignTags(json: string): CampaignTags {
   try {
@@ -78,20 +104,29 @@ export function parseCampaignTags(json: string): CampaignTags {
 
 /**
  * Browser: the tags of this visit as JSON ("" when it has none). The first tagged landing of the
- * visit is stored and wins; later pages without tags keep it. Same string on every call until
+ * visit is stored and wins; later pages without tags keep it. With no tag at all, the first known
+ * referring site of the visit is used (sourceFromReferrer). Same string on every call until
  * storage changes, so it is safe as a useSyncExternalStore snapshot.
  */
 export function campaignTagsSnapshot(): string {
   const here = JSON.stringify(tagsFromSearch(window.location.search))
   const fresh = here === '{}' ? '' : here
+  const from = sourceFromReferrer(window.document?.referrer)
+  const guess = from ? JSON.stringify({ utm_source: from }) : ''
   try {
     const saved = window.sessionStorage.getItem(STORE_KEY)
     if (saved) return saved
-    if (fresh) window.sessionStorage.setItem(STORE_KEY, fresh)
+    if (fresh) {
+      window.sessionStorage.setItem(STORE_KEY, fresh)
+      return fresh
+    }
+    const savedGuess = window.sessionStorage.getItem(REFERRER_KEY)
+    if (savedGuess) return savedGuess
+    if (guess) window.sessionStorage.setItem(REFERRER_KEY, guess)
   } catch {
-    // Storage blocked (private mode, strict settings): this page's own URL is all there is.
+    // Storage blocked (private mode, strict settings): this page's own URL and referrer are all there is.
   }
-  return fresh
+  return fresh || guess
 }
 
 /**
