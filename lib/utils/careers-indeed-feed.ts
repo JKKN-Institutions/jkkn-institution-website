@@ -14,6 +14,8 @@
 // career site shows them; category because Indeed "strongly recommends" it.
 // Every tag is in every job: "If a job has no value, leave the element empty"
 // (same page, re-read 2026-12-24), so a job with no salary sends <salary />.
+// No escaped characters: Indeed's feed review (mail of 2026-12-28) refused
+// "&amp;" inside CDATA and asked for the character itself, see literalText.
 // publisher / sourcename are for ATS developers only, so they are left out.
 // No <expirationdate>: JKKN jobs are always open (user decision 2026-10-12),
 // the same reason the JSON-LD carries no validThrough. The feed must hold
@@ -63,6 +65,44 @@ const INVALID_XML = /[\u0000-\u0008\u000B\u000C\u000E-\u001F￾￿]/g
 /** Wraps text in CDATA, splitting any "]]>" so it cannot close the section early. */
 export function cdata(value: string): string {
   return `<![CDATA[${value.replace(INVALID_XML, '').replace(/]]>/g, ']]]]><![CDATA[>')}]]>`
+}
+
+const NAMED_ENTITY = new Map(Object.entries({
+  amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', ndash: '–', mdash: '—', lsquo: '‘', rsquo: '’',
+  ldquo: '“', rdquo: '”', hellip: '…', bull: '•', middot: '·', deg: '°', times: '×', copy: '©', reg: '®', trade: '™',
+}))
+const ENTITY = /&(?:#(\d+)|#x([0-9a-f]+)|([a-z][a-z0-9]*));/gi
+
+function decodeEntity(match: string, dec: string | undefined, hex: string | undefined, name: string | undefined, at: number, whole: string): string {
+  let char: string
+  if (name) {
+    char = NAMED_ENTITY.get(name.toLowerCase()) ?? match
+  } else {
+    const code = dec ? parseInt(dec, 10) : parseInt(hex ?? '', 16)
+    const valid = code > 0 && code <= 0x10ffff && !(code >= 0xd800 && code <= 0xdfff)
+    char = valid ? String.fromCodePoint(code).replace('\u00a0', ' ') : ''
+  }
+  // "&lt;b" is text. A bare "<b" would open a tag, so it becomes "< b".
+  return char === '<' && /[a-z/!?]/i.test(whole.charAt(at + match.length)) ? '< ' : char
+}
+
+/**
+ * Text the way Indeed's feed review wants it inside CDATA: the character
+ * itself ("&"), never its escape code ("&amp;"), also when HR pasted text that
+ * was already escaped once. Feed only; the job page and Google's JobPosting
+ * markup are HTML and keep their escapes.
+ *
+ * Link tags go, their words stay: <a> is not on Indeed's list of supported
+ * tags, and most links in the jobs are the editor turning "M.Sc" into http://M.Sc.
+ */
+export function literalText(value: string): string {
+  let out = value.replace(/<\/?a\b[^>]*>/gi, '').replace(/\uFEFF/g, '')
+  for (let before = ''; before !== out;) {
+    before = out
+    out = out.replace(ENTITY, decodeEntity)
+  }
+  // "R&D;" is no escape code, but reads like one to a checker.
+  return out.replace(ENTITY, m => `${m.slice(0, -1)} ;`)
 }
 
 /** ISO 8601 in UTC, the date format Indeed's spec asks for; undefined for a bad date. */
@@ -164,7 +204,11 @@ export function buildIndeedJobXml(entry: IndeedFeedEntry, opts: IndeedJobOptions
     ['experience', experience],
   ]
   const body = fields
-    .map(([tag, value]) => (value ? `    <${tag}>${cdata(value)}</${tag}>` : `    <${tag} />`))
+    .map(([tag, value]) => {
+      // The url is an address, not text: its "&" separators stay as they are.
+      const text = value && tag !== 'url' ? literalText(value) : value
+      return text ? `    <${tag}>${cdata(text)}</${tag}>` : `    <${tag} />`
+    })
     .join('\n')
   return `  <job>\n${body}\n  </job>`
 }

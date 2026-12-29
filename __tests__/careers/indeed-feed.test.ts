@@ -4,7 +4,8 @@ import { describe, expect, it } from 'vitest'
 import { buildJobPostingJsonLd } from '@/components/seo/job-posting-schema'
 import type { PublicJob } from '@/lib/schemas/public-careers'
 import {
-  buildIndeedFeedXml, buildIndeedJobXml, cdata, companyName, experienceText, indeedDate, INDEED_UTM, salaryText,
+  buildIndeedFeedXml, buildIndeedJobXml, cdata, companyName, experienceText, indeedDate, INDEED_UTM, literalText,
+  salaryText,
 } from '@/lib/utils/careers-indeed-feed'
 
 const JOB: PublicJob = {
@@ -122,6 +123,50 @@ describe('salaryText / experienceText / indeedDate / cdata', () => {
   it('keeps CDATA closed and drops characters XML forbids', () => {
     expect(cdata('a]]>b')).toBe('<![CDATA[a]]]]><![CDATA[>b]]>')
     expect(cdata('x\u0007y')).toBe('<![CDATA[xy]]>')
+  })
+})
+
+// Indeed's feed review (mail of 2026-12-28) refused 21 jobs for "&amp;" inside CDATA.
+describe('literalText: no escaped characters in the feed', () => {
+  const ESCAPED = /&(?:[a-z][a-z0-9]*|#\d+|#x[0-9a-f]+);/i
+
+  it('writes the character itself, not its escape code', () => {
+    expect(literalText('<p>Academic &amp; Teaching</p>')).toBe('<p>Academic & Teaching</p>')
+    expect(literalText('HR&nbsp;Head &quot;A&quot; it&#39;s, B&#x2019;s &ndash; &#8377;15,000')).toBe('HR Head "A" it\'s, B’s – ₹15,000')
+  })
+  it('also clears text that was escaped twice', () => {
+    expect(literalText('Research &amp;amp; Development,&amp;nbsp;Salem')).toBe('Research & Development, Salem')
+  })
+  it('keeps an escaped < as text, never as a new tag', () => {
+    expect(literalText('Age &lt; 35, &lt;5 years, &gt;2 papers')).toBe('Age < 35, <5 years, >2 papers')
+    expect(literalText('&lt;script&gt;x&lt;/script&gt;')).toBe('< script>x< /script>')
+    expect(literalText('&#60;b&#62;')).toBe('< b>')
+  })
+  it('leaves nothing that still reads as an escape code', () => {
+    for (const s of ['R&amp;D; Head', '&madeup; text', '&#0;x', '&#xD800;y', '&amp;#38;', '&amp;amp;amp;']) {
+      expect(literalText(s)).not.toMatch(ESCAPED)
+    }
+    expect(literalText('R&amp;D; Head')).toBe('R&D ; Head')
+  })
+  it('does not touch ordinary text or tags', () => {
+    const s = '<p>AT&T, R&D & QC</p><ul><li><strong>Ph.D</strong></li></ul>'
+    expect(literalText(s)).toBe(s)
+  })
+  it('drops link tags and the invisible byte-order mark, and keeps every word', () => {
+    expect(literalText('<p><a href="http://M.Sc" rel="noopener noreferrer" target="_blank">M.Sc</a> degree</p>')).toBe('<p>M.Sc degree</p>')
+    expect(literalText('team.\uFEFF Note')).toBe('team. Note')
+  })
+  it('covers every field of a job, but never rewrites the job link', () => {
+    const job = { ...JOB, title: 'Head - R&amp;D', description: '<p>Teach &amp; guide &lt;20 students</p>', skills: ['Q&amp;A'] }
+    const entry = entryFor(job, { category: 'Teaching &amp; Research' })
+    const xml = buildIndeedJobXml(entry, JOB_OPTS)!
+    expect(xml).not.toMatch(ESCAPED)
+    expect(xml).toContain('<p>Teach & guide <20 students</p>')
+    expect(xml).toContain('Skills: Q&A.')
+    expect(xml).toContain('<category><![CDATA[Teaching & Research]]></category>')
+    expect(xml).toContain('?utm_source=indeed&utm_medium=job_feed]]></url>')
+    // Google's JobPosting markup is HTML and must keep its own escapes.
+    expect(entry.posting.description).toContain('Teach &amp; guide &lt;20 students')
   })
 })
 
