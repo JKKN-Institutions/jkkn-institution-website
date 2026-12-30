@@ -63,6 +63,8 @@ export function EnquirySection() {
   const segments = pathname.toLowerCase().split('/').filter(Boolean)
   if (segments[0] && HIDDEN_FIRST_SEGMENTS.has(segments[0])) return null
   if (site.id === 'engineering' && segments[0] && ENGG_HIDDEN_FIRST_SEGMENTS.has(segments[0])) return null
+  // Engineering's /contact carries this same form inside the page, right after the phone number (2026-12-30).
+  if (site.id === 'engineering' && segments.length === 1 && segments[0] === 'contact') return null
 
   const programmeId =
     site.id === 'engineering' && segments[0] === 'admissions' && segments[1]

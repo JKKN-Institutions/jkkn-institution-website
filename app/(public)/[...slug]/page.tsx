@@ -26,6 +26,7 @@ import {
 } from '@/lib/institutions/engineering/cms-page-overrides'
 import { applyMainCmsPageOverrides, applyMainCmsSeoOverrides } from '@/lib/institutions/main/cms-page-overrides'
 import { EngineeringOfficialDataSection } from '@/components/public/engineering/official-data-section'
+import { CONTACT_SLUG, EngineeringContactPage, type EngineeringContactProps } from '@/components/public/engineering/contact-page'
 
 // Dynamic rendering for 404 handling - automatically handled with cacheComponents
 // Cache Components ensures proper 404 status codes without force-dynamic
@@ -256,6 +257,12 @@ export default async function DynamicPage({ params }: PageProps) {
       ? applyMainCmsPageOverrides(slugPath, cmsBlocks)
       : cmsBlocks
 
+  // Engineering /contact: the CMS text in Engineering's own layout, with the enquiry form near the top. Any other
+  // block an editor adds to the page still renders below it.
+  const isEnggContact = isEngineering && slugPath === CONTACT_SLUG
+  const contactBlock = isEnggContact ? blocks.find((block) => block.component_name === 'ContactPage') : undefined
+  const otherBlocks = contactBlock ? blocks.filter((block) => block !== contactBlock) : blocks
+
   // Extract typography settings from page metadata
   const pageTypography = (page.metadata as Record<string, unknown> | null)?.typography as PageTypographySettings | undefined
 
@@ -263,11 +270,14 @@ export default async function DynamicPage({ params }: PageProps) {
     <>
       <PageSchemas slug={slugPath} isHomepage={false} />
       <article>
-        <Suspense fallback={<BlocksSkeleton />}>
-          <CustomComponentRegistrar components={customComponents}>
-            <PageRenderer blocks={blocks} pageTypography={pageTypography} />
-          </CustomComponentRegistrar>
-        </Suspense>
+        {isEnggContact && <EngineeringContactPage {...(contactBlock?.props as EngineeringContactProps | undefined)} />}
+        {(!isEnggContact || otherBlocks.length > 0) && (
+          <Suspense fallback={<BlocksSkeleton />}>
+            <CustomComponentRegistrar components={customComponents}>
+              <PageRenderer blocks={otherBlocks} pageTypography={pageTypography} />
+            </CustomComponentRegistrar>
+          </Suspense>
+        )}
         {isEngineering && slugPath === APPROVALS_SLUG && <EngineeringOfficialDataSection />}
       </article>
     </>

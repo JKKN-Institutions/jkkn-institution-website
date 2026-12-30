@@ -12,6 +12,9 @@
  * - /facilities/transport (F7 of the perception audit, 2026-11-21): "an affordable fee calculated based on
  *   the distance" gave parents no number. The college office (via the user, 2026-11-21): the bus fee is
  *   ₹5,500 a year, the same on every route.
+ * - /contact (2026-12-30): a typing mistake in the address, the phone number's format, the address link (it opened a
+ *   Google Maps list with JKKN Arts and Science first), and "15 km from Erode" in
+ *   the description (the /erode page and /our-institutions say 18 km).
  */
 
 import { NEXT_YEAR_FEE_NOTE } from './admission-year'
@@ -142,6 +145,32 @@ function overrideInstitutions(props: Props): Props {
   return { ...props, paragraphs }
 }
 
+export const CONTACT_ADDRESS_OLD = 'JKKN College of Engineering and Technologyy,Natarajapuram, '
+export const CONTACT_ADDRESS_NEW = 'JKKN College of Engineering and Technology, Natarajapuram, '
+export const CONTACT_PHONE_OLD = '+(91) 93458 55001'
+export const CONTACT_PHONE_NEW = '+91 93458 55001'
+
+export const CONTACT_MAP_LINK_OLD = 'https://maps.google.com/?q=JKKN+Educational+Institutions'
+export const CONTACT_MAP_LINK_NEW =
+  'https://www.google.com/maps/search/?api=1&query=JKKN+College+of+Engineering+and+Technology,+Komarapalayam'
+
+function overrideContact(props: Props): Props {
+  if (!Array.isArray(props.contactCards)) return props
+  const contactCards = props.contactCards.map((card) => {
+    if (!isRecord(card) || typeof card.value !== 'string') return card
+    if (card.value === CONTACT_PHONE_OLD) return { ...card, value: CONTACT_PHONE_NEW }
+    return {
+      ...card,
+      value: card.value.replace(CONTACT_ADDRESS_OLD, CONTACT_ADDRESS_NEW),
+      ...(card.link === CONTACT_MAP_LINK_OLD && { link: CONTACT_MAP_LINK_NEW }),
+    }
+  })
+  return { ...props, contactCards }
+}
+
+const CONTACT_META_DISTANCE_OLD = 'Komarapalayam, 15 km from Erode.'
+const CONTACT_META_DISTANCE_NEW = 'Komarapalayam, 18 km from Erode.'
+
 function overrideBlock(slug: string, block: CmsBlock): Props | null {
   if (!isRecord(block.props)) return null
   if (block.component_name === 'ApprovalsAffiliationSection' && slug === APPROVALS_SLUG) {
@@ -150,6 +179,7 @@ function overrideBlock(slug: string, block: CmsBlock): Props | null {
   if (block.component_name === 'AdmissionHero') return overrideAdmissionHero(block.props)
   if (block.component_name === 'ModernTransportSection') return overrideTransport(block.props)
   if (block.component_name === 'OurInstitutions') return overrideInstitutions(block.props)
+  if (block.component_name === 'ContactPage' && slug === 'contact') return overrideContact(block.props)
   return null
 }
 
@@ -166,9 +196,16 @@ export function applyEngineeringCmsSeoOverrides<T extends object>(
   slug: string,
   seo: T | null | undefined
 ): T | null | undefined {
-  if (!seo || slug !== APPROVALS_SLUG) return seo
+  if (!seo || (slug !== APPROVALS_SLUG && slug !== 'contact')) return seo
   const row = seo as Props
   const out: Props = { ...row }
+  if (slug === 'contact') {
+    for (const key of ['meta_description', 'og_description', 'twitter_description']) {
+      const text = row[key]
+      if (typeof text === 'string') out[key] = text.replace(CONTACT_META_DISTANCE_OLD, CONTACT_META_DISTANCE_NEW)
+    }
+    return out as T
+  }
   for (const key of ['meta_title', 'og_title', 'twitter_title']) {
     if (row[key] === APPROVALS_META_TITLE_OLD) out[key] = APPROVALS_META_TITLE_NEW
   }
