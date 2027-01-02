@@ -16,10 +16,13 @@
 // (same page, re-read 2026-12-24), so a job with no salary sends <salary />.
 // No escaped characters: Indeed's feed review (mail of 2026-12-28) refused
 // "&amp;" inside CDATA and asked for the character itself, see literalText.
+// The description is always HTML with the tags Indeed lists, see careers-feed-html.ts.
 // publisher / sourcename are for ATS developers only, so they are left out.
 // No <expirationdate>: JKKN jobs are always open (user decision 2026-10-12),
 // the same reason the JSON-LD carries no validThrough. The feed must hold
 // EVERY job on the careers page - Indeed does not accept partial feeds.
+
+import { feedDescriptionHtml } from './careers-feed-html'
 
 export interface IndeedFeedEntry {
   /** MyJKKN job id (UUID). Stable across retitles, unlike the page slug. */
@@ -207,7 +210,8 @@ export function buildIndeedJobXml(entry: IndeedFeedEntry, opts: IndeedJobOptions
     .map(([tag, value]) => {
       // The url is an address, not text: its "&" separators stay as they are.
       const text = value && tag !== 'url' ? literalText(value) : value
-      return text ? `    <${tag}>${cdata(text)}</${tag}>` : `    <${tag} />`
+      const out = text && tag === 'description' ? feedDescriptionHtml(text) : text
+      return out ? `    <${tag}>${cdata(out)}</${tag}>` : `    <${tag} />`
     })
     .join('\n')
   return `  <job>\n${body}\n  </job>`
